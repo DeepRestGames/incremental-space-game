@@ -12,7 +12,6 @@ extends Control
 @export var destroyed_label: Label
 @export var depth_label: Label
 @export var resource_list: ResourceList
-@export var loss_label: Label
 
 
 func _ready() -> void:
@@ -57,9 +56,7 @@ func _amount_text(t: ResourceType, collected: int) -> String:
 
 
 func _on_hangar_pressed() -> void:
-	get_tree().change_scene_to_packed(GameManager.lobby_scene)
-# TODO: make a transition with:
-# TransitionManager.change_scene(get_selected_level_path())
+	TransitionManager.change_scene(GameManager.LOBBY_SCENE_PATH)
 
 
 func _on_again_pressed() -> void:

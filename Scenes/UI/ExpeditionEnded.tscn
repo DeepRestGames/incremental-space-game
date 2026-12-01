@@ -12,7 +12,7 @@
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
 color = Color(0.93, 0.1674, 0.34533986, 0.49803922)
 
-[node name="ExpeditionEnded" type="Control" unique_id=73982163 node_paths=PackedStringArray("death_label", "death_warning_panel", "death_tip_label", "death_effect", "time_label", "destroyed_label", "depth_label", "resource_list", "loss_label")]
+[node name="ExpeditionEnded" type="Control" unique_id=73982163 node_paths=PackedStringArray("death_label", "death_warning_panel", "death_tip_label", "death_effect", "time_label", "destroyed_label", "depth_label", "resource_list")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,6 @@ time_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/Mar
 destroyed_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DestroyedLabel")
 depth_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DepthLabel")
 resource_list = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer/List")
-loss_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer/LossLabel")
 
 [node name="BackgroundDim" type="ColorRect" parent="." unique_id=89237645]
 layout_mode = 1
@@ -231,12 +230,6 @@ theme_override_colors/font_color = Color(0.050980393, 0.9490196, 0.9490196, 1)
 theme_override_fonts/font = ExtResource("3_lm3tt")
 theme_override_font_sizes/font_size = 24
 text = "RETRIEVED CARGO"
-
-[node name="LossLabel" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer" unique_id=1503927716]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.333, 0.333, 1)
-text = "Lost on the way back"
 
 [node name="List" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer" unique_id=1987123455 instance=ExtResource("3_reslist")]
 layout_mode = 2

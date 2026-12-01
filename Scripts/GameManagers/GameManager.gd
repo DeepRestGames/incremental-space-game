@@ -1,7 +1,8 @@
 extends Node
 
 #region Scenes
-var lobby_scene = preload("res://Scenes/Levels/Lobby.tscn")
+const LOBBY_SCENE_PATH := "res://Scenes/Levels/Lobby.tscn"
+const MAIN_MENU_SCENE_PATH := "res://Scenes/Levels/MainMenu.tscn"
 ## Which level the next expeditiexpedition runs on. Only the id is stored: scene path and
 ## display name are always looked up from LevelDB, so they cannot drift apart.
 var selected_level_id: String = LevelDB.DEFAULT_LEVEL_ID

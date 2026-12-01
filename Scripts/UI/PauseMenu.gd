@@ -23,11 +23,7 @@ func _on_resume_button_pressed() -> void:
 
 
 func _on_back_to_menu_button_pressed() -> void:
-	# Unpause the engine before loading the main menu
-	GameManager.game_paused = false
 	GameManager.expedition_started = false
 	GameManager.skill_tree_open = false
 	GameManager.level_select_open = false
-	get_tree().change_scene_to_file("res://Scenes/Levels/MainMenu.tscn")
-	# TODO: make a transition with:
-	# TransitionManager.change_scene(get_selected_level_path())
+	TransitionManager.change_scene(GameManager.MAIN_MENU_SCENE_PATH)
