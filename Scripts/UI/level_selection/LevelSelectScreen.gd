@@ -58,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_start_pressed() -> void:
-	if selected_level == null or not selected_level.is_playable():
+	if selected_level == null or not GameManager.is_level_unlocked(selected_level):
 		return
 	GameManager.select_level(selected_level.id)
 	close()
@@ -88,5 +88,7 @@ func _button_for(level_id: StringName) -> PlanetButton:
 ## A skill can change a planet's numbers: forget what was read, and redraw.
 func _on_stats_changed() -> void:
 	LevelPreview.clear_cache()
-	if selected_level:
+	for b in _planet_buttons():
+		b.refresh()
+	if selected_level and GameManager.is_level_unlocked(selected_level):
 		planet_selected.emit(selected_level)

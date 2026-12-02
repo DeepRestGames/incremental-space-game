@@ -243,7 +243,7 @@ const DATABASE: Dictionary = {
 	"new_destination_yam": {
 		"name": "New Destination: Yam",
 		"description": "Unlock a new destination",
-		"cost": [{ResourceDB.BLUE_DIAMOND: 999}],
+		"cost": [{ResourceDB.BLUE_DIAMOND: 5}],
 		"effects": {
 		}
 	},

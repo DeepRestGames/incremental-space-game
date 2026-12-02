@@ -6,6 +6,8 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
+## Skill id required to travel here (empty = unlocked from the start).
+@export var unlock_skill: String = ""
 ## A path, not a PackedScene: a PackedScene field would load the whole planet
 ## (and everything in it) the moment LevelDB is first touched.
 @export_file("*.tscn") var scene_path: String
@@ -33,3 +35,13 @@ func has_layer_below(depth: int) -> bool:
 ## Shown in the level select either way; only playable ones can be picked.
 func is_playable() -> bool:
 	return scene_path != ""
+	
+## Turns `unlock_skill` into a dropdown of all SkillDB ids (plus "" for none).
+func _validate_property(property: Dictionary) -> void:
+	if property.name != "unlock_skill":
+		return
+	var options: Array[String] = [""]
+	for skill_id in SkillDB.DATABASE:
+		options.append(skill_id)
+	property.hint = PROPERTY_HINT_ENUM
+	property.hint_string = ",".join(options)

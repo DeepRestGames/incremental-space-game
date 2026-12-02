@@ -9,7 +9,7 @@ extends Button
 	set(value):
 		level = value
 		if is_node_ready():
-			_apply_level()
+			refresh()
 
 @export var float_height: float = 5.0
 @export var float_period: float = 2.0
@@ -29,7 +29,7 @@ var _lit_tween: Tween
 
 func _ready() -> void:
 	toggle_mode = true
-	_apply_level()
+	refresh()
 	_planet.resized.connect(_center_pivot)
 	_center_pivot()
 	_refresh_state()
@@ -41,15 +41,23 @@ func _ready() -> void:
 	_start_floating()
 
 
-func _apply_level() -> void:
+func refresh() -> void:
 	_planet.texture = level.planet_texture if level else null
 	_name_label.text = level.display_name if level else ""
-	var playable := level != null and level.is_playable()
-	disabled = not playable
+	var available := level != null and (
+			level.is_playable() if Engine.is_editor_hint() else GameManager.is_level_unlocked(level)
+	)
+	disabled = not available
+	if disabled:
+		button_pressed = false
+		_hovered = false
 	# Not focusable = the arrow keys skip it.
-	focus_mode = Control.FOCUS_ALL if playable else Control.FOCUS_NONE
-	_planet.modulate = Color.WHITE if playable else Color(0.5, 0.5, 0.5)
-
+	focus_mode = Control.FOCUS_ALL if available else Control.FOCUS_NONE
+	if _lit_tween:
+		_lit_tween.kill()
+	_planet.scale = Vector2.ONE
+	_planet.modulate = Color.WHITE if available else Color(0.5, 0.5, 0.5)
+	_refresh_state()
 
 func _center_pivot() -> void:
 	_planet.pivot_offset = _planet.size / 2

@@ -220,6 +220,13 @@ func get_current_location_name() -> String:
 func get_selected_level() -> LevelData:
 	return LevelDB.get_level(selected_level_id)
 
+## Playable AND its required skill (if any) has at least 1 point.
+func is_level_unlocked(level: LevelData) -> bool:
+	if level == null or not level.is_playable():
+		return false
+	# No skill needed ("") or Skill needed: do we own ≥ 1 rank?
+	return level.unlock_skill == "" or get_skill_points(level.unlock_skill) > 0
+
 #region planet layers
 ## True when the planet has a layer below the one the player is on.
 func can_descend() -> bool:
