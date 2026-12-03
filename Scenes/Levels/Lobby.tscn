@@ -85,7 +85,6 @@ glow_levels/4 = 1.0
 glow_levels/5 = 0.5
 glow_strength = 1.66
 adjustment_enabled = true
-adjustment_brightness = 1.15
 adjustment_contrast = 1.08
 
 [node name="Lobby" type="Node2D" unique_id=1759954739]
