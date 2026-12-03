@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://q2mkqd6f05cm" path="res://Scripts/Player/bomb_spawner.gd" id="3_t26db"]
 [ext_resource type="PackedScene" uid="uid://beyb44q40vqlr" path="res://Scenes/UI/HUD.tscn" id="3_ude3g"]
 [ext_resource type="Texture2D" uid="uid://b8k587am8xmnh" path="res://Assets/Sprites/player/PlayerSpriteSheet.png" id="4_4wape"]
+[ext_resource type="Texture2D" uid="uid://bsnhljy1tngvp" path="res://Assets/Sprites/particles/chipGlow.png" id="5_8rd5p"]
+[ext_resource type="Texture2D" uid="uid://4vm52amqhimj" path="res://Assets/Sprites/player/shadow.png" id="5_8t5qx"]
 [ext_resource type="Texture2D" uid="uid://bat8u0tp60lr7" path="res://Assets/Sprites/player/DrillCable.png" id="5_e5iqy"]
 [ext_resource type="PackedScene" uid="uid://bwivuxjtkggc0" path="res://Scenes/Particles/dust_particles.tscn" id="5_epg6k"]
 [ext_resource type="Script" uid="uid://dgjxtrxxs5cmk" path="res://Scripts/Player/MiningReticle.gd" id="5_reticle"]
@@ -41,11 +43,11 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ji083"]
 radius = 8.0
-height = 80.00001
+height = 72.3208
 
 [sub_resource type="Animation" id="Animation_0u84n"]
 resource_name = "DrillLeft"
-length = 0.24
+length = 0.19979999999999998
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -54,10 +56,10 @@ tracks/0/path = NodePath("PlayerSprite:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.0444, 0.0888, 0.1332),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2)]
+"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -71,10 +73,22 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerSprite/Shadow:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.294, 0.252)]
+}
 
 [sub_resource type="Animation" id="Animation_i5acl"]
 resource_name = "DrillRight"
-length = 0.24
+length = 0.17759999999999998
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -83,10 +97,10 @@ tracks/0/path = NodePath("PlayerSprite:frame_coords")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.0444, 0.0888, 0.1332),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2)]
+"values": [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -99,6 +113,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerSprite/Shadow:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.294, 0.252)]
 }
 
 [sub_resource type="Animation" id="Animation_e5iqy"]
@@ -560,7 +586,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("DustParticles:position")
+tracks/3/path = NodePath("PlayerSprite/DustParticles:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -737,6 +763,18 @@ tracks/17/keys = {
 "update": 0,
 "values": [Vector2(0.97, 1.05)]
 }
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("PlayerSprite/Shadow:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.252, 0.252)]
+}
 
 [sub_resource type="Animation" id="Animation_esmjy"]
 resource_name = "RunLeft"
@@ -781,7 +819,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("DustParticles:position")
+tracks/3/path = NodePath("PlayerSprite/DustParticles:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -853,7 +891,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("DustParticles:position")
+tracks/3/path = NodePath("PlayerSprite/DustParticles:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1135,11 +1173,6 @@ position = Vector2(0, -2)
 rotation = 1.5707941
 shape = SubResource("CapsuleShape2D_ji083")
 
-[node name="DustParticles" parent="." unique_id=1543541744 instance=ExtResource("5_epg6k")]
-position = Vector2(0, -20)
-scale = Vector2(2, 2)
-emitting = false
-
 [node name="PlayerSprite" type="Sprite2D" parent="." unique_id=725788908]
 texture = ExtResource("4_4wape")
 offset = Vector2(0, -64)
@@ -1147,6 +1180,26 @@ flip_h = true
 hframes = 5
 vframes = 6
 frame = 5
+
+[node name="ChipGlow" type="Sprite2D" parent="PlayerSprite" unique_id=1297811538]
+modulate = Color(1, 1, 1, 0.1764706)
+show_behind_parent = true
+position = Vector2(-0.5105591, -64.43646)
+scale = Vector2(5, 5)
+texture = ExtResource("5_8rd5p")
+
+[node name="Shadow" type="Sprite2D" parent="PlayerSprite" unique_id=666418881]
+modulate = Color(1, 1, 1, 0.3019608)
+show_behind_parent = true
+position = Vector2(0, -2.0179994)
+scale = Vector2(0.252, 0.252)
+texture = ExtResource("5_8t5qx")
+
+[node name="DustParticles" parent="PlayerSprite" unique_id=1543541744 instance=ExtResource("5_epg6k")]
+show_behind_parent = true
+position = Vector2(0, -20)
+scale = Vector2(2, 2)
+emitting = false
 
 [node name="Sprite" type="Node2D" parent="." unique_id=461852998]
 visible = false

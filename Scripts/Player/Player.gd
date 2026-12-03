@@ -8,7 +8,7 @@ extends CharacterBody2D
 # Graphics
 @onready var player_sprite: Node2D = $Sprite
 @onready var animation_tree: AnimationTree = $AnimationTree
-@onready var dust_particles: GPUParticles2D = $DustParticles
+@onready var dust_particles: GPUParticles2D = $PlayerSprite/DustParticles
 @onready var camera_shake: ScreenShake = $PlayerCamera/ScreenShake
 @export var dust_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 @export var player_modulate: Color = Color(1.0, 1.0, 1.0, 1.0)
