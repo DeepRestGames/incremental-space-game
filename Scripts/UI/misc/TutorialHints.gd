@@ -51,8 +51,11 @@ func _arm_idle_timer() -> void:
 	if GameManager.transitioning:
 		await TransitionManager.finished
 	# On expeditions, let the intro grace finish before counting the 5s.
-	while GameManager.is_expedition_starting():
+	while is_inside_tree() and GameManager.is_expedition_starting():
 		await get_tree().process_frame
+	# Scene unloaded while we were awaiting → bail out cleanly.
+	if not is_inside_tree():
+		return
 	idle_timer.start()
 
 

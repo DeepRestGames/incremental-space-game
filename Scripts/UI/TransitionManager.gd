@@ -13,7 +13,7 @@ signal finished
 #endregion
 #region @export Variables
 @export_group("Dots", "dots")
-@export var dots_transition_duration: float = 1
+@export var dots_transition_duration: float = 0.5
 #endregion
 #region Regular Variables
 var _transition_tween: Tween
@@ -78,6 +78,8 @@ func _begin_transition(path: String) -> bool:
 		return false
 	GameManager.transitioning = true
 	GameManager.game_paused = true
+	# Parse the target scene + sub-resources on worker threads while the wipe-out plays.
+	ResourceLoader.load_threaded_request(path)
 	return true
 
 
@@ -87,15 +89,24 @@ func _end_transition() -> void:
 
 
 func _swap_scene(path: String) -> void:
-	var previous := get_tree().current_scene
-	var err := get_tree().change_scene_to_file(path)
-	if err != OK:
-		push_error("TransitionManager: could not load '%s' (error %d)." % [path, err])
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	var packed := ResourceLoader.load_threaded_get(path) as PackedScene
+	if packed == null:
+		push_error("TransitionManager: could not load '%s'." % path)
 		return
-	# change_scene_to_file is deferred, so wait for the swap to actually
-	# land. Otherwise the reveal uncovers the scene we are leaving.
+
+	var previous := get_tree().current_scene
+	var err := get_tree().change_scene_to_packed(packed)
+	if err != OK:
+		push_error("TransitionManager: could not swap to '%s' (error %d)." % [path, err])
+		return
+	# change_scene_to_packed is deferred → wait for the new scene to enter the tree.
 	while get_tree().current_scene == previous:
 		await get_tree().process_frame
+	# Render 1 hidden frame (VRAM upload) and flush the spike delta before revealing.
+	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
 #endregion
 
 #region Regular Methods
@@ -109,7 +120,7 @@ func transition_dots_begin():
 	_transition_tween = create_tween()
 	_transition_tween.tween_method(
 			_set_normalized_transition_progress.bind(dots_begin), \
-			0.0, 1.0, dots_transition_duration)
+			0.35, 1.0, dots_transition_duration)
 	_transition_tween.tween_callback(occlusion_reached.emit)
 
 func transition_dots_end():
@@ -121,14 +132,14 @@ func transition_dots_end():
 	_transition_tween = create_tween()
 	_transition_tween.tween_method(
 			_set_normalized_transition_progress.bind(dots_end), \
-			1.0, 0.0, dots_transition_duration)
+			0.65, 0.0, dots_transition_duration)
 	_transition_tween.tween_callback(dots.hide)
 	_transition_tween.tween_callback(finished.emit)
 
 
 func _reset():
-	_set_normalized_transition_progress(0, dots_begin)
-	_set_normalized_transition_progress(1, dots_end)
+	_set_normalized_transition_progress(0.35, dots_begin)
+	_set_normalized_transition_progress(0.65, dots_end)
 
 	if _transition_tween != null: _transition_tween.kill()
 
