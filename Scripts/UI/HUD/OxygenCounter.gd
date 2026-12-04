@@ -7,9 +7,8 @@ extends HBoxContainer
 
 @onready var pct_label: Label = $"VBoxContainer/Oxy_perc"
 @onready var oxygen_bar: HBoxContainer = $Oxy
-@onready var vignette = $"../VignetteAsphyxiating"
-@onready var chromatic_aberration: ColorRect = $"../ChromaticAberration"
-
+@onready var vignette = $"../../../VignetteAsphyxiating"
+@onready var chromatic_aberration: ColorRect = $"../../../ChromaticAberration"
 
 ## How fast the effects chase their target. Higher = snappier. ~4.0 ≈ 1s to settle.
 @export var effect_fade_rate: float = 4.0
@@ -17,7 +16,11 @@ extends HBoxContainer
 var _vignette_target_a: float = 0.0
 var _aberration_target: float = 0.0
 var _aberration_current: float = 0.0
-var _modulate_target: Color = Color(0.051, 0.949, 0.949)   # add this
+var _modulate_target: Color = Color(0.051, 0.949, 0.949, 1.0)   # add this
+const COLOR_BRIGHT: Color = Color(0.05, 0.95, 0.95, 1.0)
+const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
+const COLOR_LOW: Color = Color(0.949, 0.8, 0.051, 1.0)
+const COLOR_CRITICAL: Color = Color(0.933, 0.169, 0.345, 1.0)
 
 func _process(delta: float) -> void:
 	# Fraction of the remaining gap to close this frame. The exp() makes this
@@ -66,18 +69,18 @@ func on_update_oxygen(current: float, max_val: float) -> void:
 	
 	#recolor based on oxygen %
 	# -------------------------------------------------------------------------------
-	if oxygen_ratio > 0.3:
-		_modulate_target = Color(0.051, 0.949, 0.949)
+	if oxygen_ratio > 0.45:
+		_modulate_target = COLOR_BRIGHT
 		_vignette_target_a = 0.0
 		_aberration_target = 0.0
 	# --------------------------
-	elif oxygen_ratio > 0.15:
-		_modulate_target  = Color(0.949, 0.8, 0.051)
+	elif oxygen_ratio > 0.2:
+		_modulate_target  = COLOR_LOW
 		_vignette_target_a = 0.4
 		_aberration_target = 1.5
 	# --------------------------
 	else:
-		_modulate_target = Color(0.933, 0.169, 0.345, 1.0)
+		_modulate_target = COLOR_CRITICAL
 		_vignette_target_a = 0.8
 		_aberration_target = 2.5
 	# -------------------------------------------------------------------------------

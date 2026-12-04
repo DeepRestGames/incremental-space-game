@@ -11,8 +11,8 @@ extends Control
 #icon = value
 #_apply_icon()
 var locked_icon: Texture2D = load("res://Assets/UI/skill tree/skill icons/LockBig.svg")
-const COLOR_BRIGHT: Color = Color(0.05, 0.95, 0.95, 1.0)
-const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
+const COLOR_BRIGHT: Color = Color(0.051, 0.949, 0.949)
+const COLOR_BRIGHT_OFF: Color = Color(0.051, 0.949, 0.949, 0.5)
 const COLOR_LOCKED: Color = Color(0.18, 0.35, 0.61, 1.0)
 const COLOR_DARK: Color = Color(0.08, 0.16, 0.28, 1.0)
 

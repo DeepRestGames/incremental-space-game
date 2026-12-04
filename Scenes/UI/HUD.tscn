@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://mcvf683b2t30" path="res://Scripts/UI/HUD/InteractionPrompt.gd" id="1_omqfp"]
 [ext_resource type="Texture2D" uid="uid://yylsxxyv6m4q" path="res://Assets/Sprites/particles/AtmosphereOverlay.png" id="2_55bpt"]
 [ext_resource type="Script" uid="uid://qe84tw2v6xbm" path="res://Scripts/UI/HUD/ResourceCounter.gd" id="2_xaom8"]
+[ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="3_k3th7"]
 [ext_resource type="PackedScene" uid="uid://d3ixveovn637y" path="res://Scenes/UI/PauseMenu.tscn" id="3_pausemenu"]
 [ext_resource type="Script" uid="uid://b1h6en5b604x6" path="res://Scripts/UI/HUD/OxygenCounter.gd" id="4_oxygen"]
 [ext_resource type="Texture2D" uid="uid://f7045lqwy05n" path="res://Assets/UI/HUD/bagHUD.svg" id="5_55bpt"]
 [ext_resource type="PackedScene" uid="uid://cx4f5wal3t4pa" path="res://Scenes/UI/elements/ConfirmationPopup.tscn" id="5_confirmationpopup"]
 [ext_resource type="Script" uid="uid://dr7vi4ci7k7vu" path="res://Scripts/UI/HUD/BombCounter.gd" id="6_bombcounter"]
 [ext_resource type="Resource" uid="uid://2q7gnpjkf8pp" path="res://GameResources/Currencies/white_chip.tres" id="7_55bpt"]
-[ext_resource type="Texture2D" uid="uid://blslgwfnag1a4" path="res://Assets/PLACEHOLDERS/Bomb.svg" id="7_bombicon"]
 [ext_resource type="Script" uid="uid://d02rqtjowyuap" path="res://Scripts/UI/HUD/hud_mockup_animation.gd" id="9_pydgx"]
 [ext_resource type="Resource" uid="uid://4xra85surmlh" path="res://GameResources/Materials/white_triangle.tres" id="9_yd1yt"]
 [ext_resource type="Resource" uid="uid://cag2bw6x17n46" path="res://GameResources/Materials/white_square.tres" id="10_5h4o4"]
@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://baab6f6ycatf3" path="res://Assets/UI/HUD/O2barEmpty.svg" id="18_o2empty"]
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
+[ext_resource type="Texture2D" uid="uid://i8webf3ed8si" path="res://Assets/UI/HUD/miniBombsHUD.svg" id="25_gcvgm"]
 [ext_resource type="Script" uid="uid://dle1o2nlnmwjs" path="res://Scripts/UI/misc/TutorialHints.gd" id="28_gcvgm"]
 
 [node name="HUDCanvasLayer" type="CanvasLayer" unique_id=1829917660]
@@ -67,39 +68,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-metadata/_edit_use_anchors_ = true
+theme = ExtResource("3_k3th7")
 
-[node name="InteractionPrompt" type="Label" parent="HUD" unique_id=1193440688]
-z_index = 200
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1599018596]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -250.0
-offset_top = 48.0
-offset_right = 250.0
-offset_bottom = 88.0
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 194.0
+offset_right = 125.0
+offset_bottom = 244.0
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractionPrompt" type="Label" parent="HUD/VBoxContainer" unique_id=1193440688]
+z_index = 200
+layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "START EXPEDITION"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_omqfp")
 
-[node name="KeyHint" type="Label" parent="HUD/InteractionPrompt" unique_id=240960219]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_right = 50.0
-offset_bottom = 30.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 20
-text = "(E)"
+[node name="KeyHint" type="Label" parent="HUD/VBoxContainer" unique_id=240960219]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[E]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -116,39 +113,6 @@ theme_override_constants/margin_right = 58
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer" unique_id=1730004857]
 layout_mode = 2
-
-[node name="ResourcesCounter" type="Control" parent="HUD/MarginContainer/VBoxContainer" unique_id=915960098]
-custom_minimum_size = Vector2(300, 50)
-layout_mode = 2
-script = ExtResource("2_xaom8")
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/VBoxContainer/ResourcesCounter" unique_id=1396422376]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 10
-alignment = 2
-
-[node name="Value" type="Label" parent="HUD/MarginContainer/VBoxContainer/ResourcesCounter/HBoxContainer" unique_id=237583456]
-layout_mode = 2
-text = "000000"
-
-[node name="ResourceIcon" type="TextureRect" parent="HUD/MarginContainer/VBoxContainer/ResourcesCounter/HBoxContainer" unique_id=1053525953]
-custom_minimum_size = Vector2(35, 0)
-layout_mode = 2
-texture = ExtResource("5_55bpt")
-stretch_mode = 5
-
-[node name="Label" type="Label" parent="HUD/MarginContainer/VBoxContainer/ResourcesCounter/HBoxContainer" unique_id=205835305]
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 20
-text = "TAB"
-vertical_alignment = 1
 
 [node name="MoneyCounter" type="Control" parent="HUD/MarginContainer/VBoxContainer" unique_id=1376059291]
 custom_minimum_size = Vector2(300, 50)
@@ -266,48 +230,7 @@ stretch_mode = 5
 [node name="Name" type="Label" parent="HUD/MarginContainer/VBoxContainer/ResourceCounter3/HBoxContainer" unique_id=1193120336]
 layout_mode = 2
 
-[node name="BombCounter" type="Control" parent="HUD" unique_id=899302715]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -100.0
-offset_right = -50.0
-offset_bottom = -50.0
-grow_horizontal = 0
-grow_vertical = 0
-script = ExtResource("6_bombcounter")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/BombCounter" unique_id=899302716]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 15
-alignment = 2
-
-[node name="Value" type="Label" parent="HUD/BombCounter/HBoxContainer" unique_id=899302717]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 20
-text = "0/0"
-vertical_alignment = 1
-
-[node name="BombIcon" type="TextureRect" parent="HUD/BombCounter/HBoxContainer" unique_id=899302718]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("7_bombicon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="HUD mockup" type="TextureRect" parent="HUD" unique_id=456746594]
+[node name="HUD frame" type="TextureRect" parent="HUD" unique_id=456746594]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -343,7 +266,7 @@ antialiased = true
 polygon = PackedVector2Array(14, 0, -10, -8, -5, 0, -10, 8)
 
 [node name="ShipRadio" parent="HUD" unique_id=771380091 instance=ExtResource("16_p4bpa")]
-custom_minimum_size = Vector2(600, 0)
+custom_minimum_size = Vector2(600, 120)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -377,58 +300,93 @@ mouse_filter = 2
 texture = ExtResource("14_dds1n")
 metadata/_edit_lock_ = true
 
-[node name="OxygenBarNew" type="HBoxContainer" parent="." unique_id=1313877727]
+[node name="ExpeditionResources" type="GridContainer" parent="." unique_id=1666590042]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -166.0
-offset_top = -100.0
-offset_right = 166.0
-offset_bottom = -30.0
+offset_left = -310.5
+offset_top = -107.0
+offset_right = 310.5
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 0
+columns = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="ExpeditionResources" unique_id=1462024164]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+
+[node name="ResourcesCounter" type="VBoxContainer" parent="ExpeditionResources/MarginContainer" unique_id=350836136 node_paths=PackedStringArray("key_hint")]
+layout_mode = 2
+script = ExtResource("2_xaom8")
+key_hint = NodePath("../../MarginContainer4/KeyHint")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer/ResourcesCounter" unique_id=1396422376]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BagIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer/ResourcesCounter/HBoxContainer" unique_id=1053525953]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("5_55bpt")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer/ResourcesCounter/HBoxContainer" unique_id=237583456]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "000000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="ExpeditionResources" unique_id=1244016476]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
+
+[node name="OxygenBarNew" type="HBoxContainer" parent="ExpeditionResources/MarginContainer2" unique_id=1313877727]
+layout_mode = 2
 script = ExtResource("4_oxygen")
 
-[node name="O2" type="Label" parent="OxygenBarNew" unique_id=279749167]
-layout_mode = 2
-theme = ExtResource("16_jbjhr")
-text = "O₂"
-horizontal_alignment = 1
-
-[node name="OxygenTexture" type="TextureRect" parent="OxygenBarNew" unique_id=1224875552]
-visible = false
+[node name="OxygenIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=112241025]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 texture = ExtResource("15_gmqj4")
-expand_mode = 2
-stretch_mode = 3
+expand_mode = 5
+stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="OxygenBarNew" unique_id=1756937638]
+[node name="VBoxContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=1756937638]
 layout_mode = 2
 
-[node name="Oxy_perc" type="Label" parent="OxygenBarNew/VBoxContainer" unique_id=2039131012]
+[node name="Oxy_perc" type="Label" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/VBoxContainer" unique_id=2039131012]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme = ExtResource("16_jbjhr")
 text = "100"
 horizontal_alignment = 1
 
-[node name="perc" type="Label" parent="OxygenBarNew/VBoxContainer" unique_id=1539936639]
+[node name="perc" type="Label" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/VBoxContainer" unique_id=1539936639]
 layout_mode = 2
 theme = ExtResource("16_jbjhr")
 text = "%"
 horizontal_alignment = 1
 
-[node name="Oxy" type="HBoxContainer" parent="OxygenBarNew" unique_id=1387969885]
+[node name="Oxy" type="HBoxContainer" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=1387969885]
 layout_mode = 2
 
-[node name="_1" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1422833574]
+[node name="_1" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1422833574]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_1" unique_id=672831434]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_1" unique_id=672831434]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -438,12 +396,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_2" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=374128305]
+[node name="_2" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=374128305]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_2" unique_id=843204253]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_2" unique_id=843204253]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -453,12 +411,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_3" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1077986807]
+[node name="_3" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1077986807]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_3" unique_id=1706791565]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_3" unique_id=1706791565]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -468,12 +426,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_4" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1897059013]
+[node name="_4" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1897059013]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_4" unique_id=6156676]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_4" unique_id=6156676]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -483,12 +441,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_5" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1735446378]
+[node name="_5" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1735446378]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_5" unique_id=1938298325]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_5" unique_id=1938298325]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -498,12 +456,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_6" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=524443579]
+[node name="_6" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=524443579]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_6" unique_id=354807007]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_6" unique_id=354807007]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -513,12 +471,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_7" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1092578954]
+[node name="_7" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1092578954]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_7" unique_id=656262907]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_7" unique_id=656262907]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -528,12 +486,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_8" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=385962328]
+[node name="_8" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=385962328]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_8" unique_id=1534926100]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_8" unique_id=1534926100]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -543,12 +501,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_9" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=1816163827]
+[node name="_9" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1816163827]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_9" unique_id=552259942]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_9" unique_id=552259942]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -558,12 +516,12 @@ grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
 
-[node name="_10" type="TextureRect" parent="OxygenBarNew/Oxy" unique_id=874802506]
+[node name="_10" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=874802506]
 layout_mode = 2
 texture = ExtResource("18_o2empty")
 stretch_mode = 2
 
-[node name="Fill" type="TextureRect" parent="OxygenBarNew/Oxy/_10" unique_id=2101300771]
+[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_10" unique_id=2101300771]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -572,6 +530,65 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_jbjhr")
 stretch_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="ExpeditionResources" unique_id=517898422]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer3" unique_id=2108750115 node_paths=PackedStringArray("key_hint")]
+layout_mode = 2
+script = ExtResource("6_bombcounter")
+key_hint = NodePath("../../MarginContainer6/KeyHint")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer3/VBoxContainer" unique_id=899302716]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 2
+
+[node name="BombIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer3/VBoxContainer/HBoxContainer" unique_id=899302718]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("25_gcvgm")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer3/VBoxContainer/HBoxContainer" unique_id=899302717]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "0/0"
+vertical_alignment = 1
+
+[node name="MarginContainer4" type="MarginContainer" parent="ExpeditionResources" unique_id=1451444398]
+layout_mode = 2
+theme_override_constants/margin_top = -10
+
+[node name="KeyHint" type="Label" parent="ExpeditionResources/MarginContainer4" unique_id=205835305]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "[TAB]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer5" type="MarginContainer" parent="ExpeditionResources" unique_id=854072670]
+layout_mode = 2
+
+[node name="MarginContainer6" type="MarginContainer" parent="ExpeditionResources" unique_id=172989248]
+layout_mode = 2
+theme_override_constants/margin_top = -10
+
+[node name="KeyHint" type="Label" parent="ExpeditionResources/MarginContainer6" unique_id=982213283]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "[RMB]"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ChromaticAberration" type="ColorRect" parent="." unique_id=793669502]
 material = ExtResource("20_cn5rm")
@@ -587,6 +604,10 @@ metadata/_edit_lock_ = true
 
 [node name="TutorialHints" type="Node" parent="." unique_id=1432370892]
 script = ExtResource("28_gcvgm")
+spam_clicks = 15
+spam_window = 7.0
+hold_to_retire_sec = 1.5
+oxygen_warn_ratio = 0.44999999999999996
 
 [node name="IdleTimer" type="Timer" parent="TutorialHints" unique_id=916666790]
 unique_name_in_owner = true

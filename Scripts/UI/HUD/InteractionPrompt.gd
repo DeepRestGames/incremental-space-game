@@ -4,6 +4,7 @@ extends Label
 ## order. Overlapping areas are handled by letting the most recent one win, and by
 ## only removing the prompt that actually left.
 var _active: Array[String] = []
+@onready var key_hint: Label = $"../KeyHint"
 
 
 func _ready() -> void:
@@ -47,6 +48,8 @@ func _pop(prompt: String) -> void:
 func _refresh() -> void:
 	if _active.is_empty() or GameManager.is_world_obscured():
 		hide()
+		key_hint.visible = visible
 		return
 	text = _active.back()
 	show()
+	key_hint.visible = visible
