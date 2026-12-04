@@ -207,7 +207,7 @@ const DATABASE: Dictionary = {
 	},
 	"bomb_unlock": {
 		"name": "Unlock Geofracturing Device",
-		"description": "Unlock a powerful device which fractures rocks in an area. Use with space bar.",
+		"description": "Unlock a powerful device which fractures rocks in an area. Use with space bar (⎵) or Right Mouse Button (RMB).",
 		"cost": [{ResourceDB.BLUE_DIAMOND: 1}],
 		"effects": {
 			"bomb_charges": {
