@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://syb24ng5dl8b" path="res://Scenes/Environment/rocks/white_square_rock.tscn" id="3_q0iiv"]
 [ext_resource type="PackedScene" uid="uid://0itrhjtld40u" path="res://Scenes/Environment/rocks/white_triangle_rock_medium.tscn" id="3_yhov4"]
 [ext_resource type="PackedScene" uid="uid://cqsu8owqwvqmd" path="res://Scenes/Environment/rocks/blue_diamond_rock.tscn" id="4_yhov4"]
+[ext_resource type="PackedScene" uid="uid://tpsnqnen1s5g" path="res://Scenes/Environment/rocks/white_triangle_rock_small.tscn" id="5_mngfm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2plyq"]
 shader = ExtResource("2_0athj")
@@ -21,11 +22,17 @@ glow_levels/4 = 0.5
 glow_levels/5 = 0.2
 glow_strength = 1.66
 adjustment_enabled = true
-adjustment_brightness = 0.85
-adjustment_contrast = 1.12
-adjustment_saturation = 1.12
+adjustment_brightness = 0.9
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
 
 [sub_resource type="Resource" id="Resource_5714e"]
+script = ExtResource("2_1b4ln")
+scene = ExtResource("5_mngfm")
+weight = 2.0
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[sub_resource type="Resource" id="Resource_2plyq"]
 script = ExtResource("2_1b4ln")
 scene = ExtResource("3_yhov4")
 weight = 16.0
@@ -67,10 +74,10 @@ player_modulate = Color(0.8719275, 0.93526083, 0.97723854, 1)
 ship_modulate = Color(0.73333335, 0.85882354, 0.9490196, 1)
 
 [node name="SpawnDistribution" parent="Objects/MapCoordinateGenerator" parent_id_path=PackedInt32Array(1573320358) index="0" unique_id=987654321]
-entries = Array[ExtResource("2_1b4ln")]([SubResource("Resource_5714e"), SubResource("Resource_1egrp"), SubResource("Resource_0athj")])
+entries = Array[ExtResource("2_1b4ln")]([SubResource("Resource_5714e"), SubResource("Resource_2plyq"), SubResource("Resource_1egrp"), SubResource("Resource_0athj")])
 
 [node name="Modifiers" parent="Objects" parent_id_path=PackedInt32Array(1539187237) index="6" unique_id=1092594344]
-ambient_color = Color(0.7021107, 0.7021107, 0.76737565, 1)
+ambient_color = Color(0.95, 0.95, 0.95, 1)
 
 [node name="DepthTracker" parent="Objects" parent_id_path=PackedInt32Array(1539187237) index="7" unique_id=1775806529]
 hp_to_open = 1000

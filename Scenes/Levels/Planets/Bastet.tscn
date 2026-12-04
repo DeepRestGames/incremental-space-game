@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="4_1p6vp"]
 [ext_resource type="PackedScene" uid="uid://tpsnqnen1s5g" path="res://Scenes/Environment/rocks/white_triangle_rock_small.tscn" id="4_7ycos"]
 [ext_resource type="PackedScene" uid="uid://0itrhjtld40u" path="res://Scenes/Environment/rocks/white_triangle_rock_medium.tscn" id="5_1p6vp"]
-[ext_resource type="PackedScene" uid="uid://syb24ng5dl8b" path="res://Scenes/Environment/rocks/white_square_rock.tscn" id="6_7ycos"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d3for"]
 shader = ExtResource("2_sptsf")
@@ -34,12 +33,7 @@ metadata/_custom_type_script = "uid://b403aot4lk3oo"
 [sub_resource type="Resource" id="Resource_svvui"]
 script = ExtResource("4_1p6vp")
 scene = ExtResource("5_1p6vp")
-weight = 8.0
-metadata/_custom_type_script = "uid://b403aot4lk3oo"
-
-[sub_resource type="Resource" id="Resource_83fa0"]
-script = ExtResource("4_1p6vp")
-scene = ExtResource("6_7ycos")
+weight = 2.0
 metadata/_custom_type_script = "uid://b403aot4lk3oo"
 
 [node name="Bastet" unique_id=119943232 instance=ExtResource("1_sptsf")]
@@ -75,7 +69,7 @@ min_spawn_count = 50
 max_spawn_count = 100
 
 [node name="SpawnDistribution" parent="Objects/MapCoordinateGenerator" index="0" unique_id=987654321]
-entries = Array[ExtResource("4_1p6vp")]([SubResource("Resource_1egrp"), SubResource("Resource_svvui"), SubResource("Resource_83fa0")])
+entries = Array[ExtResource("4_1p6vp")]([SubResource("Resource_1egrp"), SubResource("Resource_svvui")])
 
 [node name="DepthTracker" parent="Objects" parent_id_path=PackedInt32Array(1539187237) index="7" unique_id=1775806529]
 hp_to_open = 301

@@ -29,8 +29,7 @@
 [ext_resource type="AudioStream" uid="uid://cclila0mwxdt4" path="res://Assets/Audio/SFX/Drilling2.wav" id="16_6tu5v"]
 
 [sub_resource type="Gradient" id="Gradient_d5qys"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.28677687, 0.5198347, 0.7661157, 1)
+offsets = PackedFloat32Array(0, 0.2535971, 0.5233813, 0.77517986, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.8572954, 0.8572954, 0.8572954, 0.8572954, 0.7413223, 0.7413223, 0.7413223, 0.7413223, 0.36109155, 0.36109155, 0.36109155, 0.36109155, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hjp0y"]
@@ -47,7 +46,7 @@ height = 72.3208
 
 [sub_resource type="Animation" id="Animation_0u84n"]
 resource_name = "DrillLeft"
-length = 0.19979999999999998
+length = 0.1998
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1160,7 +1159,7 @@ enabled = false
 energy = 0.8
 texture = SubResource("GradientTexture2D_hjp0y")
 offset = Vector2(0, -40)
-texture_scale = 2.0
+texture_scale = 3.0
 
 [node name="PlayerInput" type="Node2D" parent="." unique_id=1419996874]
 script = ExtResource("2_4wape")

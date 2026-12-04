@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cy5oo1hlihmjd" path="res://Assets/Sprites/player/ShuttleLanded.png" id="2_keioi"]
 [ext_resource type="Texture2D" uid="uid://4vm52amqhimj" path="res://Assets/Sprites/player/shadow.png" id="2_q2n55"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wpc3r"]
-radius = 181.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k3th7"]
+radius = 158.0
+height = 442.0
 
 [node name="ExpeditionShip" type="Area2D" unique_id=644122719 groups=["ExpeditionShip"]]
 script = ExtResource("1_keioi")
@@ -17,7 +18,8 @@ texture = ExtResource("2_q2n55")
 
 [node name="ExpeditionShipInteractionArea" type="CollisionShape2D" parent="." unique_id=556325045]
 position = Vector2(0, 60)
-shape = SubResource("CircleShape2D_wpc3r")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_k3th7")
 
 [node name="ExpeditionShipBodySprite" type="Sprite2D" parent="." unique_id=690489644]
 unique_name_in_owner = true

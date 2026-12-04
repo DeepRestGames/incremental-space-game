@@ -2,7 +2,7 @@ class_name BaseValuesDB
 
 # Player Stats
 const MOVEMENT_SPEED: float = 600.0
-const OXYGEN_TANK_CAPACITY: float = 15  # O2 units (= expedition seconds at BASE_OXYGEN_DRAIN_RATE = 1)
+const OXYGEN_TANK_CAPACITY: float = 20  # O2 units (= expedition seconds at BASE_OXYGEN_DRAIN_RATE = 1)
 const MAX_HP: int = 3
 const INVINCIBILITY_COOLDOWN: float = 0.5
 const BASE_OXYGEN_DRAIN_RATE: float = 1  # drain rate in O2units / seconds#
