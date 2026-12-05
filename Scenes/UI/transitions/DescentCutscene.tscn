@@ -75,7 +75,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_xpgcd")
-gem_flight_time = 0.65
+gem_flight_time = 0.5
 gem_scale = 1.0
 
 [node name="Walls" type="ColorRect" parent="." unique_id=1834464426]

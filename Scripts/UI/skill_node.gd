@@ -44,6 +44,7 @@ var width: int = 6
 @onready var skill_icon: TextureRect = $SkillIcon
 @onready var progress_bar_background: TextureRect = $ProgressBarBackground
 @onready var radial_progress_bar: TextureRect = $RadialProgressBar
+@onready var glow: TextureRect = $Glow
 #@onready var too_expensive_overlay: Panel = $TooExpensiveOverlay
 
 
@@ -79,6 +80,14 @@ func _ready() -> void:
 
 		# Refresh the affordability outline whenever money changes
 		EventBus.update_HUD.connect(update_appearance)
+		
+		# Endless sine "breathing". 
+		# The skill tree is PROCESS_MODE_ALWAYS, so it keeps pulsing while the game is paused.
+		var pulse := create_tween().set_loops()
+		pulse.tween_property(glow, "scale", Vector2.ONE * 1.15, 0.9) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		pulse.tween_property(glow, "scale", Vector2.ONE * 0.9, 0.9) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	_apply_icon()
 	update_appearance()
@@ -307,6 +316,7 @@ func update_appearance() -> void:
 		border.modulate = COLOR_BRIGHT
 		skill_icon.texture = icon
 		skill_icon.modulate = COLOR_BRIGHT
+		glow.visible = false  # only the else below turns it on
 		progress_bar_background.visible = partial
 		radial_progress_bar.visible = partial
 		if partial:
@@ -324,3 +334,6 @@ func update_appearance() -> void:
 			# Reachable, new OR partly bought, but the next rank costs too much.
 			border.modulate = COLOR_BRIGHT_OFF
 			skill_icon.modulate = COLOR_BRIGHT_OFF
+		else:
+			# None of the cases above: reachable, not maxed, affordable → buy me!
+			glow.visible = true

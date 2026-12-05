@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://gx4f5wal3t4g"]
 
 [ext_resource type="Script" uid="uid://sg7ebfs3xoyo" path="res://Scripts/UI/skill_node.gd" id="1_x5hwc"]
+[ext_resource type="Texture2D" uid="uid://bsnhljy1tngvp" path="res://Assets/Sprites/particles/chipGlow.png" id="2_hditi"]
 [ext_resource type="Texture2D" uid="uid://7h5snrnsopfi" path="res://Assets/UI/skill tree/CircleFull.svg" id="2_kve0u"]
 [ext_resource type="Texture2D" uid="uid://egaajamegneg" path="res://Assets/UI/skill tree/CircleEmpty.svg" id="3_8j0vp"]
 [ext_resource type="Texture2D" uid="uid://hf5etkk0or5a" path="res://Assets/UI/skill tree/CircleProgressEmpty.svg" id="4_aeo0v"]
 [ext_resource type="Shader" uid="uid://2uxlbjsmbt5e" path="res://Shaders/radial_progress_bar.gdshader" id="5_8j0vp"]
 [ext_resource type="Texture2D" uid="uid://cpogcg0kvmiaw" path="res://Assets/UI/skill tree/skill icons/Clear.svg" id="6_8j0vp"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hditi"]
+blend_mode = 1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fqhwd"]
 shader = ExtResource("5_8j0vp")
@@ -36,6 +40,21 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_x5hwc")
+
+[node name="Glow" type="TextureRect" parent="." unique_id=1292194484]
+visible = false
+material = SubResource("CanvasItemMaterial_hditi")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.4
+anchor_top = -0.4
+anchor_right = 1.4
+anchor_bottom = 1.4
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_hditi")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="BackgroundFill" type="TextureRect" parent="." unique_id=405943773]
 modulate = Color(0.08, 0.16, 0.28, 1)
@@ -102,7 +121,7 @@ stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
 [node name="SkillIcon" type="TextureRect" parent="." unique_id=917086456]
-modulate = Color(0.05, 0.95, 0.95, 1)
+modulate = Color(0.051, 0.949, 0.949, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.2
