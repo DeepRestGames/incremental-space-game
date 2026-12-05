@@ -7,6 +7,10 @@ extends CanvasLayer
 
 ## Opened on top of the skill tree
 var _over_skill_tree := false
+## Seconds for each half of the open/close (width, then height).
+@export var anim_time: float = 0.08
+var _tween: Tween
+
 
 func _ready() -> void:
 	_panel.hide()
@@ -16,7 +20,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
-		if _panel.visible:
+		if GameManager.inventory_open:
 			_close()
 		elif _can_open():
 			_open()
@@ -26,7 +30,7 @@ func _input(event: InputEvent) -> void:
 			# (+ il non mettere unhandled_input invece di _input)
 			return  
 		get_viewport().set_input_as_handled()
-	elif _panel.visible and event.is_action_pressed("ui_cancel"):
+	elif GameManager.inventory_open and event.is_action_pressed("ui_cancel"):
 		# Così ESC lo chiude invece di andare in pausa sopra all'inventario
 		_close()
 		get_viewport().set_input_as_handled()
@@ -44,17 +48,39 @@ func _open() -> void:
 	_panel.show()
 	GameManager.inventory_open = true
 	_refresh()
+	_play(true)
 
 
-func _close() -> void:
-	_panel.hide()
+func _close(animate := true) -> void:
 	GameManager.inventory_open = false
-	
+	if animate:
+		_play(false)  # hides the panel when the animation ends
+	else:
+		_panel.hide()
+
+
 ## Freed while open (death, extraction, descent): release the global flag,
 ## or GameManager would think the inventory is still covering the screen.
 func _exit_tree() -> void:
-	if _panel.visible:
-		_close()
+	if GameManager.inventory_open:
+		# No animation: a node leaving the tree can't run a tween.
+		_close(false)
+
+
+## Same "slit" as radio: opens wide first, then tall; closes in reverse.
+func _play(opening: bool) -> void:
+	if _tween:
+		_tween.kill()
+	# Keep animating even when opened over the (paused) skill tree.
+	_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD)
+	if opening:
+		_panel.scale = Vector2(0.0, 0.04)
+		_tween.tween_property(_panel, "scale:x", 1.0, anim_time).set_ease(Tween.EASE_OUT)
+		_tween.tween_property(_panel, "scale:y", 1.0, anim_time).set_ease(Tween.EASE_OUT)
+	else:
+		_tween.tween_property(_panel, "scale:y", 0.04, anim_time).set_ease(Tween.EASE_IN)
+		_tween.tween_property(_panel, "scale:x", 0.0, anim_time).set_ease(Tween.EASE_IN)
+		_tween.tween_callback(_panel.hide)
 
 
 func _refresh() -> void:

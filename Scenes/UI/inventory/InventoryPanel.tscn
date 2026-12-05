@@ -18,6 +18,7 @@ offset_top = -172.0
 offset_right = 304.0
 offset_bottom = -60.0
 grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("1_24myb")
 
 [node name="Margin" type="MarginContainer" parent="Panel" unique_id=1815004573]
