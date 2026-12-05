@@ -11,6 +11,20 @@ var selected_level_id: String = LevelDB.DEFAULT_LEVEL_ID
 # NOTE: Not saved: every expedition starts at the top.
 var current_depth: int = 0
 
+## How direct travel unlocks a layer.
+# TODO: choose (on reach: just need to reach. on extract: need to escape safely)
+enum LayerUnlockMode { ON_REACH, ON_EXTRACT }
+var layer_unlock_mode := LayerUnlockMode.ON_REACH
+## Skill required before any layer can be picked directly. "" = no skill needed.
+var direct_descent_skill: String = ""
+
+## Per level id: deepest layer ever reached / ever returned to the ship from.
+# NOTE: not saved yet (save system is deferred).
+var _max_depth_reached: Dictionary[String, int] = {}
+var _max_depth_extracted: Dictionary[String, int] = {}
+## Layer the next expedition starts on, chosen in the level select. 0 = surface.
+var selected_depth: int = 0
+
 ## Player oxygen/HP/bombs handed from one layer to the next. Empty when not descending.
 # TODO: might expand with other resources
 var _carried_player_state: Dictionary = {}
@@ -197,13 +211,13 @@ func _process(delta: float) -> void:
 		expedition_grace_remaining = max(expedition_grace_remaining - delta, 0.0)
 
 
-## Records which level the next expedition will run on.
-func select_level(level_id: String) -> void:
+## Records which level (and which of its layers) the next expedition runs on.
+func select_level(level_id: String, depth: int = 0) -> void:
 	if not LevelDB.has_level(level_id):
 		push_error("GameManager: cannot select unknown level '%s'." % level_id)
 		return
 	selected_level_id = level_id
-
+	selected_depth = depth
 
 func get_selected_level_path() -> String:
 	return LevelDB.get_scene_path(selected_level_id)
@@ -231,12 +245,30 @@ func is_level_unlocked(level: LevelData) -> bool:
 ## True when the planet has a layer below the one the player is on.
 func can_descend() -> bool:
 	return get_selected_level().has_layer_below(current_depth)
+
+
+## Deepest layer the player may start an expedition on. The ONE gate the UI asks.
+func get_max_selectable_depth(level: LevelData) -> int:
+	if level == null:
+		return 0
+	# A skill is set and we own 0 ranks of it: direct travel is locked.
+	if direct_descent_skill != "" and get_skill_points(direct_descent_skill) <= 0:
+		return 0
+	var record := _max_depth_reached if layer_unlock_mode == LayerUnlockMode.ON_REACH else _max_depth_extracted
+	# Never offer a layer the planet no longer has (e.g. a layer removed in an update).
+	return mini(record.get(level.id, 0), level.layer_paths.size())
+
+
+## Keeps the deepest value per level: a shallower run never lowers the record.
+func _record_depth(record: Dictionary[String, int], depth: int) -> void:
+	record[selected_level_id] = maxi(record.get(selected_level_id, 0), depth)
 	
 ## Takes the player one layer down. Cargo is kept: it lives here, not in the scene.
 func descend() -> void:
 	if transitioning or not can_descend():
 		return
 	current_depth += 1
+	_record_depth(_max_depth_reached, current_depth)
 	_start_landing_grace()
 	_deposit_backpack()
 	if player:
@@ -276,7 +308,9 @@ func is_expedition_starting() -> bool:
 
 func on_expedition_started() -> void:
 	expedition_started = true
-	current_depth = 0
+	# Start on the chosen layer, clamped in case the unlock rule changed since it was picked.
+	# AGAIN on ExpeditionEnded re-runs this, so it relaunches on the same layer.
+	current_depth = clampi(selected_depth, 0, get_max_selectable_depth(get_selected_level()))
 	
 	_start_landing_grace()
 	_expedition_start_time_msec = Time.get_ticks_msec()
@@ -299,6 +333,9 @@ func end_expedition(success: bool=true, reason: String="") -> void:
 
 	expedition_success = success
 	expedition_end_reason = reason
+	# Only a run that made it back to the ship counts as "extracted" from its layer.
+	if success:
+		_record_depth(_max_depth_extracted, current_depth)
 	expedition_grace_remaining = 0.0
 
 	# Calculate stats

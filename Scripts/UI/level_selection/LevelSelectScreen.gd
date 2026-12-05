@@ -7,9 +7,11 @@ extends Control
 signal planet_selected(level: LevelData)
 
 var selected_level: LevelData
+## Layer the player picked in %LayerBar. 0 = surface.
+var selected_depth: int = 0
 
 var _group := ButtonGroup.new()
-
+var _layer_group := ButtonGroup.new()
 
 func _ready() -> void:
 	hide()
@@ -23,8 +25,6 @@ func _ready() -> void:
 		# Mouse click and arrow keys both end up here: either way the
 		# button gets the focus, and the focused planet is the selected one.
 		b.focus_entered.connect(_select.bind(b))
-	planet_selected.connect(%NodesPanel.show_level)
-	planet_selected.connect(%HazardsPanel.show_level)
 	EventBus.stats_changed.connect(_on_stats_changed)
 	# Run on its own (F6): open straight away, for testing.
 	if get_parent() == get_tree().root:
@@ -60,15 +60,47 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_start_pressed() -> void:
 	if selected_level == null or not GameManager.is_level_unlocked(selected_level):
 		return
-	GameManager.select_level(selected_level.id)
+	GameManager.select_level(selected_level.id, selected_depth)
 	close()
 	EventBus.expedition_started.emit()
 
 func _select(b: PlanetButton) -> void:
 	b.button_pressed = true
 	selected_level = b.level
+	# Same planet as the last launch: reopen on the layer picked then. Another planet: surface.
+	selected_depth = GameManager.selected_depth if b.level.id == GameManager.selected_level_id else 0
+	_refresh_layers()
 	planet_selected.emit(b.level)
 
+## Rebuilds %LayerBar for the selected planet and redraws the panels for the chosen layer.
+func _refresh_layers() -> void:
+	for child in %LayerBar.get_children():
+		%LayerBar.remove_child(child)
+		child.queue_free()
+	var max_depth := GameManager.get_max_selectable_depth(selected_level)
+	# The chosen layer may no longer be allowed (unlock rule or skill changed).
+	selected_depth = clampi(selected_depth, 0, max_depth)
+	# Nothing unlocked below the surface: no choice to make, so no bar.
+	%LayerBar.visible = max_depth > 0
+	for depth in max_depth + 1:
+		var b := Button.new()
+		b.text = "Surface" if depth == 0 else "Depth %d" % depth
+		b.toggle_mode = true
+		b.button_group = _layer_group
+		b.button_pressed = depth == selected_depth
+		b.pressed.connect(_select_depth.bind(depth))
+		%LayerBar.add_child(b)
+	_show_preview()
+
+
+func _select_depth(depth: int) -> void:
+	selected_depth = depth
+	_show_preview()
+
+
+func _show_preview() -> void:
+	%NodesPanel.show_level(selected_level, selected_depth)
+	%HazardsPanel.show_level(selected_level, selected_depth)
 
 func _planet_buttons() -> Array[PlanetButton]:
 	var out: Array[PlanetButton] = []
@@ -91,4 +123,5 @@ func _on_stats_changed() -> void:
 	for b in _planet_buttons():
 		b.refresh()
 	if selected_level and GameManager.is_level_unlocked(selected_level):
-		planet_selected.emit(selected_level)
+		# A skill may open (or close) direct travel too, so rebuild the bar, not just the panels.
+		_refresh_layers()

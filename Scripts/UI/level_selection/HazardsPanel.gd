@@ -7,11 +7,11 @@ extends PanelContainer
 @export var oxygen_icon: Texture2D
 
 
-func show_level(level: LevelData) -> void:
+func show_level(level: LevelData, depth: int = 0) -> void:
 	for child in %Rows.get_children():
 		%Rows.remove_child(child)
 		child.queue_free()
-	var info := LevelPreview.read(level)
+	var info := LevelPreview.read(level, depth)
 	# Worked out from the planet's own number, so the text can't drift from it.
 	var oxy: float = info["oxygen_multiplier"]
 	if oxy > 1.0:

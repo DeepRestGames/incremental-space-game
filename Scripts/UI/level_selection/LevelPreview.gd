@@ -13,22 +13,26 @@ static func clear_cache() -> void:
 
 ## {rocks: [{texture, pct, drops: [{icon, text}]}],
 ##  conditions: [LevelCondition], oxygen_multiplier: float}
-## Rocks are sorted most common first.
-static func read(level: LevelData) -> Dictionary:
-	if _cache.has(level.id):
-		return _cache[level.id]
+## Rocks are sorted most common first. depth 0 = surface, 1+ = layers below.
+static func read(level: LevelData, depth: int = 0) -> Dictionary:
+	# One cache entry per layer: "bastet:0" is the surface, "bastet:1" the first layer down.
+	var key := "%s:%d" % [level.id, depth]
+	if _cache.has(key):
+		return _cache[key]
 	var info := {"rocks": [], "conditions": [], "oxygen_multiplier": 1.0}
-	if level.is_playable():
+	var path := level.get_scene_path_at(depth)
+	# "" = this planet has no such layer: return the empty info instead of crashing.
+	if level.is_playable() and path != "":
 		# Instanced but never added to the tree: _ready() doesn't run, so the
 		# planet generates nothing - we only read its configuration.
-		var planet: Node = load(level.scene_path).instantiate()
+		var planet: Node = load(path).instantiate()
 		info["rocks"] = _read_rocks(planet)
 		var mods := LevelModifiers.of(planet)
 		if mods:
 			info["conditions"] = mods.get_conditions()
 			info["oxygen_multiplier"] = mods.get_oxygen_drain_multiplier()
 		planet.free()
-	_cache[level.id] = info
+	_cache[key] = info
 	return info
 
 
