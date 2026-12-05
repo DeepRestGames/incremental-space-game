@@ -484,7 +484,6 @@ func is_modal_ui_open() -> bool:
 	return (skill_tree_open
 			or level_select_open
 			or confirmation_popup_open
-			or inventory_open
 			or transitioning
 			or processor_open)
 ## The world is covered: world-space HUD elements should hide.

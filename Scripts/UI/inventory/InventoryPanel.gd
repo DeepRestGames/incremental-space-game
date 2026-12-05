@@ -5,8 +5,6 @@ extends CanvasLayer
 @onready var _capacity: Label = %Capacity
 @onready var _list: ResourceList = %List
 
-## True only if this panel paused the game.
-var _paused_by_me := false
 ## Opened on top of the skill tree
 var _over_skill_tree := false
 
@@ -43,9 +41,6 @@ func _can_open() -> bool:
 
 func _open() -> void:
 	_over_skill_tree = GameManager.skill_tree_open
-	if not GameManager.game_paused:
-		GameManager.game_paused = true
-		_paused_by_me = true
 	_panel.show()
 	GameManager.inventory_open = true
 	_refresh()
@@ -54,9 +49,12 @@ func _open() -> void:
 func _close() -> void:
 	_panel.hide()
 	GameManager.inventory_open = false
-	if _paused_by_me:
-		_paused_by_me = false
-		GameManager.game_paused = false
+	
+## Freed while open (death, extraction, descent): release the global flag,
+## or GameManager would think the inventory is still covering the screen.
+func _exit_tree() -> void:
+	if _panel.visible:
+		_close()
 
 
 func _refresh() -> void:
