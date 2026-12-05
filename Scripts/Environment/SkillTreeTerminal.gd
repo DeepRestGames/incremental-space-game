@@ -5,8 +5,11 @@ extends Area2D
 
 var player_in_area: bool = false
 
-func _ready() -> void:
-	EventBus.action_trigger_interact.connect(check_interaction)
+## A fresh press only
+func _unhandled_input(event: InputEvent) -> void:
+	if player_in_area and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		check_interaction()
 
 
 func check_interaction() -> void:

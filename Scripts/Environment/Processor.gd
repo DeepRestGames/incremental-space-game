@@ -15,10 +15,19 @@ var player_in_area: bool = false
 var _shake_timer: float = 0.0
 
 func _ready() -> void:
-	EventBus.action_trigger_interact.connect(check_interaction)
 	# The panel pauses the game, but the machine keeps working, so keep shaking.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+## A fresh press only, like the ship and the hole (not the drill tick signal).
+func _unhandled_input(event: InputEvent) -> void:
+	# The machine runs with PROCESS_MODE_ALWAYS (so it keeps shaking), which means it
+	# also gets input while its own panel has paused the game. Only open from the
+	# world: closing stays with the panel (ESC / its button), as before.
+	if get_tree().paused:
+		return
+	if player_in_area and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		check_interaction()
 
 func _process(delta: float) -> void:
 	if not ProcessorManager.is_working():

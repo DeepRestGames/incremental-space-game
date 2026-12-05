@@ -10,10 +10,14 @@ var player_in_area: bool = false
 
 func _ready() -> void:
 	modulate = ship_modulate
-	EventBus.action_trigger_interact.connect(check_ship_interaction)
 	if custom_texture:
 		%ExpeditionShipBodySprite.texture = custom_texture
 
+## A fresh press only
+func _unhandled_input(event: InputEvent) -> void:
+	if player_in_area and event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		check_ship_interaction()
 
 func check_ship_interaction() -> void:
 	if player_in_area:
