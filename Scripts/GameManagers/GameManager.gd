@@ -24,6 +24,9 @@ var _max_depth_reached: Dictionary[String, int] = {}
 var _max_depth_extracted: Dictionary[String, int] = {}
 ## Layer the next expedition starts on, chosen in the level select. 0 = surface.
 var selected_depth: int = 0
+## What the last descent did, for the descent cutscene to show:
+## {deposited: {id: amount}, oxygen_from: 0..1, oxygen_to: 0..1}
+var descent_report: Dictionary = {}
 
 ## Player oxygen/HP/bombs handed from one layer to the next. Empty when not descending.
 # TODO: might expand with other resources
@@ -270,11 +273,18 @@ func descend() -> void:
 	current_depth += 1
 	_record_depth(_max_depth_reached, current_depth)
 	_start_landing_grace()
+
+	# Snapshot BEFORE depositing: _deposit_backpack() empties the backpack.
+	descent_report = {"deposited": expedition_player_resources.duplicate(), "oxygen_from": 0.0, "oxygen_to": 0.0}
 	_deposit_backpack()
 	if player:
+		descent_report["oxygen_from"] = player.current_oxygen / player.max_oxygen
 		# Descending refills half the tank (testing value), never above full.
+		# TODO: change if we want different % than 50%
 		player.current_oxygen = minf(player.current_oxygen + 0.5 * player.max_oxygen, player.max_oxygen)
+		descent_report["oxygen_to"] = player.current_oxygen / player.max_oxygen
 		_carried_player_state = player.get_carry_state()
+
 	TransitionManager.change_scene_descent(get_selected_level().get_scene_path_at(current_depth))
 
 ## Returns the carried state once, then forgets it, so a later fresh Player

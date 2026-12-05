@@ -31,7 +31,7 @@ var _ship_base_rot: float
 
 @onready var player_rig: Node2D = %PlayerRig
 @onready var ship_rig: Node2D = %ShipRig
-
+@onready var oxygen_meter: OxygenCounter = %OxygenMeter
 
 func _ready() -> void:
 	_player_base_pos = player_rig.position
@@ -70,6 +70,7 @@ func play_enter() -> void:
 ## Holds the freefall, then plunges both rigs out the bottom while fading out.
 func play_hold_and_exit() -> void:
 	var hold_tween := create_tween()
+	_show_oxygen_refill(GameManager.descent_report)
 	hold_tween.tween_interval(hold_duration)
 	await hold_tween.finished
 
@@ -83,9 +84,26 @@ func play_hold_and_exit() -> void:
 	await _drop_tween.finished
 
 	hide()
+	oxygen_meter.hide()
 	_rig_offset_y = 0.0
 	modulate.a = 1.0
 
+## Plays the tank refill on a copy of the HUD oxygen bar, during the hold.
+func _show_oxygen_refill(report: Dictionary) -> void:
+	if not report.has("oxygen_from"):
+		return  # F6 preview or a transition that isn't a descent
+	# The ratio stands in for "current": with max 1.0 the bar reads it directly.
+	oxygen_meter.on_update_oxygen(report["oxygen_from"], 1.0)
+	oxygen_meter.fade_in()
+	var tween := create_tween()
+	# A short beat first, so the eye finds the bar before it moves.
+	tween.tween_interval(0.25)
+	# Feed it the same function the Player feeds the HUD every frame:
+	# segments, blink and colors all come for free.
+	tween.tween_method(oxygen_meter.on_update_oxygen.bind(1.0),
+			report["oxygen_from"], report["oxygen_to"], hold_duration * 0.6) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		
 func _process(delta: float) -> void:
 	_time += delta
 	_update_rigs()

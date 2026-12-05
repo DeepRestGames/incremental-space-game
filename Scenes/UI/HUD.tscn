@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://qe84tw2v6xbm" path="res://Scripts/UI/HUD/ResourceCounter.gd" id="2_xaom8"]
 [ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="3_k3th7"]
 [ext_resource type="PackedScene" uid="uid://d3ixveovn637y" path="res://Scenes/UI/PauseMenu.tscn" id="3_pausemenu"]
-[ext_resource type="Script" uid="uid://b1h6en5b604x6" path="res://Scripts/UI/HUD/OxygenCounter.gd" id="4_oxygen"]
 [ext_resource type="Texture2D" uid="uid://f7045lqwy05n" path="res://Assets/UI/HUD/bagHUD.svg" id="5_55bpt"]
 [ext_resource type="PackedScene" uid="uid://cx4f5wal3t4pa" path="res://Scenes/UI/elements/ConfirmationPopup.tscn" id="5_confirmationpopup"]
 [ext_resource type="Script" uid="uid://dr7vi4ci7k7vu" path="res://Scripts/UI/HUD/BombCounter.gd" id="6_bombcounter"]
@@ -20,11 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://d4f1sfj1pbhqq" path="res://Scenes/UI/ExpeditionIntro.tscn" id="13_intro"]
 [ext_resource type="Texture2D" uid="uid://d1pk75jr5hq0n" path="res://Assets/UI/HUD/redVignette.svg" id="14_dds1n"]
 [ext_resource type="Script" uid="uid://bjq2cwyn63mmj" path="res://Scripts/UI/HUD/ShipIndicator.gd" id="15_5h4o4"]
-[ext_resource type="Texture2D" uid="uid://bvjhtluwi86x4" path="res://Assets/UI/HUD/miniO2HUD.svg" id="15_gmqj4"]
-[ext_resource type="Theme" uid="uid://bgbggt38glq0v" path="res://Assets/UI/Themes/HUD_theme.tres" id="16_jbjhr"]
 [ext_resource type="PackedScene" uid="uid://bunkaeqa2kl3f" path="res://Scenes/UI/misc/ShipRadio.tscn" id="16_p4bpa"]
-[ext_resource type="Texture2D" uid="uid://c7yiw74xjb0pq" path="res://Assets/UI/HUD/O2barFull.svg" id="17_jbjhr"]
-[ext_resource type="Texture2D" uid="uid://baab6f6ycatf3" path="res://Assets/UI/HUD/O2barEmpty.svg" id="18_o2empty"]
+[ext_resource type="PackedScene" uid="uid://iouq2jv2lbgj" path="res://Scenes/UI/HUD/OxygenBar.tscn" id="20_0n5r3"]
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
 [ext_resource type="Texture2D" uid="uid://i8webf3ed8si" path="res://Assets/UI/HUD/miniBombsHUD.svg" id="25_gcvgm"]
@@ -351,185 +347,10 @@ size_flags_vertical = 4
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_right = 30
 
-[node name="OxygenBarNew" type="HBoxContainer" parent="ExpeditionResources/MarginContainer2" unique_id=1313877727]
+[node name="OxygenBarNew" parent="ExpeditionResources/MarginContainer2" unique_id=2095357853 node_paths=PackedStringArray("vignette", "chromatic_aberration") instance=ExtResource("20_0n5r3")]
 layout_mode = 2
-script = ExtResource("4_oxygen")
-
-[node name="OxygenIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=112241025]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-texture = ExtResource("15_gmqj4")
-expand_mode = 5
-stretch_mode = 5
-
-[node name="VBoxContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=1756937638]
-layout_mode = 2
-
-[node name="Oxy_perc" type="Label" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/VBoxContainer" unique_id=2039131012]
-custom_minimum_size = Vector2(64, 0)
-layout_mode = 2
-theme = ExtResource("16_jbjhr")
-text = "100"
-horizontal_alignment = 1
-
-[node name="perc" type="Label" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/VBoxContainer" unique_id=1539936639]
-layout_mode = 2
-theme = ExtResource("16_jbjhr")
-text = "%"
-horizontal_alignment = 1
-
-[node name="Oxy" type="HBoxContainer" parent="ExpeditionResources/MarginContainer2/OxygenBarNew" unique_id=1387969885]
-layout_mode = 2
-
-[node name="_1" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1422833574]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_1" unique_id=672831434]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_2" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=374128305]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_2" unique_id=843204253]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_3" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1077986807]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_3" unique_id=1706791565]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_4" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1897059013]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_4" unique_id=6156676]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_5" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1735446378]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_5" unique_id=1938298325]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_6" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=524443579]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_6" unique_id=354807007]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_7" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1092578954]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_7" unique_id=656262907]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_8" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=385962328]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_8" unique_id=1534926100]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_9" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=1816163827]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_9" unique_id=552259942]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
-
-[node name="_10" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy" unique_id=874802506]
-layout_mode = 2
-texture = ExtResource("18_o2empty")
-stretch_mode = 2
-
-[node name="Fill" type="TextureRect" parent="ExpeditionResources/MarginContainer2/OxygenBarNew/Oxy/_10" unique_id=2101300771]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("17_jbjhr")
-stretch_mode = 2
+vignette = NodePath("../../../VignetteAsphyxiating")
+chromatic_aberration = NodePath("../../../ChromaticAberration")
 
 [node name="MarginContainer3" type="MarginContainer" parent="ExpeditionResources" unique_id=517898422]
 layout_mode = 2

@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://iouq2jv2lbgj"]
+
+[ext_resource type="Script" uid="uid://b1h6en5b604x6" path="res://Scripts/UI/HUD/OxygenCounter.gd" id="1_ek8u8"]
+[ext_resource type="Texture2D" uid="uid://bvjhtluwi86x4" path="res://Assets/UI/HUD/miniO2HUD.svg" id="2_l6w8k"]
+[ext_resource type="Theme" uid="uid://bgbggt38glq0v" path="res://Assets/UI/Themes/HUD_theme.tres" id="3_t7a7j"]
+[ext_resource type="Texture2D" uid="uid://baab6f6ycatf3" path="res://Assets/UI/HUD/O2barEmpty.svg" id="4_1mljs"]
+[ext_resource type="Texture2D" uid="uid://c7yiw74xjb0pq" path="res://Assets/UI/HUD/O2barFull.svg" id="5_tt5px"]
+
+[node name="OxygenBarNew" type="HBoxContainer" unique_id=2095357853]
+script = ExtResource("1_ek8u8")
+
+[node name="OxygenIcon" type="TextureRect" parent="." unique_id=576855741]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_l6w8k")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=700336981]
+layout_mode = 2
+
+[node name="Oxy_perc" type="Label" parent="VBoxContainer" unique_id=634072789]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme = ExtResource("3_t7a7j")
+text = "100"
+horizontal_alignment = 1
+
+[node name="perc" type="Label" parent="VBoxContainer" unique_id=1441850031]
+layout_mode = 2
+theme = ExtResource("3_t7a7j")
+text = "%"
+horizontal_alignment = 1
+
+[node name="Oxy" type="HBoxContainer" parent="." unique_id=1963923637]
+layout_mode = 2
+
+[node name="_1" type="TextureRect" parent="Oxy" unique_id=547745184]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_1" unique_id=31353634]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_2" type="TextureRect" parent="Oxy" unique_id=594912049]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_2" unique_id=1200700787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_3" type="TextureRect" parent="Oxy" unique_id=1447322024]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_3" unique_id=486997394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_4" type="TextureRect" parent="Oxy" unique_id=1862953428]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_4" unique_id=2051797963]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_5" type="TextureRect" parent="Oxy" unique_id=1390889263]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_5" unique_id=229162912]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_6" type="TextureRect" parent="Oxy" unique_id=560981713]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_6" unique_id=1065855335]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_7" type="TextureRect" parent="Oxy" unique_id=147098167]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_7" unique_id=2051494787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_8" type="TextureRect" parent="Oxy" unique_id=1005940068]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_8" unique_id=1779993849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_9" type="TextureRect" parent="Oxy" unique_id=2144187837]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_9" unique_id=693970287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
+
+[node name="_10" type="TextureRect" parent="Oxy" unique_id=116059837]
+layout_mode = 2
+texture = ExtResource("4_1mljs")
+stretch_mode = 2
+
+[node name="Fill" type="TextureRect" parent="Oxy/_10" unique_id=406919893]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_tt5px")
+stretch_mode = 2
