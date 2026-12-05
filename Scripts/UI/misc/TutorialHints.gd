@@ -6,6 +6,7 @@ const TIP_MOVE := &"move"
 const TIP_MINE := &"mine"
 const TIP_MINE_SPAM := &"mine_spam"
 const TIP_OXYGEN_LOW := &"oxygen_low"
+const TIP_INVENTORY_FULL := &"inventory_full"
 
 @export_group("Messages")
 # TODO: make programmatic (without hard coding commands)
@@ -13,6 +14,7 @@ const TIP_OXYGEN_LOW := &"oxygen_low"
 @export var mine_tip: String = "Hold Left Click over a rock to mine it."
 @export var mine_spam_tip: String = "HOLD Left Click / E to mine!"
 @export var oxygen_low_tip: String = "Oxygen low! Head back to the ship before it runs out."
+@export var inventory_full_tip: String = "Your inventory is full! Head back to the ship to deposit."
 
 @export_group("Click Spam")
 ## Separate clicks within `spam_window` seconds that trigger `mine_spam_tip`.
@@ -25,12 +27,15 @@ const TIP_OXYGEN_LOW := &"oxygen_low"
 
 @export_group("Oxygen Warning")
 @export_range(0.1, 0.9) var oxygen_warn_ratio: float = 0.5
-## How many separate crossings below `oxygen_warn_ratio` show the radio tip.
-@export var oxygen_warn_max_times: int = 2
+## How many separate crossings below `oxygen_warn_ratio` show the radio tip. 0 = every time, every run.
+@export var oxygen_warn_max_times: int = 0
 
 var _tap_times: Array[float] = []
 var _hold_duration: float = 0.0
 var _was_above_oxygen_warn: bool = true
+## Edge flag: alert once when the backpack BECOMES full, not on every HUD refresh.
+## The HUD is rebuilt each run/layer with an empty backpack, so it re-arms by itself.
+var _was_inventory_full: bool = false
 var _active_tip: StringName = &""
 var _comply_time: float = 0.0
 var _mined_during_tip: bool = false
@@ -43,6 +48,7 @@ func _ready() -> void:
 	EventBus.breakable_damaged.connect(_on_breakable_damaged)
 	EventBus.update_oxygen_HUD.connect(_on_update_oxygen)
 	EventBus.player_enter_expedition_return_area.connect(_on_enter_ship_return)
+	EventBus.update_HUD.connect(_on_update_HUD)
 	idle_timer.timeout.connect(_on_idle_timeout)
 	_arm_idle_timer()
 
@@ -117,7 +123,7 @@ func _on_breakable_damaged(_damage: int, _is_crit: bool) -> void:
 
 
 func _on_enter_ship_return() -> void:
-	if _active_tip == TIP_OXYGEN_LOW:
+	if _active_tip == TIP_OXYGEN_LOW or _active_tip == TIP_INVENTORY_FULL:
 		_dismiss_active_tip()
 
 
@@ -129,6 +135,16 @@ func _on_update_oxygen(current: float, max_val: float) -> void:
 		_show_tip(TIP_OXYGEN_LOW, oxygen_low_tip, oxygen_warn_max_times, true)
 	_was_above_oxygen_warn = ratio > oxygen_warn_ratio
 
+## add_resource() emits update_HUD on every pickup, so this sees the moment the backpack fills.
+func _on_update_HUD() -> void:
+	if not GameManager.expedition_started:
+		return
+	var full := GameManager.is_inventory_full()
+	# Lower priority than oxygen: while oxygen is low, that alert already says "go back".
+	# (The opposite is free: an oxygen alert simply replaces this one on the radio.)
+	if full and not _was_inventory_full and _was_above_oxygen_warn:
+		_show_tip(TIP_INVENTORY_FULL, inventory_full_tip, 0, true)
+	_was_inventory_full = full
 
 func _on_idle_timeout() -> void:
 	if GameManager.is_world_obscured():

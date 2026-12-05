@@ -510,10 +510,10 @@ func initialize_sfx_player() -> void:
 
 
 #region tutorial tips
-## Fires `radio_message` up to `max_times` times for `tip_id`.
+## Fires `radio_message` up to `max_times` times for `tip_id`. 0 = no limit (alerts that repeat every run).
 func try_show_tip(tip_id: StringName, text: String, max_times: int = 1, urgent: bool = false) -> bool:
 	var count: int = _tip_counts.get(tip_id, 0)
-	if count >= max_times:
+	if max_times > 0 and count >= max_times:
 		return false
 	_tip_counts[tip_id] = count + 1
 	EventBus.radio_message.emit(text, urgent)
