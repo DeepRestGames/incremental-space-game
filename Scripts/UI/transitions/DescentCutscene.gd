@@ -18,6 +18,17 @@ extends Control
 @export var exit_drop_duration: float = 0.40
 @export var exit_fade_duration: float = 0.25
 
+@export_group("Deposit")
+## Seconds each gem takes to reach the ship.
+@export var gem_flight_time: float = 0.45
+## Average bow of each arc, in px. Each gem randomizes it (0.4x – 1.6x).
+@export var gem_arc_height: float = 120.0
+## Each arc's bow tilts away from straight up by a random angle up to this.
+## Above 90° some gems dip below the line and swing up into the ship.
+@export_range(0.0, 180.0) var gem_arc_spread_deg: float = 150.0
+## Icons are 92 px; at its biggest a gem is drawn at this scale.
+@export var gem_scale: float = 0.8
+
 var _time: float = 0.0
 ## Extra vertical offset tweened during enter/exit (7.3); 0 during F6 preview.
 var _rig_offset_y: float = 0.0
@@ -71,6 +82,7 @@ func play_enter() -> void:
 func play_hold_and_exit() -> void:
 	var hold_tween := create_tween()
 	_show_oxygen_refill(GameManager.descent_report)
+	_show_cargo_deposit(GameManager.descent_report)
 	hold_tween.tween_interval(hold_duration)
 	await hold_tween.finished
 
@@ -103,7 +115,51 @@ func _show_oxygen_refill(report: Dictionary) -> void:
 	tween.tween_method(oxygen_meter.on_update_oxygen.bind(1.0),
 			report["oxygen_from"], report["oxygen_to"], hold_duration * 0.6) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		
+	
+
+func _show_cargo_deposit(report: Dictionary) -> void:
+	var deposited: Dictionary = report.get("deposited", {})
+	var icons: Array[Texture2D] = []
+	for id in deposited:
+		var type := ResourceDB.get_type(id)
+		if type == null or type.icon == null:
+			continue
+		for i in deposited[id]:
+			icons.append(type.icon)
+	if icons.is_empty():
+		return  # empty backpack, or the F6 preview
+
+	# Launches are spread over half the hold, after the same 0.25 s beat as the oxygen bar.
+	# 0.25 + 0.5 * hold + flight ≈ hold, so the last gem lands as the rigs drop.
+	var gap: float = (hold_duration * 0.5) / icons.size()
+	for i in icons.size():
+		var gem := Sprite2D.new()
+		gem.texture = icons[i]
+		gem.scale = Vector2.ZERO  # invisible until its turn
+		add_child(gem)  # last child = drawn above both rigs
+		# Its own arc: start from "straight up", tilt it by a random angle, stretch it by a random length.
+		var tilt: float = deg_to_rad(randf_range(-gem_arc_spread_deg, gem_arc_spread_deg))
+		var bow: Vector2 = Vector2.UP.rotated(tilt) * gem_arc_height * randf_range(0.4, 1.6)
+		# A tween owned by the gem dies with the gem: no orphan tweens.
+		var tween := gem.create_tween()
+		tween.tween_interval(0.25 + i * gap)
+		tween.tween_method(_fly_gem.bind(gem, bow), 0.0, 1.0, gem_flight_time * randf_range(0.8, 1.2)) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tween.tween_callback(gem.queue_free)
+
+
+## t goes from 0 (in the player's hands) to 1 (inside the ship).
+## It reads the rigs every frame, so the gem follows their wobble instead of a stale point.
+func _fly_gem(t: float, gem: Sprite2D, bow: Vector2) -> void:
+	var from := player_rig.position
+	var to := ship_rig.position
+	# Quadratic bezier: the control point is pushed off the midpoint by this gem's bow
+	var control := (from + to) * 0.5 + bow
+	gem.position = from.lerp(control, t).lerp(control.lerp(to, t), t)
+	# sin(t·π) goes 0 → 1 → 0: the gem pops out, then shrinks into the hatch.
+	gem.scale = Vector2.ONE * gem_scale * sin(t * PI)
+	gem.rotation = t * TAU  # one spin per flight
+
 func _process(delta: float) -> void:
 	_time += delta
 	_update_rigs()
