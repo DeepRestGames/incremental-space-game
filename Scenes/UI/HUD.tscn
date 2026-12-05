@@ -538,17 +538,17 @@ theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer3" unique_id=2108750115 node_paths=PackedStringArray("key_hint")]
+[node name="BombContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer3" unique_id=2108750115 node_paths=PackedStringArray("key_hint")]
 layout_mode = 2
 script = ExtResource("6_bombcounter")
 key_hint = NodePath("../../MarginContainer6/KeyHint")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer3/VBoxContainer" unique_id=899302716]
+[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer3/BombContainer" unique_id=899302716]
 layout_mode = 2
 theme_override_constants/separation = 15
 alignment = 2
 
-[node name="BombIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer3/VBoxContainer/HBoxContainer" unique_id=899302718]
+[node name="BombIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer3/BombContainer/HBoxContainer" unique_id=899302718]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_vertical = 4
@@ -556,7 +556,7 @@ texture = ExtResource("25_gcvgm")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer3/VBoxContainer/HBoxContainer" unique_id=899302717]
+[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer3/BombContainer/HBoxContainer" unique_id=899302717]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24

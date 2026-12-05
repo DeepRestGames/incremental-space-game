@@ -1,4 +1,4 @@
-extends HBoxContainer
+extends HudCounter
 
 ## Segmented oxygen readout.
 
@@ -10,22 +10,18 @@ extends HBoxContainer
 @onready var vignette = $"../../../VignetteAsphyxiating"
 @onready var chromatic_aberration: ColorRect = $"../../../ChromaticAberration"
 
-## How fast the effects chase their target. Higher = snappier. ~4.0 ≈ 1s to settle.
-@export var effect_fade_rate: float = 4.0
-
 var _vignette_target_a: float = 0.0
 var _aberration_target: float = 0.0
 var _aberration_current: float = 0.0
-var _modulate_target: Color = Color(0.051, 0.949, 0.949, 1.0)   # add this
-const COLOR_BRIGHT: Color = Color(0.05, 0.95, 0.95, 1.0)
-const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
-const COLOR_LOW: Color = Color(0.949, 0.8, 0.051, 1.0)
-const COLOR_CRITICAL: Color = Color(0.933, 0.169, 0.345, 1.0)
+
+
 
 func _process(delta: float) -> void:
+	# The base class fades our own color; the effects below reuse the same speed.
+	super(delta)
 	# Fraction of the remaining gap to close this frame. The exp() makes this
 	# identical at 30fps and 240fps, unlike a flat lerp weight.
-	var t: float = 1.0 - exp(-effect_fade_rate * delta)
+	var t: float = 1.0 - exp(-fade_rate * delta)
 
 	if not is_equal_approx(vignette.modulate.a, _vignette_target_a):
 		vignette.modulate.a = lerpf(vignette.modulate.a, _vignette_target_a, t)
@@ -33,9 +29,7 @@ func _process(delta: float) -> void:
 	if not is_equal_approx(_aberration_current, _aberration_target):
 		_aberration_current = lerpf(_aberration_current, _aberration_target, t)
 		chromatic_aberration.material.set_shader_parameter("intensity", _aberration_current)
-		
-	if not self.modulate.is_equal_approx(_modulate_target):
-		self.modulate = self.modulate.lerp(_modulate_target, t)
+	
 
 
 func _ready() -> void:
@@ -52,16 +46,13 @@ func _ready() -> void:
 	_aberration_current = 0.0
 	chromatic_aberration.material.set_shader_parameter("intensity", 0.0)
 	vignette.modulate.a = 0.0
-	self.modulate = _modulate_target
+	set_color(COLOR_BRIGHT)
+	modulate = COLOR_BRIGHT
 	
 	EventBus.hud_booted.connect(_appear)
 
-
-## Fades in instead of popping: _process already lerps modulate toward
-## _modulate_target (alpha 1), so starting from 0 is all it takes.
 func _appear() -> void:
-	modulate.a = 0.0
-	show()
+	fade_in()
 
 func on_update_oxygen(current: float, max_val: float) -> void:
 	var oxygen_ratio: float = clampf(current / max_val, 0.0, 1.0)
@@ -70,17 +61,17 @@ func on_update_oxygen(current: float, max_val: float) -> void:
 	#recolor based on oxygen %
 	# -------------------------------------------------------------------------------
 	if oxygen_ratio > 0.45:
-		_modulate_target = COLOR_BRIGHT
+		set_color(COLOR_BRIGHT)
 		_vignette_target_a = 0.0
 		_aberration_target = 0.0
 	# --------------------------
 	elif oxygen_ratio > 0.2:
-		_modulate_target  = COLOR_LOW
+		set_color(COLOR_LOW)
 		_vignette_target_a = 0.4
 		_aberration_target = 1.5
 	# --------------------------
 	else:
-		_modulate_target = COLOR_CRITICAL
+		set_color(COLOR_CRITICAL)
 		_vignette_target_a = 0.8
 		_aberration_target = 2.5
 	# -------------------------------------------------------------------------------

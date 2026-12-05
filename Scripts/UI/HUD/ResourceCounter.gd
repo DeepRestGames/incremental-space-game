@@ -1,4 +1,4 @@
-extends BoxContainer
+extends HudCounter
 
 ## Cargo meter: how full the backpack is against the shared carrying capacity.
 ## Deliberately a total and not per-type - capacity is one limit across every
@@ -11,11 +11,6 @@ extends BoxContainer
 ## already takes a ResourceType, so it needs no new code, only new nodes.
 
 @onready var value: Label = $HBoxContainer/Value
-@export var key_hint: Label
-const COLOR_BRIGHT: Color = Color(0.05, 0.95, 0.95, 1.0)
-const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
-const COLOR_LOW: Color = Color(0.949, 0.8, 0.051, 1.0)
-const COLOR_CRITICAL: Color = Color(0.933, 0.169, 0.345, 1.0)
 
 func _ready() -> void:
 	hide()
@@ -25,7 +20,7 @@ func _ready() -> void:
 
 
 func _appear() -> void:
-	show()
+	fade_in()
 	_refresh()
 
 
@@ -37,10 +32,11 @@ func _refresh() -> void:
 	value.text = "%d/%d" % [GameManager.carried_total(), GameManager.get_max_player_resource()]
 	
 	var ratio: float = float(GameManager.carried_total()) / GameManager.get_max_player_resource()
+	# Full = red, nearly full = yellow, otherwise the normal cyan.
+	# Now uses inherited set color method
 	if ratio >= 1:
-		modulate = COLOR_CRITICAL
+		set_color(COLOR_CRITICAL)
 	elif ratio >= 0.9:
-		modulate = COLOR_LOW
+		set_color(COLOR_LOW)
 	else:
-		modulate = COLOR_BRIGHT
-	key_hint.modulate = modulate
+		set_color(COLOR_BRIGHT)

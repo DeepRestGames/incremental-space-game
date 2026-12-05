@@ -1,11 +1,8 @@
-extends BoxContainer
-
+extends HudCounter
 
 @onready var pct_label: Label = $HBoxContainer/Value
 @onready var texture_rect: TextureRect = $HBoxContainer/BombIcon
-@export var key_hint: Label
-const COLOR_BRIGHT: Color = Color(0.051, 0.949, 0.949)
-const COLOR_BRIGHT_OFF: Color = Color(0.051, 0.949, 0.949, 0.5)
+
 
 var hud_on: bool = false
 
@@ -25,6 +22,7 @@ func _ready() -> void:
 
 func _appear() -> void:
 	hud_on = true
+	fade_in()
 	_refresh()
 	
 
@@ -47,11 +45,9 @@ func on_update_bomb(current: int, max_val: int) -> void:
 		key_hint.visible = visible
 		if pct_label:
 			pct_label.text = "%d/%d" % [current, max_val]
-			if current == 0:
-				modulate = COLOR_BRIGHT_OFF
-			else:
-				modulate = COLOR_BRIGHT
-			key_hint.modulate = modulate
+			# No bombs left: dim to half, so "empty" reads at a glance.
+			# Now becomes a base class method
+			set_color(COLOR_BRIGHT_OFF if current == 0 else COLOR_BRIGHT)
 				
 	else:
 		hide()
