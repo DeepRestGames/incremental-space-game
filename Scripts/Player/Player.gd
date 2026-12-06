@@ -14,6 +14,7 @@ extends CharacterBody2D
 @export var player_modulate: Color = Color(1.0, 1.0, 1.0, 1.0)
 @onready var hud: CanvasLayer = $HUD
 @onready var player_light: PointLight2D = %PlayerLight
+@onready var crit_sfx: AudioStreamPlayer = $Audio/AudioStreamPlayer_crit
 # HP
 @export var maxHP: int = BaseValuesDB.MAX_HP
 var currentHP: int = BaseValuesDB.MAX_HP:
@@ -250,3 +251,6 @@ func update_animation_parameters():
 
 func on_breakable_damaged(_damage_value: int, is_crit: bool) -> void:
 	camera_shake.screen_shake(12.0 if is_crit else 8.0, 50.0)
+	if is_crit:
+		# TODO: right now a separate sound, not sure if we want to be separate to hit
+		crit_sfx.play()

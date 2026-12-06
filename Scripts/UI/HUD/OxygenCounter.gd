@@ -9,6 +9,10 @@ class_name OxygenCounter
 
 @onready var pct_label: Label = $"VBoxContainer/Oxy_perc"
 @onready var oxygen_bar: HBoxContainer = $Oxy
+
+@onready var low_sfx: AudioStreamPlayer = $Audio/OxygenLowSFX
+@onready var critical_sfx: AudioStreamPlayer = $Audio/OxygenCriticalSFX
+
 ## Full-screen effects driven by low oxygen. Optional: a copy outside the HUD has none.
 @export var vignette: CanvasItem
 @export var chromatic_aberration: ColorRect
@@ -19,6 +23,9 @@ var _vignette_target_a: float = 0.0
 var _aberration_target: float = 0.0
 var _aberration_current: float = 0.0
 
+## Ordered from best to worst, so "band > _band" means "oxygen got worse".
+enum Band { NORMAL, LOW, CRITICAL }
+var _band := Band.NORMAL
 
 
 func _process(delta: float) -> void:
@@ -64,21 +71,30 @@ func on_update_oxygen(current: float, max_val: float) -> void:
 	
 	#recolor based on oxygen %
 	# -------------------------------------------------------------------------------
+	var band := Band.NORMAL
 	if oxygen_ratio > 0.45:
 		set_color(COLOR_BRIGHT)
 		_vignette_target_a = 0.0
 		_aberration_target = 0.0
+		# band stays normal
 	# --------------------------
 	elif oxygen_ratio > 0.2:
 		set_color(COLOR_LOW)
 		_vignette_target_a = 0.4
 		_aberration_target = 1.5
+		band = Band.LOW
 	# --------------------------
 	else:
 		set_color(COLOR_CRITICAL)
 		_vignette_target_a = 0.8
 		_aberration_target = 2.5
+		band = Band.CRITICAL
 	# -------------------------------------------------------------------------------
+	# Only the live HUD beeps (not the descent cutscene copy), and only on the way down.
+	# band > _band -> e.g. NORMAL TO LOW è 1 > 0 quindi play sound low
+	if follow_player and band > _band:
+		(low_sfx if band == Band.LOW else critical_sfx).play()
+	_band = band
 	_update_segments(oxygen_ratio)
 
 

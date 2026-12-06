@@ -830,7 +830,7 @@ tracks/3/keys = {
 tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("AudioStreamPlayer_step")
+tracks/4/path = NodePath("Audio/AudioStreamPlayer_step")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -902,7 +902,7 @@ tracks/3/keys = {
 tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("AudioStreamPlayer_step")
+tracks/4/path = NodePath("Audio/AudioStreamPlayer_step")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1319,13 +1319,18 @@ texture = ExtResource("12_i5acl")
 root_node = NodePath("../DiggingCircle")
 libraries/ = SubResource("AnimationLibrary_0objx")
 
-[node name="AudioStreamPlayer_hit" type="AudioStreamPlayer" parent="." unique_id=2108158444]
+[node name="Audio" type="Node" parent="." unique_id=488492348]
+
+[node name="AudioStreamPlayer_hit" type="AudioStreamPlayer" parent="Audio" unique_id=2108158444]
 stream = SubResource("AudioStreamRandomizer_g4v7s")
 bus = &"SFX"
 
-[node name="AudioStreamPlayer_step" type="AudioStreamPlayer" parent="." unique_id=998635694]
+[node name="AudioStreamPlayer_step" type="AudioStreamPlayer" parent="Audio" unique_id=998635694]
 volume_db = -25.0
 
-[node name="AudioStreamPlayer_drilling" type="AudioStreamPlayer" parent="." unique_id=1283101801]
+[node name="AudioStreamPlayer_drilling" type="AudioStreamPlayer" parent="Audio" unique_id=1283101801]
 stream = SubResource("AudioStreamRandomizer_yf5fn")
+bus = &"SFX"
+
+[node name="AudioStreamPlayer_crit" type="AudioStreamPlayer" parent="Audio" unique_id=154721413]
 bus = &"SFX"

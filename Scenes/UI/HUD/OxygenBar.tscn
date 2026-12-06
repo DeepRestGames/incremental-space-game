@@ -184,3 +184,11 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_tt5px")
 stretch_mode = 2
+
+[node name="Audio" type="Node" parent="." unique_id=1473250439]
+
+[node name="OxygenLowSFX" type="AudioStreamPlayer" parent="Audio" unique_id=1428827897]
+bus = &"SFX"
+
+[node name="OxygenCriticalSFX" type="AudioStreamPlayer" parent="Audio" unique_id=1823574440]
+bus = &"SFX"

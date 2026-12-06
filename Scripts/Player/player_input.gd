@@ -12,8 +12,8 @@ var mining_reticle_rotation: float = 2
 @onready var reticle_animation_player = $"../MiningReticle/AnimationPlayer"
 
 #SFX
-@onready var audio_stream_player_hit: AudioStreamPlayer = $"../AudioStreamPlayer_hit"
-@onready var audio_stream_player_drilling: AudioStreamPlayer = $"../AudioStreamPlayer_drilling"
+@onready var audio_stream_player_hit: AudioStreamPlayer = $"../Audio/AudioStreamPlayer_hit"
+@onready var audio_stream_player_drilling: AudioStreamPlayer = $"../Audio/AudioStreamPlayer_drilling"
 
 @onready var bomb_spawner: BombSpawner = $"../BombSpawner"
 
