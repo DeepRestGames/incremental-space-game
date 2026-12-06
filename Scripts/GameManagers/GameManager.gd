@@ -317,6 +317,10 @@ func is_expedition_starting() -> bool:
 
 
 func on_expedition_started() -> void:
+	# A scene change is already running (e.g. HANGAR was pressed first).
+	# Starting now would switch the expedition on in whatever scene that change lands in.
+	if transitioning:
+		return
 	expedition_started = true
 	# Start on the chosen layer, clamped in case the unlock rule changed since it was picked.
 	# AGAIN on ExpeditionEnded re-runs this, so it relaunches on the same layer.
