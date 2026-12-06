@@ -1,14 +1,15 @@
 @tool
 extends PanelContainer
-
+class_name ShipRadio
 ## Diegetic `[ SHIP AI ]` radio banner: unzips from a center slit with static noise,
 ## reveals text via `visible_ratio`, holds, and collapses back into a slit.
 
 const AI_NAME := "GRUMPYPETAL-AI"
-const HEADER_NORMAL := ("[ %s // COMMS ]" % AI_NAME)
-const HEADER_URGENT := ("[ %s // ALERT ]" % AI_NAME)
-const COLOR_NORMAL := Color(0.051, 0.949, 0.949, 0.75)
-const COLOR_URGENT := Color(0.933, 0.169, 0.345, 0.95)
+## How serious a message is. Each table below is indexed by it.
+enum Level { TIP, WARNING, ALERT }
+const HEADERS: Array[String] = ["[ %s // COMMS ]" % AI_NAME, "[ %s // WARNING ]" % AI_NAME, "[ %s // ALERT ]" % AI_NAME]
+## UI_theme.tres types: each holds the panel art AND its `header_color`, so look and color stay in one place.
+const PANELS: Array[StringName] = [&"PanelContainer", &"WarningPanel", &"DangerPanel"]
 
 @export_group("Timing")
 @export var slit_width_time: float = 0.12
@@ -66,16 +67,18 @@ func _process(delta: float) -> void:
 		static_noise.flip_v = randf() < 0.5
 
 
-func show_message(text: String, urgent: bool = false) -> void:
+func show_message(text: String, level: Level = Level.TIP) -> void:
 	_closing = false
 	if _tween:
 		_tween.kill()
 
-	# Uses UI_theme's built-in DangerPanel variation for urgent alerts.
-	theme_type_variation = &"DangerPanel" if urgent else &""
-	header_label.text = HEADER_URGENT if urgent else HEADER_NORMAL
-	header_label.modulate = COLOR_URGENT if urgent else COLOR_NORMAL
-	warning_header.visible = urgent
+	# The level picks its look from the tables at the top.
+	theme_type_variation = PANELS[level]
+	header_label.text = HEADERS[level]
+	# Read from the same theme type as the panel: recolor it in the Theme editor, not here.
+	header_label.modulate = get_theme_color(&"header_color", PANELS[level])
+	# The red stripes are for ALERTs only.
+	warning_header.visible = level == Level.ALERT
 
 	message_label.text = text
 	message_label.visible_ratio = 0.0
@@ -86,10 +89,11 @@ func show_message(text: String, urgent: bool = false) -> void:
 	# Start as a thin horizontal line in the middle with heavy static that clears as it opens.
 	scale = Vector2(0.0, 0.04)
 	static_noise.modulate.a = 0.65
-	if urgent:
+	if level == Level.ALERT:
 		alert_player.play()
 	else:
-		beep_player.pitch_scale = 1.55
+		# Same beep, lower pitch for warnings: a more serious tone than a tip.
+		beep_player.pitch_scale = 1.0 if level == Level.WARNING else 1.55
 		beep_player.play()
 
 	_tween = create_tween()

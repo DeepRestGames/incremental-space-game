@@ -132,7 +132,7 @@ func _on_update_oxygen(current: float, max_val: float) -> void:
 		return
 	var ratio: float = current / max_val
 	if _was_above_oxygen_warn and ratio <= oxygen_warn_ratio:
-		_show_tip(TIP_OXYGEN_LOW, oxygen_low_tip, oxygen_warn_max_times, true)
+		_show_tip(TIP_OXYGEN_LOW, oxygen_low_tip, oxygen_warn_max_times, ShipRadio.Level.ALERT)
 	_was_above_oxygen_warn = ratio > oxygen_warn_ratio
 
 ## add_resource() emits update_HUD on every pickup, so this sees the moment the backpack fills.
@@ -143,7 +143,7 @@ func _on_update_HUD() -> void:
 	# Lower priority than oxygen: while oxygen is low, that alert already says "go back".
 	# (The opposite is free: an oxygen alert simply replaces this one on the radio.)
 	if full and not _was_inventory_full and _was_above_oxygen_warn:
-		_show_tip(TIP_INVENTORY_FULL, inventory_full_tip, 0, true)
+		_show_tip(TIP_INVENTORY_FULL, inventory_full_tip, 0, ShipRadio.Level.WARNING)
 	_was_inventory_full = full
 
 func _on_idle_timeout() -> void:
@@ -156,8 +156,8 @@ func _on_idle_timeout() -> void:
 		_show_tip(TIP_MINE, mine_tip)
 
 
-func _show_tip(tip_id: StringName, text: String, max_times: int = 1, urgent: bool = false) -> void:
-	if GameManager.try_show_tip(tip_id, text, max_times, urgent):
+func _show_tip(tip_id: StringName, text: String, max_times: int = 1, level: ShipRadio.Level = ShipRadio.Level.TIP) -> void:
+	if GameManager.try_show_tip(tip_id, text, max_times, level):
 		_active_tip = tip_id
 		_comply_time = 0.0
 		_mined_during_tip = false
