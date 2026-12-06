@@ -116,7 +116,6 @@ var expedition_resources_deposited: Dictionary[StringName, int]
 ## What actually reached base from expedition: everything on a
 ## success, the failure-keep share on a death.
 var expedition_resources_kept: Dictionary[StringName, int]
-var _expedition_start_time_msec: int = 0
 var expedition_success: bool = true
 ## Why the last expedition ended (e.g. "oxygen"). Empty when it ended normally.
 var expedition_end_reason: String = ""
@@ -210,7 +209,11 @@ func is_inventory_full() -> bool:
 
 
 func _process(delta: float) -> void:
-	if expedition_started and expedition_grace_remaining > 0.0:
+	if not expedition_started:
+		return
+	# Paused frames never reach here, so pause menus and transitions don't count.
+	expedition_time_spent += delta
+	if expedition_grace_remaining > 0.0:
 		expedition_grace_remaining = max(expedition_grace_remaining - delta, 0.0)
 
 
@@ -327,7 +330,7 @@ func on_expedition_started() -> void:
 	current_depth = clampi(selected_depth, 0, get_max_selectable_depth(get_selected_level()))
 	
 	_start_landing_grace()
-	_expedition_start_time_msec = Time.get_ticks_msec()
+	expedition_time_spent = 0.0
 	
 	expedition_destroyed_nodes = 0
 	expedition_resources_collected.clear()
@@ -351,9 +354,6 @@ func end_expedition(success: bool=true, reason: String="") -> void:
 	if success:
 		_record_depth(_max_depth_extracted, current_depth)
 	expedition_grace_remaining = 0.0
-
-	# Calculate stats
-	expedition_time_spent = (Time.get_ticks_msec() - _expedition_start_time_msec) / 1000.0
 
 	# The summary shows everything the run brought in: the hold plus the backpack.
 	for key in expedition_resources_deposited:
