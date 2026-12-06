@@ -22,6 +22,7 @@ extends Button
 @onready var _planet: TextureRect = %Planet
 @onready var _bracket: Control = %Bracket
 @onready var _name_label: Label = %NameLabel
+@onready var _lock: TextureRect = %Lock
 
 var _hovered := false
 var _lit_tween: Tween
@@ -57,6 +58,8 @@ func refresh() -> void:
 		_lit_tween.kill()
 	_planet.scale = Vector2.ONE
 	_planet.modulate = Color.WHITE if available else Color(0.5, 0.5, 0.5)
+	# Same rule as the gray: anything you can't pick shows the lock.
+	_lock.visible = level != null and not available
 	_refresh_state()
 
 func _center_pivot() -> void:
