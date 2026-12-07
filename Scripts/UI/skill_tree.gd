@@ -23,7 +23,6 @@ extends Control
 @onready var detail_desc: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillDesc")
 @onready var detail_icon: TextureRect = get_node_or_null("DetailPanel/HBoxContainer/DetailIcon")
 @onready var detail_stat_value: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillStatValue")
-@onready var detail_type: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillModifierType")
 
 const COLOR_BRIGHT: Color = Color(0.05, 0.95, 0.95, 1.0)
 const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
@@ -326,14 +325,9 @@ func display_skill_info(skill_id: String) -> void:
 			detail_stat_value.text = stat_value_text
 			detail_stat_value.show()
 
-		if detail_type:
-			detail_type.text = "Modifier Type: %s" % type.capitalize()
-			detail_type.show()
 	else:
 		if detail_stat_value:
 			detail_stat_value.hide()
-		if detail_type:
-			detail_type.hide()
 
 	if detail_panel:
 		detail_panel.show()
