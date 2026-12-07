@@ -227,6 +227,19 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+	"processor_slots": {
+		"name": "Parallel Processing",
+		"description": "Adds one more row to the Material Processor.",
+		# One rank per extra row: base 1 + 3 ranks = ProcessorManager.MAX_SLOTS (4).
+		# Placeholder prices
+		"cost": [{ResourceDB.WHITE_CHIP: 20}, {ResourceDB.WHITE_CHIP: 40}, {ResourceDB.WHITE_CHIP: 80}],
+		"effects": {
+			"processor_slots": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
 	# ---------------- PLANET SPECIFIC
 	"deep_scan_bastet": {
 		"name": "Deep Scan: Bastet",

@@ -233,6 +233,21 @@ skill_id = "inventory_capacity"
 icon = ExtResource("6_i1bh6")
 parent_node = NodePath("../ConnectorNode2")
 
+[node name="ProcessorSlotsNode" parent="TreeView" unique_id=158777252 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1530.0
+offset_top = 822.0
+offset_right = 1670.0
+offset_bottom = 962.0
+grow_horizontal = 1
+grow_vertical = 1
+skill_id = "processor_slots"
+icon = ExtResource("6_i1bh6")
+parent_node = NodePath("../ConnectorNode2")
+
 [node name="DrillSpeedNode" parent="TreeView" unique_id=1042965464 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
 layout_mode = 0
 anchors_preset = 0
