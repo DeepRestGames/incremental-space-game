@@ -10,11 +10,14 @@ const WHITE_STACK = preload("uid://8wmsviqcnic8")
 const WHITE_BOX = preload("uid://brf3wf1qbvkk3")
 const WHITE_BLOCK = preload("uid://5pbr7w37g0y4")
 
+#Unavailable
+const LOCKED = preload("res://GameResources/Currencies/locked.tres")
+
 const RESOURCE_ROOT := "res://GameResources/"
 
 # NOTE: questo può essere usato per definire l'ordine di display or smth
 const ALL: Array[ResourceType] = [WHITE_CHIP, WHITE_STACK, WHITE_BOX, WHITE_BLOCK,
-BLUE_DIAMOND, WHITE_SQUARE, WHITE_TRIANGLE,]
+BLUE_DIAMOND, WHITE_SQUARE, WHITE_TRIANGLE, LOCKED]
 
 static var _by_id: Dictionary = {}
 
@@ -105,10 +108,10 @@ static func format_cost(cost: Dictionary) -> String:
 
 ## Same as format_cost, but each resource is drawn as its icon.
 ## BBCode: only works in a RichTextLabel with bbcode_enabled on.
-static func format_cost_bbcode(cost: Dictionary, icon_size: int = 24) -> String:
+static func format_cost_bbcode(cost: Dictionary, icon_size: int = 48) -> String:
 	var parts: Array[String] = []
 	for t in cost:
-		# [img=24] = 24 px wide, height follows the icon's aspect.
+		# [img=30] = 30 px wide, height follows the icon's aspect.
 		parts.append("%d [img=%d]%s[/img]" % [cost[t], icon_size, t.icon.resource_path])
 	return "  ".join(parts)
 #endregion

@@ -205,6 +205,39 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+		"zoom": { #TO BE IMPLEMENTED
+		"name": "Superior Vision",
+		"description": "Zoom out during the expedition so you can see mining nodes further away.",
+		"cost": [{ResourceDB.LOCKED: 1}],
+		"effects": {
+			"inventory_capacity": {
+				"type": "FLAT",
+				"value": 1
+			}
+		}
+	},
+		"magnet range": { #TO BE IMPLEMENTED
+		"name": "Pickup range",
+		"description": "Increase Resources Pickup range.",
+		"cost": [{ResourceDB.LOCKED: 1}],
+		"effects": {
+			"inventory_capacity": {
+				"type": "FLAT",
+				"value": 1
+			}
+		}
+	},
+		"magnet strength": { #TO BE IMPLEMENTED
+		"name": "Pickup strength",
+		"description": "Resources within pickup range come towards you faster.",
+		"cost": [{ResourceDB.LOCKED: 1}],
+		"effects": {
+			"inventory_capacity": {
+				"type": "FLAT",
+				"value": 1
+			}
+		}
+	},
 	"bomb_unlock": {
 		"name": "Unlock Geofracturing Device",
 		"description": "Unlock a powerful device which fractures rocks in an area. Use with space bar (⎵) or Right Mouse Button (RMB).",
@@ -217,9 +250,53 @@ const DATABASE: Dictionary = {
 		}
 	},
 	"bomb_charges": {
-		"name": "GFD Charges",
-		"description": "Increase Geofracturing Device charges.",
-		"cost": [{ResourceDB.WHITE_CHIP: 45}, {ResourceDB.WHITE_CHIP: 45}, {ResourceDB.WHITE_CHIP: 45}],
+		"name": "+1 GDF charge",
+		"description": "Unlock additional Geofracturing Device charge.",
+		"cost": [{ResourceDB.WHITE_CHIP: 45}],
+		"effects": {
+			"bomb_charges": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
+	"bomb_charges_2": {
+		"name": "+1 GDF charge",
+		"description": "Unlock additional Geofracturing Device charge.",
+		"cost": [{ResourceDB.WHITE_CHIP: 90}],
+		"effects": {
+			"bomb_charges": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
+	"bomb_charges_3": {
+		"name": "+1 GDF charge",
+		"description": "Unlock additional Geofracturing Device charge.",
+		"cost": [{ResourceDB.WHITE_CHIP: 180}],
+		"effects": {
+			"bomb_charges": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
+	"bomb_area": { #TO BE IMPLEMENTED
+		"name": "+ GFD Area",
+		"description": "Increase Geofracturing Device's area of effect.",
+		"cost": [{ResourceDB.LOCKED: 1}],
+		"effects": {
+			"bomb_charges": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
+	"bomb_damage": { #TO BE IMPLEMENTED
+		"name": "+ GFD Damage",
+		"description": "Increase Geofracturing Device's damage.",
+		"cost": [{ResourceDB.LOCKED: 1}],
 		"effects": {
 			"bomb_charges": {
 				"type": "FLAT",
