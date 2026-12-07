@@ -98,6 +98,10 @@ func update_stats() -> void:
 	# Recalculate max bombs based on skill tree upgrades
 	max_bombs = int(SkillModifiers.get_bomb_charges())
 	EventBus.update_bomb_HUD.emit(current_bombs, max_bombs)
+	
+	# Zoom out only during expeditions; Lobby stays at 1.0 so hangar walls stay framed.
+	var view_scale: float = SkillModifiers.get_camera_view_scale() if GameManager.expedition_started else 1.0
+	player_camera.zoom = Vector2.ONE / view_scale
 
 
 ## Bombs only work on an expedition

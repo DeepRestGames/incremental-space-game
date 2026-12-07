@@ -205,14 +205,15 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
-		"zoom": { #TO BE IMPLEMENTED
+	"zoom": {
 		"name": "Superior Vision",
 		"description": "Zoom out during the expedition so you can see mining nodes further away.",
-		"cost": [{ResourceDB.LOCKED: 1}],
+		# Placeholder price (was LOCKED while unimplemented).
+		"cost": [{ResourceDB.WHITE_CHIP: 25}],
 		"effects": {
-			"inventory_capacity": {
-				"type": "FLAT",
-				"value": 1
+			"camera_view_scale": {
+				"type": "ADDITIVE",
+				"value": 0.2
 			}
 		}
 	},
@@ -282,7 +283,7 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
-	"bomb_area": { #TO BE IMPLEMENTED
+	"bomb_area": {
 		"name": "+ GFD Area",
 		"description": "Increase Geofracturing Device's area of effect.",
 		"cost": [{ResourceDB.WHITE_CHIP: 60}],
@@ -293,7 +294,7 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
-	"bomb_damage": { #TO BE IMPLEMENTED
+	"bomb_damage": {
 		"name": "+ GFD Damage",
 		"description": "Increase Geofracturing Device's damage.",
 		"cost": [{ResourceDB.WHITE_CHIP: 60}],
