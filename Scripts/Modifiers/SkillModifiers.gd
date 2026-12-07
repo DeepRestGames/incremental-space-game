@@ -52,7 +52,7 @@ static func rebuild(skill_levels: Dictionary, database: Dictionary=SkillDB.DATAB
 					"ADDITIVE":
 						acc["additive"] += rank * value
 					"MULTIPLICATIVE":
-						acc["mult"] *= 1.0 + value * pow(1.2, rank - 1)
+						acc["mult"] *= _mult_factor(value, rank)
 					var unknown_type:
 						push_error("SkillDB: skill '%s' uses unknown effect type '%s'." % [skill_id, unknown_type])
 			else:
@@ -86,10 +86,24 @@ static func get_stat(stat_id: String) -> float:
 	push_error("SkillModifiers: unknown stat '%s'. Add it to BaseValuesDB.BASE_VALUES." % stat_id)
 	return 0.0
 
-## Returns the summed {"flat", "additive", "mult"} bucket for a stat across all owned skills.
-static func get_stat_modifiers(stat_id: String) -> Dictionary:
-	# already summed by rebuild
-	return _mods.get(stat_id, {"flat": 0.0, "additive": 0.0, "mult": 1.0})
+## Single source of truth for a MULTIPLICATIVE skill's rank factor.
+static func _mult_factor(value: float, rank: int) -> float:
+	return 1.0 + value * pow(1.2, rank - 1) if rank > 0 else 1.0
+
+
+## Returns Vector2(current_total, next_total) for the skill tree's "Effect: X -> Y" label.
+static func preview_effect_values(stat_id: String, current_rank: int, type: String, value: float) -> Vector2:
+	var mods: Dictionary = _mods.get(stat_id, {"flat": 0.0, "additive": 0.0, "mult": 1.0})
+	match type:
+		"FLAT":
+			return Vector2(mods["flat"], mods["flat"] + value)
+		"ADDITIVE":
+			return Vector2(mods["additive"], mods["additive"] + value)
+		"MULTIPLICATIVE":
+			var cur_mult: float = mods["mult"]
+			var next_mult: float = (cur_mult / _mult_factor(value, current_rank)) * _mult_factor(value, current_rank + 1)
+			return Vector2(cur_mult - 1.0, next_mult - 1.0)
+	return Vector2.ZERO
 	
 	
 # Typed accessors - the API the rest of the game uses.
