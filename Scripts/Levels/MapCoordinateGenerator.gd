@@ -241,6 +241,7 @@ func _ensure_near_spawn(results: Array[Dictionary], accepted_positions: Array[Ve
 
 # Helper: Returns the scene with the highest spawn weight (usually the planet's weakest/common rock).
 func _get_highest_weight_scene() -> PackedScene:
+	# e.g. rock prefab
 	var highest_weight_scene: PackedScene = null
 	var highest_weight := 0.0
 	var spawn_weights := get_effective_weights()
