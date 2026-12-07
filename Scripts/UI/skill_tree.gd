@@ -19,7 +19,7 @@ extends Control
 
 @onready var detail_panel: PanelContainer = $DetailPanel
 @onready var detail_name: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillName")
-@onready var detail_points: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillPoints")
+@onready var detail_points: RichTextLabel = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillPoints")
 @onready var detail_desc: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillDesc")
 @onready var detail_icon: TextureRect = get_node_or_null("DetailPanel/HBoxContainer/DetailIcon")
 @onready var detail_stat_value: Label = get_node_or_null("DetailPanel/HBoxContainer/VBoxContainer/SkillStatValue")
@@ -269,7 +269,7 @@ func display_skill_info(skill_id: String) -> void:
 	if detail_points:
 		if points < max_pts:
 			detail_points.text = "Level: %d / %d   (Cost: %s)" % [points, max_pts,
-				ResourceDB.format_cost(GameManager.get_skill_cost(skill_id))]
+				ResourceDB.format_cost_bbcode(GameManager.get_skill_cost(skill_id))]
 		else:
 			detail_points.text = "Level: %d / %d" % [points, max_pts]
 	if detail_desc:

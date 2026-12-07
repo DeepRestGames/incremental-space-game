@@ -100,4 +100,15 @@ static func format_cost(cost: Dictionary) -> String:
 	for t in cost:
 		parts.append("%d %s" % [cost[t], t.display_name])
 	return ", ".join(parts)
+	
+
+
+## Same as format_cost, but each resource is drawn as its icon.
+## BBCode: only works in a RichTextLabel with bbcode_enabled on.
+static func format_cost_bbcode(cost: Dictionary, icon_size: int = 24) -> String:
+	var parts: Array[String] = []
+	for t in cost:
+		# [img=24] = 24 px wide, height follows the icon's aspect.
+		parts.append("%d [img=%d]%s[/img]" % [cost[t], icon_size, t.icon.resource_path])
+	return "  ".join(parts)
 #endregion
