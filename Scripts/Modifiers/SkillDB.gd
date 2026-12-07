@@ -285,21 +285,21 @@ const DATABASE: Dictionary = {
 	"bomb_area": { #TO BE IMPLEMENTED
 		"name": "+ GFD Area",
 		"description": "Increase Geofracturing Device's area of effect.",
-		"cost": [{ResourceDB.LOCKED: 1}],
+		"cost": [{ResourceDB.WHITE_CHIP: 60}],
 		"effects": {
-			"bomb_charges": {
-				"type": "FLAT",
-				"value": 1.0
+			"bomb_area_scale": {
+				"type": "ADDITIVE",
+				"value": 0.2
 			}
 		}
 	},
 	"bomb_damage": { #TO BE IMPLEMENTED
 		"name": "+ GFD Damage",
 		"description": "Increase Geofracturing Device's damage.",
-		"cost": [{ResourceDB.LOCKED: 1}],
+		"cost": [{ResourceDB.WHITE_CHIP: 60}],
 		"effects": {
-			"bomb_charges": {
-				"type": "FLAT",
+			"bomb_damage": {
+				"type": "ADDITIVE",
 				"value": 1.0
 			}
 		}

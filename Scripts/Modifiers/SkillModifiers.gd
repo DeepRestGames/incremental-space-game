@@ -129,6 +129,9 @@ static func get_drops_on_destruction() -> float:
 static func get_bomb_damage(base_value: float=BaseValuesDB.BOMB_DAMAGE) -> float:
 	return get_modified_stat("bomb_damage", base_value)
 
+static func get_bomb_area_scale() -> float:
+	return get_stat("bomb_area_scale")
+	
 # These two take a base value because their callers own it per-instance.
 static func get_drill_area_size(base_value: float=BaseValuesDB.DRILL_AREA_SIZE) -> float:
 	return get_modified_stat("drill_area_size", base_value)

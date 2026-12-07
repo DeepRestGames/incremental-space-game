@@ -9,6 +9,7 @@ const BASE_OXYGEN_DRAIN_RATE: float = 1  # drain rate in O2units / seconds#
 
 const BOMB_CHARGES: int = 0
 const BOMB_DAMAGE: float = 300.0
+const BOMB_AREA_SCALE: float = 1.0  # multiplier on Bomb HitboxArea & ExplosionParticles
 # Seconds of grace at the start of an expedition, before oxygen starts draining.
 # The player is free to move during it; it exists to let them get their bearings.
 # Sized to outlast the intro animation (~3.0s) with a beat of clean screen after it.
@@ -48,6 +49,7 @@ const BASE_VALUES: Dictionary = {
 	"oxygen_tank_capacity": OXYGEN_TANK_CAPACITY,
 	"bomb_charges": BOMB_CHARGES,
 	"bomb_damage": BOMB_DAMAGE,
+	"bomb_area_scale": BOMB_AREA_SCALE,
 	"inventory_capacity": INVENTORY_CAPACITY,
 	"drill_damage_per_tick": DRILL_DAMAGE_PER_TICK,
 	"drill_crit_chance": DRILL_CRIT_CHANCE,
