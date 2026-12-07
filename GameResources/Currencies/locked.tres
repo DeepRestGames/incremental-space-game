@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ResourceType" format=3 uid="uid://bpwcnh130tctk"]
 
-[ext_resource type="Texture2D" uid="uid://cmdavt0hhtjv2" path="res://Addons/at-icons/node/lock.svg" id="1_p1wsa"]
+[ext_resource type="Texture2D" uid="uid://cmdavt0hhtjv2" path="res://addons/at-icons/node/lock.svg" id="1_p1wsa"]
 [ext_resource type="Script" uid="uid://bss1cajnebhpo" path="res://Scripts/Resources/Minerals/ResourceType.gd" id="2_8cpqc"]
 
 [resource]

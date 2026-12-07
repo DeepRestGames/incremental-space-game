@@ -37,9 +37,9 @@ enabled=PackedStringArray("res://addons/skill_tree_linker/plugin.cfg")
 [file_customization]
 
 folder_colors={
-"res://Addons/at-icons/control/": "green",
-"res://Addons/at-icons/node/": "gray",
-"res://Addons/at-icons/node3d/": "red",
+"res://addons/at-icons/control/": "green",
+"res://addons/at-icons/node/": "gray",
+"res://addons/at-icons/node3d/": "red",
 "res://Assets/": "yellow",
 "res://GameResources/": "teal"
 }
