@@ -6,7 +6,7 @@ extends PanelContainer
 @onready var _in_icon: TextureRect = %InIcon
 @onready var _out_text: Label = %OutText
 @onready var _out_icon: TextureRect = %OutIcon
-@onready var _desc_label: Label = %DescLabel
+@onready var _desc_label: RichTextLabel = %DescLabel
 @onready var _title_label: Label = %TitleLabel
 
 func show_text(anchor: Control, text: String) -> void:
@@ -33,7 +33,7 @@ func show_recipe(anchor: Control, recipe: ConversionRecipe) -> void:
 func show_resource(anchor: Control, type: ResourceType) -> void:
 	_recipe_row.hide()
 	_title_label.text = type.display_name
-	_title_label.show()
+	_title_label.hide()
 	_desc_label.text = type.description
 	# Currencies (e.g. White Chip) have no description yet → hide label to avoid a blank row.
 	_desc_label.visible = type.description != ""
