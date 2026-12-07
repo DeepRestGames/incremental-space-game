@@ -240,6 +240,19 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+	"processor_speed": {
+		"name": "Boosted Processing",
+		"description": "Increases Material Processor conversion speed.",
+		# 3 ranks × +25% = 1.75x speed (cycle_time = duration / 1.75). 
+		# Placeholder prices.
+		"cost": [{ResourceDB.WHITE_CHIP: 15}, {ResourceDB.WHITE_CHIP: 30}, {ResourceDB.WHITE_CHIP: 60}],
+		"effects": {
+			"processor_speed": {
+				"type": "ADDITIVE",
+				"value": 0.25
+			}
+		}
+	},
 	# ---------------- PLANET SPECIFIC
 	"deep_scan_bastet": {
 		"name": "Deep Scan: Bastet",

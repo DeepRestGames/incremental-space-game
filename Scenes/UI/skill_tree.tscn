@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dq3igj1w5mfn3" path="res://Assets/UI/skill tree/skill icons/Boot.svg" id="8_at6o2"]
 [ext_resource type="Texture2D" uid="uid://b27o6j3c7cowf" path="res://Assets/UI/skill tree/skill icons/DrillCritMany.svg" id="9_q004n"]
 [ext_resource type="Texture2D" uid="uid://dyapnxc8yihmf" path="res://Assets/UI/skill tree/skill icons/DrillCritBig.svg" id="10_etyxl"]
+[ext_resource type="Texture2D" uid="uid://duuebuyd763e" path="res://Addons/at-icons/node/speech_bubble_question.svg" id="10_exa8l"]
 [ext_resource type="Texture2D" uid="uid://mwbu773nihse" path="res://Assets/UI/skill tree/skill icons/Scanner.svg" id="11_tt40d"]
 [ext_resource type="Texture2D" uid="uid://d0kvveeacf4j0" path="res://Assets/UI/skill tree/skill icons/DrillShine.svg" id="12_y0o01"]
 [ext_resource type="Texture2D" uid="uid://dsrrrgh8n4pap" path="res://Assets/UI/skill tree/skill icons/Speed2.svg" id="13_y0o01"]
@@ -245,7 +246,22 @@ offset_bottom = 962.0
 grow_horizontal = 1
 grow_vertical = 1
 skill_id = "processor_slots"
-icon = ExtResource("6_i1bh6")
+icon = ExtResource("10_exa8l")
+parent_node = NodePath("../ConnectorNode2")
+
+[node name="ProcessorSpeedNode" parent="TreeView" unique_id=448215752 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1370.0
+offset_top = 822.0
+offset_right = 1510.0
+offset_bottom = 962.0
+grow_horizontal = 1
+grow_vertical = 1
+skill_id = "processor_speed"
+icon = ExtResource("10_exa8l")
 parent_node = NodePath("../ConnectorNode2")
 
 [node name="DrillSpeedNode" parent="TreeView" unique_id=1042965464 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
