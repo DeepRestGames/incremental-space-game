@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdyesk6jthh6b"
-path="res://.godot/imported/switch.svg-8638af73630b07a4b047b35da34157d3.ctex"
+path="res://.godot/imported/switch.svg-5e6e87705aec71999befd4a19803e949.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/switch.svg"
-dest_files=["res://.godot/imported/switch.svg-8638af73630b07a4b047b35da34157d3.ctex"]
+source_file="res://addons/at-icons/node3d/switch.svg"
+dest_files=["res://.godot/imported/switch.svg-5e6e87705aec71999befd4a19803e949.ctex"]
 
 [params]
 

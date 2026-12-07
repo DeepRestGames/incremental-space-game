@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgash5mejg1xf"
-path="res://.godot/imported/laptop.svg-cb6ac32ec59eda245c75de57d0f705ff.ctex"
+path="res://.godot/imported/laptop.svg-1ef11669ea4112be5da7306a8c4a5ed0.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/laptop.svg"
-dest_files=["res://.godot/imported/laptop.svg-cb6ac32ec59eda245c75de57d0f705ff.ctex"]
+source_file="res://addons/at-icons/node2d/laptop.svg"
+dest_files=["res://.godot/imported/laptop.svg-1ef11669ea4112be5da7306a8c4a5ed0.ctex"]
 
 [params]
 

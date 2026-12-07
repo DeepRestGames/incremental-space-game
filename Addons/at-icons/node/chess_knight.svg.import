@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b26hi83cgts5t"
-path="res://.godot/imported/chess_knight.svg-18566da2234a77a24e189826b23209bd.ctex"
+path="res://.godot/imported/chess_knight.svg-aa22c25187c6541ab72e70dc6689fba2.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/chess_knight.svg"
-dest_files=["res://.godot/imported/chess_knight.svg-18566da2234a77a24e189826b23209bd.ctex"]
+source_file="res://addons/at-icons/node/chess_knight.svg"
+dest_files=["res://.godot/imported/chess_knight.svg-aa22c25187c6541ab72e70dc6689fba2.ctex"]
 
 [params]
 

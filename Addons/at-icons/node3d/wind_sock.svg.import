@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0ixx2xy77x8q"
-path="res://.godot/imported/wind_sock.svg-7858cf341ff190bb7f35837f9318bc08.ctex"
+path="res://.godot/imported/wind_sock.svg-73dc1e7ef8f5fdbb503e872973576bd8.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/wind_sock.svg"
-dest_files=["res://.godot/imported/wind_sock.svg-7858cf341ff190bb7f35837f9318bc08.ctex"]
+source_file="res://addons/at-icons/node3d/wind_sock.svg"
+dest_files=["res://.godot/imported/wind_sock.svg-73dc1e7ef8f5fdbb503e872973576bd8.ctex"]
 
 [params]
 

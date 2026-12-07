@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6wskrflnwf02"
-path="res://.godot/imported/clipboard.svg-02bd0e70ab7b0a1cb9dc45182e39d197.ctex"
+path="res://.godot/imported/clipboard.svg-6e36eb47bd43c534b06ccdedfca6fa88.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/clipboard.svg"
-dest_files=["res://.godot/imported/clipboard.svg-02bd0e70ab7b0a1cb9dc45182e39d197.ctex"]
+source_file="res://addons/at-icons/node2d/clipboard.svg"
+dest_files=["res://.godot/imported/clipboard.svg-6e36eb47bd43c534b06ccdedfca6fa88.ctex"]
 
 [params]
 

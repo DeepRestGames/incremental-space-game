@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv3df7qan3uty"
-path="res://.godot/imported/pill.svg-b742cbac985a80e3adcdbd6e6f2d089e.ctex"
+path="res://.godot/imported/pill.svg-461f31e7e75ca695afde8d41f424bb44.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/pill.svg"
-dest_files=["res://.godot/imported/pill.svg-b742cbac985a80e3adcdbd6e6f2d089e.ctex"]
+source_file="res://addons/at-icons/node2d/pill.svg"
+dest_files=["res://.godot/imported/pill.svg-461f31e7e75ca695afde8d41f424bb44.ctex"]
 
 [params]
 

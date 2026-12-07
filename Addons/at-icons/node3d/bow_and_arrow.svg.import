@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cat04lau65fdq"
-path="res://.godot/imported/bow_and_arrow.svg-b9f2dbcc27e9838f8b8cb728962bb38e.ctex"
+path="res://.godot/imported/bow_and_arrow.svg-e8b363285d24eb187b7e4e33073fe09c.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/bow_and_arrow.svg"
-dest_files=["res://.godot/imported/bow_and_arrow.svg-b9f2dbcc27e9838f8b8cb728962bb38e.ctex"]
+source_file="res://addons/at-icons/node3d/bow_and_arrow.svg"
+dest_files=["res://.godot/imported/bow_and_arrow.svg-e8b363285d24eb187b7e4e33073fe09c.ctex"]
 
 [params]
 

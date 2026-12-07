@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb7bolw6e026"
-path="res://.godot/imported/missile.svg-51a8a418e64457e2366c8797da7f9678.ctex"
+path="res://.godot/imported/missile.svg-5d9316ea85f0843a29a57aaa7e61d127.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/missile.svg"
-dest_files=["res://.godot/imported/missile.svg-51a8a418e64457e2366c8797da7f9678.ctex"]
+source_file="res://addons/at-icons/node3d/missile.svg"
+dest_files=["res://.godot/imported/missile.svg-5d9316ea85f0843a29a57aaa7e61d127.ctex"]
 
 [params]
 

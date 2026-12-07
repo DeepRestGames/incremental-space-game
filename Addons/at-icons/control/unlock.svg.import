@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6ya1ywklb5wk"
-path="res://.godot/imported/unlock.svg-9068430f6800499146c587e7e0ef7dd1.ctex"
+path="res://.godot/imported/unlock.svg-e30b55e4c2a31d72cb647b9d6ce4987b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/unlock.svg"
-dest_files=["res://.godot/imported/unlock.svg-9068430f6800499146c587e7e0ef7dd1.ctex"]
+source_file="res://addons/at-icons/control/unlock.svg"
+dest_files=["res://.godot/imported/unlock.svg-e30b55e4c2a31d72cb647b9d6ce4987b.ctex"]
 
 [params]
 

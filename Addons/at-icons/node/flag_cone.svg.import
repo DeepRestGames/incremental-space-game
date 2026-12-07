@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://yc10t2k2vlor"
-path="res://.godot/imported/flag_cone.svg-78f92143a2aad594685121d64d447e32.ctex"
+path="res://.godot/imported/flag_cone.svg-82825ff49e0380f1ef5bc4e5ca995355.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/flag_cone.svg"
-dest_files=["res://.godot/imported/flag_cone.svg-78f92143a2aad594685121d64d447e32.ctex"]
+source_file="res://addons/at-icons/node/flag_cone.svg"
+dest_files=["res://.godot/imported/flag_cone.svg-82825ff49e0380f1ef5bc4e5ca995355.ctex"]
 
 [params]
 

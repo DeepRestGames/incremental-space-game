@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8p8kuv3nokqo"
-path="res://.godot/imported/arrow_double_diagonal_reverse.svg-8cbc096cc31480f9c111b8fecb308a16.ctex"
+path="res://.godot/imported/arrow_double_diagonal_reverse.svg-b5ab20606f97a72604ff2518c819f9a3.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/arrow_double_diagonal_reverse.svg"
-dest_files=["res://.godot/imported/arrow_double_diagonal_reverse.svg-8cbc096cc31480f9c111b8fecb308a16.ctex"]
+source_file="res://addons/at-icons/control/arrow_double_diagonal_reverse.svg"
+dest_files=["res://.godot/imported/arrow_double_diagonal_reverse.svg-b5ab20606f97a72604ff2518c819f9a3.ctex"]
 
 [params]
 

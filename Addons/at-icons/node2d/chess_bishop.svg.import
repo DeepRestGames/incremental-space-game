@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rxtafoc6uelk"
-path="res://.godot/imported/chess_bishop.svg-cbfed0dfd5fb826a662194da802ddd6f.ctex"
+path="res://.godot/imported/chess_bishop.svg-31f10caea09abcd2c06c2ede7d4d76f1.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/chess_bishop.svg"
-dest_files=["res://.godot/imported/chess_bishop.svg-cbfed0dfd5fb826a662194da802ddd6f.ctex"]
+source_file="res://addons/at-icons/node2d/chess_bishop.svg"
+dest_files=["res://.godot/imported/chess_bishop.svg-31f10caea09abcd2c06c2ede7d4d76f1.ctex"]
 
 [params]
 

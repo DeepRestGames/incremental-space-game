@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://k7yaqg7tt7b4"
-path="res://.godot/imported/circle.svg-a066ee461f45a4832cc9971950e00dec.ctex"
+path="res://.godot/imported/circle.svg-56d41669d1a9524fe2087052538a9af5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/circle.svg"
-dest_files=["res://.godot/imported/circle.svg-a066ee461f45a4832cc9971950e00dec.ctex"]
+source_file="res://addons/at-icons/node3d/circle.svg"
+dest_files=["res://.godot/imported/circle.svg-56d41669d1a9524fe2087052538a9af5.ctex"]
 
 [params]
 

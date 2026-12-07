@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i51uxnw0akpr"
-path="res://.godot/imported/click.svg-14f16806cbba1873551f8cdbe60e8723.ctex"
+path="res://.godot/imported/click.svg-50272fea41484e071dbc88e39c50af71.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/click.svg"
-dest_files=["res://.godot/imported/click.svg-14f16806cbba1873551f8cdbe60e8723.ctex"]
+source_file="res://addons/at-icons/node2d/click.svg"
+dest_files=["res://.godot/imported/click.svg-50272fea41484e071dbc88e39c50af71.ctex"]
 
 [params]
 

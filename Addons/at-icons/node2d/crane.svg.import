@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jju7uojy46su"
-path="res://.godot/imported/crane.svg-f37868193c1b67a9b1a3cd59768296db.ctex"
+path="res://.godot/imported/crane.svg-3336a54a5f2d5ef1b450c1b516e8bf4b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/crane.svg"
-dest_files=["res://.godot/imported/crane.svg-f37868193c1b67a9b1a3cd59768296db.ctex"]
+source_file="res://addons/at-icons/node2d/crane.svg"
+dest_files=["res://.godot/imported/crane.svg-3336a54a5f2d5ef1b450c1b516e8bf4b.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3sw4iuomvx4h"
-path="res://.godot/imported/speech_bubble_question.svg-09f0a9ac44146ac7117d938cbbf6b71a.ctex"
+path="res://.godot/imported/speech_bubble_question.svg-410908df6411558fe81fe897f5fe2f9d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/speech_bubble_question.svg"
-dest_files=["res://.godot/imported/speech_bubble_question.svg-09f0a9ac44146ac7117d938cbbf6b71a.ctex"]
+source_file="res://addons/at-icons/control/speech_bubble_question.svg"
+dest_files=["res://.godot/imported/speech_bubble_question.svg-410908df6411558fe81fe897f5fe2f9d.ctex"]
 
 [params]
 

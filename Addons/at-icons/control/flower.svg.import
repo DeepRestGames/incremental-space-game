@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmjg1ohpgr6e1"
-path="res://.godot/imported/flower.svg-014628f14f34a10577d5c94b0d7acfce.ctex"
+path="res://.godot/imported/flower.svg-744dd8b5b5513b62a084866ac1b52aab.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/flower.svg"
-dest_files=["res://.godot/imported/flower.svg-014628f14f34a10577d5c94b0d7acfce.ctex"]
+source_file="res://addons/at-icons/control/flower.svg"
+dest_files=["res://.godot/imported/flower.svg-744dd8b5b5513b62a084866ac1b52aab.ctex"]
 
 [params]
 

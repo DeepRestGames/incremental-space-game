@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpvmlq8pledtl"
-path="res://.godot/imported/castle.svg-eb01daa80b92a410e3db58fe116120bb.ctex"
+path="res://.godot/imported/castle.svg-678a8d275088e54bd500d590e3031836.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/castle.svg"
-dest_files=["res://.godot/imported/castle.svg-eb01daa80b92a410e3db58fe116120bb.ctex"]
+source_file="res://addons/at-icons/control/castle.svg"
+dest_files=["res://.godot/imported/castle.svg-678a8d275088e54bd500d590e3031836.ctex"]
 
 [params]
 

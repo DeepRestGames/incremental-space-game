@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dptle3263dd25"
-path="res://.godot/imported/eye.svg-6b203c9de3c536ac715edcfa105ec8aa.ctex"
+path="res://.godot/imported/eye.svg-b17369a4f148f4a451f39f593c97a468.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/eye.svg"
-dest_files=["res://.godot/imported/eye.svg-6b203c9de3c536ac715edcfa105ec8aa.ctex"]
+source_file="res://addons/at-icons/node2d/eye.svg"
+dest_files=["res://.godot/imported/eye.svg-b17369a4f148f4a451f39f593c97a468.ctex"]
 
 [params]
 

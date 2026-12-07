@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btd2ty0asetdb"
-path="res://.godot/imported/diamond_shape.svg-de21ca56e11ba904f8f789029275ac6c.ctex"
+path="res://.godot/imported/diamond_shape.svg-63981f715577d6cd6499d48568f62d34.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/diamond_shape.svg"
-dest_files=["res://.godot/imported/diamond_shape.svg-de21ca56e11ba904f8f789029275ac6c.ctex"]
+source_file="res://addons/at-icons/node/diamond_shape.svg"
+dest_files=["res://.godot/imported/diamond_shape.svg-63981f715577d6cd6499d48568f62d34.ctex"]
 
 [params]
 

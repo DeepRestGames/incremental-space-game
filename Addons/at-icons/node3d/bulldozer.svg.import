@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvqn5quyolwlt"
-path="res://.godot/imported/bulldozer.svg-782954e6fcd97d55770a1eb528ae8cd3.ctex"
+path="res://.godot/imported/bulldozer.svg-428d386cf6faa2e886bf28254eafd064.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/bulldozer.svg"
-dest_files=["res://.godot/imported/bulldozer.svg-782954e6fcd97d55770a1eb528ae8cd3.ctex"]
+source_file="res://addons/at-icons/node3d/bulldozer.svg"
+dest_files=["res://.godot/imported/bulldozer.svg-428d386cf6faa2e886bf28254eafd064.ctex"]
 
 [params]
 

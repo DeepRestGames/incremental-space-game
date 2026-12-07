@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckxh1svimvmru"
-path="res://.godot/imported/eye_closed.svg-7e40000758ed5141e40a73504e018905.ctex"
+path="res://.godot/imported/eye_closed.svg-a10493fb6afe10d59bf8d4aa0deae5b5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/eye_closed.svg"
-dest_files=["res://.godot/imported/eye_closed.svg-7e40000758ed5141e40a73504e018905.ctex"]
+source_file="res://addons/at-icons/node3d/eye_closed.svg"
+dest_files=["res://.godot/imported/eye_closed.svg-a10493fb6afe10d59bf8d4aa0deae5b5.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b63i45ykishm7"
-path="res://.godot/imported/lightning_bolt.svg-ed642debb8c2791f5ccb8054e035df69.ctex"
+path="res://.godot/imported/lightning_bolt.svg-39d0e303ebc9fe8aef704639583ee0e5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/lightning_bolt.svg"
-dest_files=["res://.godot/imported/lightning_bolt.svg-ed642debb8c2791f5ccb8054e035df69.ctex"]
+source_file="res://addons/at-icons/node/lightning_bolt.svg"
+dest_files=["res://.godot/imported/lightning_bolt.svg-39d0e303ebc9fe8aef704639583ee0e5.ctex"]
 
 [params]
 

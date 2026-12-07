@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boyhyjggxpvwi"
-path="res://.godot/imported/syringe.svg-fffe8b1d501de68d450635b1a783230d.ctex"
+path="res://.godot/imported/syringe.svg-fa10282883b4732b53ab83787feaeb27.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/syringe.svg"
-dest_files=["res://.godot/imported/syringe.svg-fffe8b1d501de68d450635b1a783230d.ctex"]
+source_file="res://addons/at-icons/node/syringe.svg"
+dest_files=["res://.godot/imported/syringe.svg-fa10282883b4732b53ab83787feaeb27.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://urx7j0lxktrl"
-path="res://.godot/imported/glass.svg-94bfdd9285a6a9c0dad9fccd3ed78fbc.ctex"
+path="res://.godot/imported/glass.svg-cbde4ba713e5bb141b33a4966098dd85.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/glass.svg"
-dest_files=["res://.godot/imported/glass.svg-94bfdd9285a6a9c0dad9fccd3ed78fbc.ctex"]
+source_file="res://addons/at-icons/node/glass.svg"
+dest_files=["res://.godot/imported/glass.svg-cbde4ba713e5bb141b33a4966098dd85.ctex"]
 
 [params]
 

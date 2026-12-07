@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0ixi3su732kk"
-path="res://.godot/imported/potion.svg-6114c57fa8082cb5bcd32c0380f01db8.ctex"
+path="res://.godot/imported/potion.svg-abc8ac8f808c4bd0acc20e43e1d4d5eb.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/potion.svg"
-dest_files=["res://.godot/imported/potion.svg-6114c57fa8082cb5bcd32c0380f01db8.ctex"]
+source_file="res://addons/at-icons/node3d/potion.svg"
+dest_files=["res://.godot/imported/potion.svg-abc8ac8f808c4bd0acc20e43e1d4d5eb.ctex"]
 
 [params]
 

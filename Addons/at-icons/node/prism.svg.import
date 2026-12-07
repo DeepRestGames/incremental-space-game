@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpfeu0so0eier"
-path="res://.godot/imported/prism.svg-2c6891a480a370820c0e5f59f8d7c557.ctex"
+path="res://.godot/imported/prism.svg-92f9969818d0313f675d947c7ad94b34.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/prism.svg"
-dest_files=["res://.godot/imported/prism.svg-2c6891a480a370820c0e5f59f8d7c557.ctex"]
+source_file="res://addons/at-icons/node/prism.svg"
+dest_files=["res://.godot/imported/prism.svg-92f9969818d0313f675d947c7ad94b34.ctex"]
 
 [params]
 

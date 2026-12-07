@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlmc75rfid0uo"
-path="res://.godot/imported/banner.svg-df7c297f5fa581a2a22cedb7c8ae546f.ctex"
+path="res://.godot/imported/banner.svg-78e82709b81d163e0b816688c4890009.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/banner.svg"
-dest_files=["res://.godot/imported/banner.svg-df7c297f5fa581a2a22cedb7c8ae546f.ctex"]
+source_file="res://addons/at-icons/node2d/banner.svg"
+dest_files=["res://.godot/imported/banner.svg-78e82709b81d163e0b816688c4890009.ctex"]
 
 [params]
 

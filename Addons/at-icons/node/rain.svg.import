@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx0465x43khbh"
-path="res://.godot/imported/rain.svg-df048ba7c132b8bcd66e17f1611a7171.ctex"
+path="res://.godot/imported/rain.svg-6526b86840e8688ae3464d6ac19de793.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/rain.svg"
-dest_files=["res://.godot/imported/rain.svg-df048ba7c132b8bcd66e17f1611a7171.ctex"]
+source_file="res://addons/at-icons/node/rain.svg"
+dest_files=["res://.godot/imported/rain.svg-6526b86840e8688ae3464d6ac19de793.ctex"]
 
 [params]
 

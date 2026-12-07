@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dd7b1touqvuw7"
-path="res://.godot/imported/sticker.svg-7b0c62255a494e6115373e8a343a99d7.ctex"
+path="res://.godot/imported/sticker.svg-c2dfd1056e8a39c2d80633c248b50065.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/sticker.svg"
-dest_files=["res://.godot/imported/sticker.svg-7b0c62255a494e6115373e8a343a99d7.ctex"]
+source_file="res://addons/at-icons/node/sticker.svg"
+dest_files=["res://.godot/imported/sticker.svg-c2dfd1056e8a39c2d80633c248b50065.ctex"]
 
 [params]
 

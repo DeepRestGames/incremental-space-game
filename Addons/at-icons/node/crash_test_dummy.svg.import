@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddwiah2d1uhh4"
-path="res://.godot/imported/crash_test_dummy.svg-03043bf28e478766e15b626f0ff133cc.ctex"
+path="res://.godot/imported/crash_test_dummy.svg-0018ce63bf82a4a4ed2a5d0a616ab2a7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/crash_test_dummy.svg"
-dest_files=["res://.godot/imported/crash_test_dummy.svg-03043bf28e478766e15b626f0ff133cc.ctex"]
+source_file="res://addons/at-icons/node/crash_test_dummy.svg"
+dest_files=["res://.godot/imported/crash_test_dummy.svg-0018ce63bf82a4a4ed2a5d0a616ab2a7.ctex"]
 
 [params]
 

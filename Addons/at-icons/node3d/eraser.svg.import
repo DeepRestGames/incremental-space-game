@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3ghc0u5r8vgi"
-path="res://.godot/imported/eraser.svg-b04da88db3e3260ed75dfbf96189faa1.ctex"
+path="res://.godot/imported/eraser.svg-e3d5acebc5e90cbbeacc6068ec362484.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/eraser.svg"
-dest_files=["res://.godot/imported/eraser.svg-b04da88db3e3260ed75dfbf96189faa1.ctex"]
+source_file="res://addons/at-icons/node3d/eraser.svg"
+dest_files=["res://.godot/imported/eraser.svg-e3d5acebc5e90cbbeacc6068ec362484.ctex"]
 
 [params]
 

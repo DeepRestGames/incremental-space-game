@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8io2rlgheo2b"
-path="res://.godot/imported/fog.svg-2d8413f728bfc5c5676046b9d9669730.ctex"
+path="res://.godot/imported/fog.svg-a9e7d2e1d3620ebb57a3df622d239d7a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/fog.svg"
-dest_files=["res://.godot/imported/fog.svg-2d8413f728bfc5c5676046b9d9669730.ctex"]
+source_file="res://addons/at-icons/node2d/fog.svg"
+dest_files=["res://.godot/imported/fog.svg-a9e7d2e1d3620ebb57a3df622d239d7a.ctex"]
 
 [params]
 

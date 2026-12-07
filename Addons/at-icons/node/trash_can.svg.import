@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgaokgo4ivbwr"
-path="res://.godot/imported/trash_can.svg-ae54d023415ad3a394a6223a53334d08.ctex"
+path="res://.godot/imported/trash_can.svg-ab064e500324ef2f7a14bfd5701964a5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/trash_can.svg"
-dest_files=["res://.godot/imported/trash_can.svg-ae54d023415ad3a394a6223a53334d08.ctex"]
+source_file="res://addons/at-icons/node/trash_can.svg"
+dest_files=["res://.godot/imported/trash_can.svg-ab064e500324ef2f7a14bfd5701964a5.ctex"]
 
 [params]
 

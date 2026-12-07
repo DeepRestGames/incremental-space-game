@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df77kmyl5x8in"
-path="res://.godot/imported/checkerboard.svg-8f79298eebcce579ed9769ca0344efea.ctex"
+path="res://.godot/imported/checkerboard.svg-0eef85f6b70e61df5a4950a43cd3eb56.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/checkerboard.svg"
-dest_files=["res://.godot/imported/checkerboard.svg-8f79298eebcce579ed9769ca0344efea.ctex"]
+source_file="res://addons/at-icons/node2d/checkerboard.svg"
+dest_files=["res://.godot/imported/checkerboard.svg-0eef85f6b70e61df5a4950a43cd3eb56.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://de74nyx31ldmy"
-path="res://.godot/imported/stopwatch.svg-c4aa3f55d821d430a1ca58f9fdd205cd.ctex"
+path="res://.godot/imported/stopwatch.svg-b53f435b13421f747ef31dc968050649.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/stopwatch.svg"
-dest_files=["res://.godot/imported/stopwatch.svg-c4aa3f55d821d430a1ca58f9fdd205cd.ctex"]
+source_file="res://addons/at-icons/node2d/stopwatch.svg"
+dest_files=["res://.godot/imported/stopwatch.svg-b53f435b13421f747ef31dc968050649.ctex"]
 
 [params]
 

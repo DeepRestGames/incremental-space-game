@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dict1hq1empe2"
-path="res://.godot/imported/badge.svg-1531885d38a47090783c8b44116f5437.ctex"
+path="res://.godot/imported/badge.svg-a10532a7df33b0172abc44529485384c.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/badge.svg"
-dest_files=["res://.godot/imported/badge.svg-1531885d38a47090783c8b44116f5437.ctex"]
+source_file="res://addons/at-icons/control/badge.svg"
+dest_files=["res://.godot/imported/badge.svg-a10532a7df33b0172abc44529485384c.ctex"]
 
 [params]
 

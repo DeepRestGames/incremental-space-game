@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfbkrv7v5gixl"
-path="res://.godot/imported/globe.svg-d2e0bdf2e0edef3cda34a98f1aac3d68.ctex"
+path="res://.godot/imported/globe.svg-a8a2d90f8e4402334efe7dff8b118e9d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/globe.svg"
-dest_files=["res://.godot/imported/globe.svg-d2e0bdf2e0edef3cda34a98f1aac3d68.ctex"]
+source_file="res://addons/at-icons/node/globe.svg"
+dest_files=["res://.godot/imported/globe.svg-a8a2d90f8e4402334efe7dff8b118e9d.ctex"]
 
 [params]
 

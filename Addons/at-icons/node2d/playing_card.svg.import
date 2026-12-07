@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://h0hjrokr7ri5"
-path="res://.godot/imported/playing_card.svg-95444d7b770a57c022fb6a884ec24c75.ctex"
+path="res://.godot/imported/playing_card.svg-93ac166a967851acb07813c67ffd0011.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/playing_card.svg"
-dest_files=["res://.godot/imported/playing_card.svg-95444d7b770a57c022fb6a884ec24c75.ctex"]
+source_file="res://addons/at-icons/node2d/playing_card.svg"
+dest_files=["res://.godot/imported/playing_card.svg-93ac166a967851acb07813c67ffd0011.ctex"]
 
 [params]
 

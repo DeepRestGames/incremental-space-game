@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfptct50fi6nj"
-path="res://.godot/imported/explosion.svg-70b6d43409534dde153d3f2aa9d5659a.ctex"
+path="res://.godot/imported/explosion.svg-4cd85a61a1b9c79187fb4b8d0c01903b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/explosion.svg"
-dest_files=["res://.godot/imported/explosion.svg-70b6d43409534dde153d3f2aa9d5659a.ctex"]
+source_file="res://addons/at-icons/control/explosion.svg"
+dest_files=["res://.godot/imported/explosion.svg-4cd85a61a1b9c79187fb4b8d0c01903b.ctex"]
 
 [params]
 

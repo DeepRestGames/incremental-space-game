@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n8ct7snp45j1"
-path="res://.godot/imported/sword.svg-1facb4460d7169d5213b9b09f4273b84.ctex"
+path="res://.godot/imported/sword.svg-e90edc5bee2cfd0fb88624b5998c87c4.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/sword.svg"
-dest_files=["res://.godot/imported/sword.svg-1facb4460d7169d5213b9b09f4273b84.ctex"]
+source_file="res://addons/at-icons/control/sword.svg"
+dest_files=["res://.godot/imported/sword.svg-e90edc5bee2cfd0fb88624b5998c87c4.ctex"]
 
 [params]
 

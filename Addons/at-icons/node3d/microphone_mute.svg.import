@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://blruweypcn5xx"
-path="res://.godot/imported/microphone_mute.svg-6e3054b9d5fff6b54ef9379221ac0fa0.ctex"
+path="res://.godot/imported/microphone_mute.svg-484ec973af18ffe960a65353b036a16c.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/microphone_mute.svg"
-dest_files=["res://.godot/imported/microphone_mute.svg-6e3054b9d5fff6b54ef9379221ac0fa0.ctex"]
+source_file="res://addons/at-icons/node3d/microphone_mute.svg"
+dest_files=["res://.godot/imported/microphone_mute.svg-484ec973af18ffe960a65353b036a16c.ctex"]
 
 [params]
 

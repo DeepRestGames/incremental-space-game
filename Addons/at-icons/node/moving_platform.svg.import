@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb3g667qrl60v"
-path="res://.godot/imported/moving_platform.svg-0cb552b0d1dc9921aca56b7cff9653bd.ctex"
+path="res://.godot/imported/moving_platform.svg-07687576b6464667d74e555d20710137.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/moving_platform.svg"
-dest_files=["res://.godot/imported/moving_platform.svg-0cb552b0d1dc9921aca56b7cff9653bd.ctex"]
+source_file="res://addons/at-icons/node/moving_platform.svg"
+dest_files=["res://.godot/imported/moving_platform.svg-07687576b6464667d74e555d20710137.ctex"]
 
 [params]
 

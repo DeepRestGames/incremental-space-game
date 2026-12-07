@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://leqfurcu6khl"
-path="res://.godot/imported/grid_coarse.svg-56c3a9c77283bf07e495e1c40b5521d9.ctex"
+path="res://.godot/imported/grid_coarse.svg-612887078861e58799edb0b7961ebe35.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/grid_coarse.svg"
-dest_files=["res://.godot/imported/grid_coarse.svg-56c3a9c77283bf07e495e1c40b5521d9.ctex"]
+source_file="res://addons/at-icons/node/grid_coarse.svg"
+dest_files=["res://.godot/imported/grid_coarse.svg-612887078861e58799edb0b7961ebe35.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bovew1l582r11"
-path="res://.godot/imported/lock.svg-6b06438f367b9f3deee92ba0b7497e35.ctex"
+path="res://.godot/imported/lock.svg-6d7caa2f7974ce0cad9ea0e0cbc783b7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/lock.svg"
-dest_files=["res://.godot/imported/lock.svg-6b06438f367b9f3deee92ba0b7497e35.ctex"]
+source_file="res://addons/at-icons/node2d/lock.svg"
+dest_files=["res://.godot/imported/lock.svg-6d7caa2f7974ce0cad9ea0e0cbc783b7.ctex"]
 
 [params]
 

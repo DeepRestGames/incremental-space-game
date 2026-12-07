@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dre4e6bqjuvps"
-path="res://.godot/imported/photo_camera.svg-71379e0e6fe9aedd8250b271c9c3f1d6.ctex"
+path="res://.godot/imported/photo_camera.svg-bd05fea2510e7a33779237f1e0019782.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/photo_camera.svg"
-dest_files=["res://.godot/imported/photo_camera.svg-71379e0e6fe9aedd8250b271c9c3f1d6.ctex"]
+source_file="res://addons/at-icons/node2d/photo_camera.svg"
+dest_files=["res://.godot/imported/photo_camera.svg-bd05fea2510e7a33779237f1e0019782.ctex"]
 
 [params]
 

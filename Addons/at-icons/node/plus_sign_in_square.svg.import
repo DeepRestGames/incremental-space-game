@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf7m0a2krovb6"
-path="res://.godot/imported/plus_sign_in_square.svg-5f646ee4b90311f4669775c872b513e2.ctex"
+path="res://.godot/imported/plus_sign_in_square.svg-3c73590646a0f5d5921476c83851f264.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/plus_sign_in_square.svg"
-dest_files=["res://.godot/imported/plus_sign_in_square.svg-5f646ee4b90311f4669775c872b513e2.ctex"]
+source_file="res://addons/at-icons/node/plus_sign_in_square.svg"
+dest_files=["res://.godot/imported/plus_sign_in_square.svg-3c73590646a0f5d5921476c83851f264.ctex"]
 
 [params]
 

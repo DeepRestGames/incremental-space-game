@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqdp3qle8fxyb"
-path="res://.godot/imported/medal_1st.svg-8db5b9f83343caaaaa39dad5f6698070.ctex"
+path="res://.godot/imported/medal_1st.svg-c65496deb4dbb9022214ae42e063e0c9.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/medal_1st.svg"
-dest_files=["res://.godot/imported/medal_1st.svg-8db5b9f83343caaaaa39dad5f6698070.ctex"]
+source_file="res://addons/at-icons/node/medal_1st.svg"
+dest_files=["res://.godot/imported/medal_1st.svg-c65496deb4dbb9022214ae42e063e0c9.ctex"]
 
 [params]
 

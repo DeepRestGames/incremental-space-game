@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dde4nu53003r5"
-path="res://.godot/imported/road.svg-b6da0095c592e506b7f8b9384027c07e.ctex"
+path="res://.godot/imported/road.svg-55e7c26d6e95641d81b7f1cdacd144f3.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/road.svg"
-dest_files=["res://.godot/imported/road.svg-b6da0095c592e506b7f8b9384027c07e.ctex"]
+source_file="res://addons/at-icons/node2d/road.svg"
+dest_files=["res://.godot/imported/road.svg-55e7c26d6e95641d81b7f1cdacd144f3.ctex"]
 
 [params]
 

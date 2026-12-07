@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgn2bbyrphvno"
-path="res://.godot/imported/arrows_clockwise.svg-803f034b49647f136228afe09de486c7.ctex"
+path="res://.godot/imported/arrows_clockwise.svg-b0c1a755f18adb2f0efdffb22ff04d9a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/arrows_clockwise.svg"
-dest_files=["res://.godot/imported/arrows_clockwise.svg-803f034b49647f136228afe09de486c7.ctex"]
+source_file="res://addons/at-icons/node3d/arrows_clockwise.svg"
+dest_files=["res://.godot/imported/arrows_clockwise.svg-b0c1a755f18adb2f0efdffb22ff04d9a.ctex"]
 
 [params]
 

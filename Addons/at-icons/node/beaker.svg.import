@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://codn5nvnhdr4"
-path="res://.godot/imported/beaker.svg-bdbe9744b2dfa110c19cbee4b52b4d31.ctex"
+path="res://.godot/imported/beaker.svg-408b3f47d6971bf2e0c7b2935d981953.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/beaker.svg"
-dest_files=["res://.godot/imported/beaker.svg-bdbe9744b2dfa110c19cbee4b52b4d31.ctex"]
+source_file="res://addons/at-icons/node/beaker.svg"
+dest_files=["res://.godot/imported/beaker.svg-408b3f47d6971bf2e0c7b2935d981953.ctex"]
 
 [params]
 

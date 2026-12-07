@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnb2g5i036ljs"
-path="res://.godot/imported/checkerboard_circle.svg-92cafb5c68a7e429aede52a70436ea43.ctex"
+path="res://.godot/imported/checkerboard_circle.svg-da74ef84a56b555e65d1f28a8bd260a9.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/checkerboard_circle.svg"
-dest_files=["res://.godot/imported/checkerboard_circle.svg-92cafb5c68a7e429aede52a70436ea43.ctex"]
+source_file="res://addons/at-icons/node3d/checkerboard_circle.svg"
+dest_files=["res://.godot/imported/checkerboard_circle.svg-da74ef84a56b555e65d1f28a8bd260a9.ctex"]
 
 [params]
 

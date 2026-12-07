@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7nq5aubuiubn"
-path="res://.godot/imported/thumbs_down.svg-3b521bed1b11e2713995bb19eeed5eb1.ctex"
+path="res://.godot/imported/thumbs_down.svg-38ac9c30a69807b6d9233db02c937d2b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/thumbs_down.svg"
-dest_files=["res://.godot/imported/thumbs_down.svg-3b521bed1b11e2713995bb19eeed5eb1.ctex"]
+source_file="res://addons/at-icons/node/thumbs_down.svg"
+dest_files=["res://.godot/imported/thumbs_down.svg-38ac9c30a69807b6d9233db02c937d2b.ctex"]
 
 [params]
 

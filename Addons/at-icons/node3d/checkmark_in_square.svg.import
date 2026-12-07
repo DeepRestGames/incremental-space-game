@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://45egs11hd7rd"
-path="res://.godot/imported/checkmark_in_square.svg-f6cc8136f3416ce2f9bda8e9f5b61c86.ctex"
+path="res://.godot/imported/checkmark_in_square.svg-1a760f3091f5ef8e7abd2d74f3a7f1ee.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/checkmark_in_square.svg"
-dest_files=["res://.godot/imported/checkmark_in_square.svg-f6cc8136f3416ce2f9bda8e9f5b61c86.ctex"]
+source_file="res://addons/at-icons/node3d/checkmark_in_square.svg"
+dest_files=["res://.godot/imported/checkmark_in_square.svg-1a760f3091f5ef8e7abd2d74f3a7f1ee.ctex"]
 
 [params]
 

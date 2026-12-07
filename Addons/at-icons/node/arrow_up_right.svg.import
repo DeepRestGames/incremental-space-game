@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh7jg0h8nnp3q"
-path="res://.godot/imported/arrow_up_right.svg-93368073d9e053992fd9a3b9e181ea43.ctex"
+path="res://.godot/imported/arrow_up_right.svg-4a5975623f9bbb1e50e8b40e0b9ce11f.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_up_right.svg"
-dest_files=["res://.godot/imported/arrow_up_right.svg-93368073d9e053992fd9a3b9e181ea43.ctex"]
+source_file="res://addons/at-icons/node/arrow_up_right.svg"
+dest_files=["res://.godot/imported/arrow_up_right.svg-4a5975623f9bbb1e50e8b40e0b9ce11f.ctex"]
 
 [params]
 

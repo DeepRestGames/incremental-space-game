@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7ko0cma5w4et"
-path="res://.godot/imported/arrow_down_from_line.svg-1f24ddb1cf2f9fa45b87878125998449.ctex"
+path="res://.godot/imported/arrow_down_from_line.svg-17c3188ba2a8bf5457565562e5014ab2.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/arrow_down_from_line.svg"
-dest_files=["res://.godot/imported/arrow_down_from_line.svg-1f24ddb1cf2f9fa45b87878125998449.ctex"]
+source_file="res://addons/at-icons/node2d/arrow_down_from_line.svg"
+dest_files=["res://.godot/imported/arrow_down_from_line.svg-17c3188ba2a8bf5457565562e5014ab2.ctex"]
 
 [params]
 

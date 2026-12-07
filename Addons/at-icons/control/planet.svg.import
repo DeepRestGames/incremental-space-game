@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjnbkh746m2du"
-path="res://.godot/imported/planet.svg-a5bbcbc892d6302da774b689aa187368.ctex"
+path="res://.godot/imported/planet.svg-372c7eb5702556409c88a4ee1cc13b1f.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/planet.svg"
-dest_files=["res://.godot/imported/planet.svg-a5bbcbc892d6302da774b689aa187368.ctex"]
+source_file="res://addons/at-icons/control/planet.svg"
+dest_files=["res://.godot/imported/planet.svg-372c7eb5702556409c88a4ee1cc13b1f.ctex"]
 
 [params]
 

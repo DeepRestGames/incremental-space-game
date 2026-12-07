@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brlujhi7db3st"
-path="res://.godot/imported/clock.svg-07409d5be075821ead68cb7481070884.ctex"
+path="res://.godot/imported/clock.svg-c4443f7342e80cc239adba3877be9c84.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/clock.svg"
-dest_files=["res://.godot/imported/clock.svg-07409d5be075821ead68cb7481070884.ctex"]
+source_file="res://addons/at-icons/node3d/clock.svg"
+dest_files=["res://.godot/imported/clock.svg-c4443f7342e80cc239adba3877be9c84.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1ncbnx2pe52r"
-path="res://.godot/imported/calendar.svg-c810c73389b92056961454ea4e1f4371.ctex"
+path="res://.godot/imported/calendar.svg-52fe011f060fe6a29bdfd7a356b2be4d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/calendar.svg"
-dest_files=["res://.godot/imported/calendar.svg-c810c73389b92056961454ea4e1f4371.ctex"]
+source_file="res://addons/at-icons/node2d/calendar.svg"
+dest_files=["res://.godot/imported/calendar.svg-52fe011f060fe6a29bdfd7a356b2be4d.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4yiomqc3wdgg"
-path="res://.godot/imported/train.svg-3f1fb4af75575c079e157f7a9bd970f2.ctex"
+path="res://.godot/imported/train.svg-691eaf82ce6e11797935860a978ca8cf.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/train.svg"
-dest_files=["res://.godot/imported/train.svg-3f1fb4af75575c079e157f7a9bd970f2.ctex"]
+source_file="res://addons/at-icons/node2d/train.svg"
+dest_files=["res://.godot/imported/train.svg-691eaf82ce6e11797935860a978ca8cf.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://diudetxr002yp"
-path="res://.godot/imported/tap.svg-444c3932fc1bb538c36c9c529c23e49b.ctex"
+path="res://.godot/imported/tap.svg-a7ec45013f960ee7cdf70883b08f797f.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/tap.svg"
-dest_files=["res://.godot/imported/tap.svg-444c3932fc1bb538c36c9c529c23e49b.ctex"]
+source_file="res://addons/at-icons/node2d/tap.svg"
+dest_files=["res://.godot/imported/tap.svg-a7ec45013f960ee7cdf70883b08f797f.ctex"]
 
 [params]
 

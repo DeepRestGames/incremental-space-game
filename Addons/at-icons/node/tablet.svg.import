@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1nwxp2yobdup"
-path="res://.godot/imported/tablet.svg-a5996cae24f449ffc4d62bc5ebf532b4.ctex"
+path="res://.godot/imported/tablet.svg-4b526fc0481204e942e9e5d037132e1b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/tablet.svg"
-dest_files=["res://.godot/imported/tablet.svg-a5996cae24f449ffc4d62bc5ebf532b4.ctex"]
+source_file="res://addons/at-icons/node/tablet.svg"
+dest_files=["res://.godot/imported/tablet.svg-4b526fc0481204e942e9e5d037132e1b.ctex"]
 
 [params]
 

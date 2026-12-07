@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kyd7nsf4mvs1"
-path="res://.godot/imported/help.svg-1e3499592ed410a570368519bdced63f.ctex"
+path="res://.godot/imported/help.svg-6cd9f5c1e2987b91491c3a5dca87de3e.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/help.svg"
-dest_files=["res://.godot/imported/help.svg-1e3499592ed410a570368519bdced63f.ctex"]
+source_file="res://addons/at-icons/control/help.svg"
+dest_files=["res://.godot/imported/help.svg-6cd9f5c1e2987b91491c3a5dca87de3e.ctex"]
 
 [params]
 

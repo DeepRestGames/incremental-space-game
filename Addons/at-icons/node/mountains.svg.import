@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmqrqny14otd5"
-path="res://.godot/imported/mountains.svg-5a10d7e1d7730f94ad758a4a68c51a0d.ctex"
+path="res://.godot/imported/mountains.svg-9cb39abd578e51357d2fe3b0f1d165cd.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/mountains.svg"
-dest_files=["res://.godot/imported/mountains.svg-5a10d7e1d7730f94ad758a4a68c51a0d.ctex"]
+source_file="res://addons/at-icons/node/mountains.svg"
+dest_files=["res://.godot/imported/mountains.svg-9cb39abd578e51357d2fe3b0f1d165cd.ctex"]
 
 [params]
 

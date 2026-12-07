@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f1mk4chjy5la"
-path="res://.godot/imported/black_hole.svg-5543d4797ecce508bba65e4b82c1469d.ctex"
+path="res://.godot/imported/black_hole.svg-e28021e5c68b106c4f4181ec5bb75bd7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/black_hole.svg"
-dest_files=["res://.godot/imported/black_hole.svg-5543d4797ecce508bba65e4b82c1469d.ctex"]
+source_file="res://addons/at-icons/node3d/black_hole.svg"
+dest_files=["res://.godot/imported/black_hole.svg-e28021e5c68b106c4f4181ec5bb75bd7.ctex"]
 
 [params]
 

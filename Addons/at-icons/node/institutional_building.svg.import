@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cya4bwi6jjctw"
-path="res://.godot/imported/institutional_building.svg-46e69cf1ed95c862f12dfd9ca31b1fda.ctex"
+path="res://.godot/imported/institutional_building.svg-cdfdbf06af5ce24fb2a258012c313abc.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/institutional_building.svg"
-dest_files=["res://.godot/imported/institutional_building.svg-46e69cf1ed95c862f12dfd9ca31b1fda.ctex"]
+source_file="res://addons/at-icons/node/institutional_building.svg"
+dest_files=["res://.godot/imported/institutional_building.svg-cdfdbf06af5ce24fb2a258012c313abc.ctex"]
 
 [params]
 

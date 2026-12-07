@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hviw8k5ks5ck"
-path="res://.godot/imported/apple_eaten.svg-d13e9e73aa3b9646f31d81cde1608820.ctex"
+path="res://.godot/imported/apple_eaten.svg-8e8a1c8df4cdb93edbd886478ab66e5a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/apple_eaten.svg"
-dest_files=["res://.godot/imported/apple_eaten.svg-d13e9e73aa3b9646f31d81cde1608820.ctex"]
+source_file="res://addons/at-icons/control/apple_eaten.svg"
+dest_files=["res://.godot/imported/apple_eaten.svg-8e8a1c8df4cdb93edbd886478ab66e5a.ctex"]
 
 [params]
 

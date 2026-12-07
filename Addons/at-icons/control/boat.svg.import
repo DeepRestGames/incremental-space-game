@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdoutvng3pd1l"
-path="res://.godot/imported/boat.svg-888a3c09900edc2f27327b1d61dbb89d.ctex"
+path="res://.godot/imported/boat.svg-86ecca326debf4d0d02b5830d9c5590d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/boat.svg"
-dest_files=["res://.godot/imported/boat.svg-888a3c09900edc2f27327b1d61dbb89d.ctex"]
+source_file="res://addons/at-icons/control/boat.svg"
+dest_files=["res://.godot/imported/boat.svg-86ecca326debf4d0d02b5830d9c5590d.ctex"]
 
 [params]
 

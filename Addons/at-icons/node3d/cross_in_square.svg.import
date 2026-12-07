@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sclp0588xy5p"
-path="res://.godot/imported/cross_in_square.svg-e25eaebe1d2833c52d7bc5531aee1efc.ctex"
+path="res://.godot/imported/cross_in_square.svg-4c9c181b123d5304c4a01e05b85b25ce.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/cross_in_square.svg"
-dest_files=["res://.godot/imported/cross_in_square.svg-e25eaebe1d2833c52d7bc5531aee1efc.ctex"]
+source_file="res://addons/at-icons/node3d/cross_in_square.svg"
+dest_files=["res://.godot/imported/cross_in_square.svg-4c9c181b123d5304c4a01e05b85b25ce.ctex"]
 
 [params]
 

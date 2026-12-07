@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca3q0exoaimot"
-path="res://.godot/imported/arrow_down_to_bracket.svg-856cfd47c1588988163979009f0e8854.ctex"
+path="res://.godot/imported/arrow_down_to_bracket.svg-c38609d7bfe51371a680a514cf6dcccf.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_down_to_bracket.svg"
-dest_files=["res://.godot/imported/arrow_down_to_bracket.svg-856cfd47c1588988163979009f0e8854.ctex"]
+source_file="res://addons/at-icons/node/arrow_down_to_bracket.svg"
+dest_files=["res://.godot/imported/arrow_down_to_bracket.svg-c38609d7bfe51371a680a514cf6dcccf.ctex"]
 
 [params]
 

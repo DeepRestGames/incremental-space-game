@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0qwtb3s3go60"
-path="res://.godot/imported/grenade.svg-c6279a432be3173c5cb61963e62dc00d.ctex"
+path="res://.godot/imported/grenade.svg-878bdb091cdd2ea3de80479d488b921d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/grenade.svg"
-dest_files=["res://.godot/imported/grenade.svg-c6279a432be3173c5cb61963e62dc00d.ctex"]
+source_file="res://addons/at-icons/node3d/grenade.svg"
+dest_files=["res://.godot/imported/grenade.svg-878bdb091cdd2ea3de80479d488b921d.ctex"]
 
 [params]
 

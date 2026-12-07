@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qfmxyfcda2sb"
-path="res://.godot/imported/snow.svg-0538606b62839cdd0912ea0d7c6b5304.ctex"
+path="res://.godot/imported/snow.svg-a06bd62f2efe5f0acf20ff4b1f46c943.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/snow.svg"
-dest_files=["res://.godot/imported/snow.svg-0538606b62839cdd0912ea0d7c6b5304.ctex"]
+source_file="res://addons/at-icons/node2d/snow.svg"
+dest_files=["res://.godot/imported/snow.svg-a06bd62f2efe5f0acf20ff4b1f46c943.ctex"]
 
 [params]
 

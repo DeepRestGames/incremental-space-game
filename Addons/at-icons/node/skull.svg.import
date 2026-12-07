@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0jt0ur2a7jdb"
-path="res://.godot/imported/skull.svg-8b844937db55b4b6b9a6515141d9fd1f.ctex"
+path="res://.godot/imported/skull.svg-9c9dec66df4774866f69ac843cfebb9e.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/skull.svg"
-dest_files=["res://.godot/imported/skull.svg-8b844937db55b4b6b9a6515141d9fd1f.ctex"]
+source_file="res://addons/at-icons/node/skull.svg"
+dest_files=["res://.godot/imported/skull.svg-9c9dec66df4774866f69ac843cfebb9e.ctex"]
 
 [params]
 

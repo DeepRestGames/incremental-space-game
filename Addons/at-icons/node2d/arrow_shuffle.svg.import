@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://g3vghh4ddyx6"
-path="res://.godot/imported/arrow_shuffle.svg-3c7a501f612d28cb1dbc83e67b97d6d4.ctex"
+path="res://.godot/imported/arrow_shuffle.svg-aefcac3a7583d9869e73df8f23de90e3.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/arrow_shuffle.svg"
-dest_files=["res://.godot/imported/arrow_shuffle.svg-3c7a501f612d28cb1dbc83e67b97d6d4.ctex"]
+source_file="res://addons/at-icons/node2d/arrow_shuffle.svg"
+dest_files=["res://.godot/imported/arrow_shuffle.svg-aefcac3a7583d9869e73df8f23de90e3.ctex"]
 
 [params]
 

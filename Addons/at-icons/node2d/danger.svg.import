@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c1fduhjqnjwt6"
-path="res://.godot/imported/danger.svg-7094d043014e1488c63998364a467b7f.ctex"
+path="res://.godot/imported/danger.svg-ea8ace0f9bf7376d57e42d9c6a693a09.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/danger.svg"
-dest_files=["res://.godot/imported/danger.svg-7094d043014e1488c63998364a467b7f.ctex"]
+source_file="res://addons/at-icons/node2d/danger.svg"
+dest_files=["res://.godot/imported/danger.svg-ea8ace0f9bf7376d57e42d9c6a693a09.ctex"]
 
 [params]
 

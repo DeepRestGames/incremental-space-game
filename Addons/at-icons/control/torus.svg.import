@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0ui725m01gha"
-path="res://.godot/imported/torus.svg-6fe7703ac973a33b268d858a2243c64d.ctex"
+path="res://.godot/imported/torus.svg-fd615bb7d2f1a4e8ae8a256914837594.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/torus.svg"
-dest_files=["res://.godot/imported/torus.svg-6fe7703ac973a33b268d858a2243c64d.ctex"]
+source_file="res://addons/at-icons/control/torus.svg"
+dest_files=["res://.godot/imported/torus.svg-fd615bb7d2f1a4e8ae8a256914837594.ctex"]
 
 [params]
 

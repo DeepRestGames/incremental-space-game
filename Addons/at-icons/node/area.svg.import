@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://daika5br8vibl"
-path="res://.godot/imported/area.svg-89671ff76e025f1d29ddd95a69c2877a.ctex"
+path="res://.godot/imported/area.svg-aae1aa879d0204367986cd735f144aef.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/area.svg"
-dest_files=["res://.godot/imported/area.svg-89671ff76e025f1d29ddd95a69c2877a.ctex"]
+source_file="res://addons/at-icons/node/area.svg"
+dest_files=["res://.godot/imported/area.svg-aae1aa879d0204367986cd735f144aef.ctex"]
 
 [params]
 

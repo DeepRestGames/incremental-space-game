@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fxxvah507hmf"
-path="res://.godot/imported/arrow_turn_up_left.svg-dad5df5f4d8b2927b6616d08b6ea1345.ctex"
+path="res://.godot/imported/arrow_turn_up_left.svg-994208b0606366f2559f7a9b7330d0d5.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_turn_up_left.svg"
-dest_files=["res://.godot/imported/arrow_turn_up_left.svg-dad5df5f4d8b2927b6616d08b6ea1345.ctex"]
+source_file="res://addons/at-icons/node/arrow_turn_up_left.svg"
+dest_files=["res://.godot/imported/arrow_turn_up_left.svg-994208b0606366f2559f7a9b7330d0d5.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmk61bw1kpyxw"
-path="res://.godot/imported/anchor.svg-215daf67d9647f1eb07c27476ce8b3e6.ctex"
+path="res://.godot/imported/anchor.svg-42145e78a72e776902567b23514542ae.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/anchor.svg"
-dest_files=["res://.godot/imported/anchor.svg-215daf67d9647f1eb07c27476ce8b3e6.ctex"]
+source_file="res://addons/at-icons/node2d/anchor.svg"
+dest_files=["res://.godot/imported/anchor.svg-42145e78a72e776902567b23514542ae.ctex"]
 
 [params]
 

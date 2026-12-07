@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6vjj30qsg2mb"
-path="res://.godot/imported/compass.svg-03c9b706e89b4d44b2dfaf649b2cc2d9.ctex"
+path="res://.godot/imported/compass.svg-62fff19ff28122e6a164dd10716cd96b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/compass.svg"
-dest_files=["res://.godot/imported/compass.svg-03c9b706e89b4d44b2dfaf649b2cc2d9.ctex"]
+source_file="res://addons/at-icons/node/compass.svg"
+dest_files=["res://.godot/imported/compass.svg-62fff19ff28122e6a164dd10716cd96b.ctex"]
 
 [params]
 

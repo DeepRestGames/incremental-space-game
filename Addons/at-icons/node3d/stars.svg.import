@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgw2wpd76awxt"
-path="res://.godot/imported/stars.svg-beadedbfab977d3106d07298997e02b9.ctex"
+path="res://.godot/imported/stars.svg-4fbc635f0794e753073ef9cc7533b710.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/stars.svg"
-dest_files=["res://.godot/imported/stars.svg-beadedbfab977d3106d07298997e02b9.ctex"]
+source_file="res://addons/at-icons/node3d/stars.svg"
+dest_files=["res://.godot/imported/stars.svg-4fbc635f0794e753073ef9cc7533b710.ctex"]
 
 [params]
 

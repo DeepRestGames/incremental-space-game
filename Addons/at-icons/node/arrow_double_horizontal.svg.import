@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0tm4nonaj0gk"
-path="res://.godot/imported/arrow_double_horizontal.svg-83ea926db79462d243cc47c995290e5b.ctex"
+path="res://.godot/imported/arrow_double_horizontal.svg-385eb14876d74795b29b1533dc7b79a1.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_double_horizontal.svg"
-dest_files=["res://.godot/imported/arrow_double_horizontal.svg-83ea926db79462d243cc47c995290e5b.ctex"]
+source_file="res://addons/at-icons/node/arrow_double_horizontal.svg"
+dest_files=["res://.godot/imported/arrow_double_horizontal.svg-385eb14876d74795b29b1533dc7b79a1.ctex"]
 
 [params]
 

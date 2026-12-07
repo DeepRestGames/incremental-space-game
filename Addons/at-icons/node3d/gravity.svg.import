@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vfansj5yl4d4"
-path="res://.godot/imported/gravity.svg-d0d0b46e07e2a2c996b3cc6258699eb9.ctex"
+path="res://.godot/imported/gravity.svg-eacbe8e9437737ffe78c68812b4648cf.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/gravity.svg"
-dest_files=["res://.godot/imported/gravity.svg-d0d0b46e07e2a2c996b3cc6258699eb9.ctex"]
+source_file="res://addons/at-icons/node3d/gravity.svg"
+dest_files=["res://.godot/imported/gravity.svg-eacbe8e9437737ffe78c68812b4648cf.ctex"]
 
 [params]
 

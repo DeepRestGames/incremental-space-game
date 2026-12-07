@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ljupgo5fy4y3"
-path="res://.godot/imported/shovel.svg-c5a393e15c66d005e6a39ece467f8b5e.ctex"
+path="res://.godot/imported/shovel.svg-94ecd394bbac99bb77e71bc9a01b8c2b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/shovel.svg"
-dest_files=["res://.godot/imported/shovel.svg-c5a393e15c66d005e6a39ece467f8b5e.ctex"]
+source_file="res://addons/at-icons/node2d/shovel.svg"
+dest_files=["res://.godot/imported/shovel.svg-94ecd394bbac99bb77e71bc9a01b8c2b.ctex"]
 
 [params]
 

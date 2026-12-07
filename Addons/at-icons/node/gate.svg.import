@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dswglgo8oyfjj"
-path="res://.godot/imported/gate.svg-98f8c02979f88d1a44e9c07e74701f8d.ctex"
+path="res://.godot/imported/gate.svg-6f88611d2b07624e98dd6315ccffbb3b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/gate.svg"
-dest_files=["res://.godot/imported/gate.svg-98f8c02979f88d1a44e9c07e74701f8d.ctex"]
+source_file="res://addons/at-icons/node/gate.svg"
+dest_files=["res://.godot/imported/gate.svg-6f88611d2b07624e98dd6315ccffbb3b.ctex"]
 
 [params]
 

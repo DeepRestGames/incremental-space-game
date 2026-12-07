@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x40sadipuast"
-path="res://.godot/imported/shield.svg-abf3f0b65d21b97ee55df3761abc2126.ctex"
+path="res://.godot/imported/shield.svg-df6c501404b654cd601f8b4f8c71f795.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/shield.svg"
-dest_files=["res://.godot/imported/shield.svg-abf3f0b65d21b97ee55df3761abc2126.ctex"]
+source_file="res://addons/at-icons/control/shield.svg"
+dest_files=["res://.godot/imported/shield.svg-df6c501404b654cd601f8b4f8c71f795.ctex"]
 
 [params]
 

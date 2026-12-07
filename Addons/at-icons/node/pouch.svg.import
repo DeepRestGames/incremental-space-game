@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsiugbhltcxh7"
-path="res://.godot/imported/pouch.svg-f8bab9aed68858859b783dc809e1123a.ctex"
+path="res://.godot/imported/pouch.svg-d615b880b8af9186037c4a870b5ccf46.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/pouch.svg"
-dest_files=["res://.godot/imported/pouch.svg-f8bab9aed68858859b783dc809e1123a.ctex"]
+source_file="res://addons/at-icons/node/pouch.svg"
+dest_files=["res://.godot/imported/pouch.svg-d615b880b8af9186037c4a870b5ccf46.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqnmra202oxxl"
-path="res://.godot/imported/thermometer.svg-d7c6dbdfffe79fde0770634d637228b4.ctex"
+path="res://.godot/imported/thermometer.svg-1dde597a5deedf9067050d740f4dbcda.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/thermometer.svg"
-dest_files=["res://.godot/imported/thermometer.svg-d7c6dbdfffe79fde0770634d637228b4.ctex"]
+source_file="res://addons/at-icons/node/thermometer.svg"
+dest_files=["res://.godot/imported/thermometer.svg-1dde597a5deedf9067050d740f4dbcda.ctex"]
 
 [params]
 

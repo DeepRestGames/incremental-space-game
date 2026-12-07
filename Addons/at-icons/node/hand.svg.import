@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bp5bs88f7l2ti"
-path="res://.godot/imported/hand.svg-898ea3e0fc08b3beb5ccdf9b3f5760b6.ctex"
+path="res://.godot/imported/hand.svg-6d9c3608b739836a24fcca0be6177580.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/hand.svg"
-dest_files=["res://.godot/imported/hand.svg-898ea3e0fc08b3beb5ccdf9b3f5760b6.ctex"]
+source_file="res://addons/at-icons/node/hand.svg"
+dest_files=["res://.godot/imported/hand.svg-6d9c3608b739836a24fcca0be6177580.ctex"]
 
 [params]
 

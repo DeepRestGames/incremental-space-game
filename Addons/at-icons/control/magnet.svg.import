@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfinpay60es0s"
-path="res://.godot/imported/magnet.svg-35933b0aeef9453ffe0f189e75f740df.ctex"
+path="res://.godot/imported/magnet.svg-f8f0a8801315aceef280bd3efe0afcf1.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/magnet.svg"
-dest_files=["res://.godot/imported/magnet.svg-35933b0aeef9453ffe0f189e75f740df.ctex"]
+source_file="res://addons/at-icons/control/magnet.svg"
+dest_files=["res://.godot/imported/magnet.svg-f8f0a8801315aceef280bd3efe0afcf1.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0oeogsr3g5cj"
-path="res://.godot/imported/arrow_split.svg-c3bb9a260478dcbef17f3177ee7b31c7.ctex"
+path="res://.godot/imported/arrow_split.svg-7da8668f9a1e77f26c97de83016fff58.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_split.svg"
-dest_files=["res://.godot/imported/arrow_split.svg-c3bb9a260478dcbef17f3177ee7b31c7.ctex"]
+source_file="res://addons/at-icons/node/arrow_split.svg"
+dest_files=["res://.godot/imported/arrow_split.svg-7da8668f9a1e77f26c97de83016fff58.ctex"]
 
 [params]
 

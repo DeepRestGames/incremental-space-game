@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cq5jhtyriopd7"
-path="res://.godot/imported/speech_bubble_ellipsis.svg-a6dd93d2ca7473cdca236ed0e64e0c26.ctex"
+path="res://.godot/imported/speech_bubble_ellipsis.svg-c9b4f0a89e97d7753b41920a82bb8f8b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/speech_bubble_ellipsis.svg"
-dest_files=["res://.godot/imported/speech_bubble_ellipsis.svg-a6dd93d2ca7473cdca236ed0e64e0c26.ctex"]
+source_file="res://addons/at-icons/node3d/speech_bubble_ellipsis.svg"
+dest_files=["res://.godot/imported/speech_bubble_ellipsis.svg-c9b4f0a89e97d7753b41920a82bb8f8b.ctex"]
 
 [params]
 

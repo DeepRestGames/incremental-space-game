@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnpe0pgxitjd"
-path="res://.godot/imported/coin.svg-a80dab5b795e55afd5ee58ed683075d5.ctex"
+path="res://.godot/imported/coin.svg-afbbe90f3fdac2cb2eb6f7598cf1db0e.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/coin.svg"
-dest_files=["res://.godot/imported/coin.svg-a80dab5b795e55afd5ee58ed683075d5.ctex"]
+source_file="res://addons/at-icons/node3d/coin.svg"
+dest_files=["res://.godot/imported/coin.svg-afbbe90f3fdac2cb2eb6f7598cf1db0e.ctex"]
 
 [params]
 

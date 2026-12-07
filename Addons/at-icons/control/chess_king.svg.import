@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://511iwvfmxoci"
-path="res://.godot/imported/chess_king.svg-4236b76ed7d2e91f5e3ef8baf017c7ed.ctex"
+path="res://.godot/imported/chess_king.svg-6f049fe5c037ae1ca11dcef43ea22d37.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/chess_king.svg"
-dest_files=["res://.godot/imported/chess_king.svg-4236b76ed7d2e91f5e3ef8baf017c7ed.ctex"]
+source_file="res://addons/at-icons/control/chess_king.svg"
+dest_files=["res://.godot/imported/chess_king.svg-6f049fe5c037ae1ca11dcef43ea22d37.ctex"]
 
 [params]
 

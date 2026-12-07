@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://benyjxl08ay5n"
-path="res://.godot/imported/division_sign_in_square.svg-d377182e894d962435a069a156ffd5cc.ctex"
+path="res://.godot/imported/division_sign_in_square.svg-ffc93a36b7e860d365ffa6e57cfae73c.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/division_sign_in_square.svg"
-dest_files=["res://.godot/imported/division_sign_in_square.svg-d377182e894d962435a069a156ffd5cc.ctex"]
+source_file="res://addons/at-icons/node2d/division_sign_in_square.svg"
+dest_files=["res://.godot/imported/division_sign_in_square.svg-ffc93a36b7e860d365ffa6e57cfae73c.ctex"]
 
 [params]
 

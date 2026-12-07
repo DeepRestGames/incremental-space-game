@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvadm7sarf5j8"
-path="res://.godot/imported/thumbtack_diagonal.svg-00b89c195fd47cd26ff99fb118db7ace.ctex"
+path="res://.godot/imported/thumbtack_diagonal.svg-b306661271383d97f107cf399cda2def.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/thumbtack_diagonal.svg"
-dest_files=["res://.godot/imported/thumbtack_diagonal.svg-00b89c195fd47cd26ff99fb118db7ace.ctex"]
+source_file="res://addons/at-icons/node2d/thumbtack_diagonal.svg"
+dest_files=["res://.godot/imported/thumbtack_diagonal.svg-b306661271383d97f107cf399cda2def.ctex"]
 
 [params]
 

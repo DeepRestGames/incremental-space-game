@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cki5timlj3yag"
-path="res://.godot/imported/sun_cloud.svg-19663f8f42a25f2d3e95282a2d82086b.ctex"
+path="res://.godot/imported/sun_cloud.svg-e06b9f34a99934afb4be4b008950e53a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/sun_cloud.svg"
-dest_files=["res://.godot/imported/sun_cloud.svg-19663f8f42a25f2d3e95282a2d82086b.ctex"]
+source_file="res://addons/at-icons/node3d/sun_cloud.svg"
+dest_files=["res://.godot/imported/sun_cloud.svg-e06b9f34a99934afb4be4b008950e53a.ctex"]
 
 [params]
 

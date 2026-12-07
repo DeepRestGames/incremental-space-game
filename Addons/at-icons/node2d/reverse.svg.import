@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5d8wlmhcnhkn"
-path="res://.godot/imported/reverse.svg-255bcef9b63f48cd86b76ffb9d87721f.ctex"
+path="res://.godot/imported/reverse.svg-7bef37002b7a1e07c64e817fd14b8e5f.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/reverse.svg"
-dest_files=["res://.godot/imported/reverse.svg-255bcef9b63f48cd86b76ffb9d87721f.ctex"]
+source_file="res://addons/at-icons/node2d/reverse.svg"
+dest_files=["res://.godot/imported/reverse.svg-7bef37002b7a1e07c64e817fd14b8e5f.ctex"]
 
 [params]
 

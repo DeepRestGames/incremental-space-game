@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wq7h5kgldbvd"
-path="res://.godot/imported/flag_triangular.svg-6bd4f87a9c0ef326e13b1b507c2b1938.ctex"
+path="res://.godot/imported/flag_triangular.svg-bdbfcb3f382af6fab76460460d022192.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/flag_triangular.svg"
-dest_files=["res://.godot/imported/flag_triangular.svg-6bd4f87a9c0ef326e13b1b507c2b1938.ctex"]
+source_file="res://addons/at-icons/node3d/flag_triangular.svg"
+dest_files=["res://.godot/imported/flag_triangular.svg-bdbfcb3f382af6fab76460460d022192.ctex"]
 
 [params]
 

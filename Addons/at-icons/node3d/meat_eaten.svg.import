@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfjexjpmmwb86"
-path="res://.godot/imported/meat_eaten.svg-45b944fa0a987b5c5b684e42e6134c8b.ctex"
+path="res://.godot/imported/meat_eaten.svg-7b440dc75b4fb225ddd5a6f2ffa1ae05.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/meat_eaten.svg"
-dest_files=["res://.godot/imported/meat_eaten.svg-45b944fa0a987b5c5b684e42e6134c8b.ctex"]
+source_file="res://addons/at-icons/node3d/meat_eaten.svg"
+dest_files=["res://.godot/imported/meat_eaten.svg-7b440dc75b4fb225ddd5a6f2ffa1ae05.ctex"]
 
 [params]
 

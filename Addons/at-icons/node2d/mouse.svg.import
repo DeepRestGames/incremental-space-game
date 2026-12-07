@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh5ske21q2fu4"
-path="res://.godot/imported/mouse.svg-26944f9bff416ac05f1d1309496360d7.ctex"
+path="res://.godot/imported/mouse.svg-48b5116819f79146d60a6d4331c7b571.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/mouse.svg"
-dest_files=["res://.godot/imported/mouse.svg-26944f9bff416ac05f1d1309496360d7.ctex"]
+source_file="res://addons/at-icons/node2d/mouse.svg"
+dest_files=["res://.godot/imported/mouse.svg-48b5116819f79146d60a6d4331c7b571.ctex"]
 
 [params]
 

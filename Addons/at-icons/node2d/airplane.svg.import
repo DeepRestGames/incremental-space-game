@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceqdmc7liknjo"
-path="res://.godot/imported/airplane.svg-fa99a9cfb1d2db9e46a7ff51fb5751a8.ctex"
+path="res://.godot/imported/airplane.svg-a0610a8d10f548bee31f57002f596014.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/airplane.svg"
-dest_files=["res://.godot/imported/airplane.svg-fa99a9cfb1d2db9e46a7ff51fb5751a8.ctex"]
+source_file="res://addons/at-icons/node2d/airplane.svg"
+dest_files=["res://.godot/imported/airplane.svg-a0610a8d10f548bee31f57002f596014.ctex"]
 
 [params]
 

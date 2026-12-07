@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds3vutspvk8v4"
-path="res://.godot/imported/bomb.svg-4e7ac761589b55fb61d0c1054569afd6.ctex"
+path="res://.godot/imported/bomb.svg-cec5ecc557765802e9cc9d67f517b83d.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/bomb.svg"
-dest_files=["res://.godot/imported/bomb.svg-4e7ac761589b55fb61d0c1054569afd6.ctex"]
+source_file="res://addons/at-icons/node/bomb.svg"
+dest_files=["res://.godot/imported/bomb.svg-cec5ecc557765802e9cc9d67f517b83d.ctex"]
 
 [params]
 

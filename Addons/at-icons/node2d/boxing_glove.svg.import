@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1bganr8p2x7"
-path="res://.godot/imported/boxing_glove.svg-ccc7856d02d18913220baf711043b841.ctex"
+path="res://.godot/imported/boxing_glove.svg-81b61712877c7ef036c5a0bd19b00544.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/boxing_glove.svg"
-dest_files=["res://.godot/imported/boxing_glove.svg-ccc7856d02d18913220baf711043b841.ctex"]
+source_file="res://addons/at-icons/node2d/boxing_glove.svg"
+dest_files=["res://.godot/imported/boxing_glove.svg-81b61712877c7ef036c5a0bd19b00544.ctex"]
 
 [params]
 

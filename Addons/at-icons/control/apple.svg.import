@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7xp4b1l3gln"
-path="res://.godot/imported/apple.svg-aaacdec84210f8a2d8e62fddd0743146.ctex"
+path="res://.godot/imported/apple.svg-31002c3487329c1a7cb0010f5943e7f0.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/apple.svg"
-dest_files=["res://.godot/imported/apple.svg-aaacdec84210f8a2d8e62fddd0743146.ctex"]
+source_file="res://addons/at-icons/control/apple.svg"
+dest_files=["res://.godot/imported/apple.svg-31002c3487329c1a7cb0010f5943e7f0.ctex"]
 
 [params]
 

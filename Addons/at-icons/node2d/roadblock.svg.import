@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnl4g6q64mhq6"
-path="res://.godot/imported/roadblock.svg-0e4ece47a303cb0d7b7b60a50e405991.ctex"
+path="res://.godot/imported/roadblock.svg-d8d88ff5aea38d0a72c30ab0d49c9a28.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/roadblock.svg"
-dest_files=["res://.godot/imported/roadblock.svg-0e4ece47a303cb0d7b7b60a50e405991.ctex"]
+source_file="res://addons/at-icons/node2d/roadblock.svg"
+dest_files=["res://.godot/imported/roadblock.svg-d8d88ff5aea38d0a72c30ab0d49c9a28.ctex"]
 
 [params]
 

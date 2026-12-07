@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqofal8m22y6h"
-path="res://.godot/imported/american_football.svg-03ab42de44b265cd905c853bc011a4b9.ctex"
+path="res://.godot/imported/american_football.svg-9324af512f1698d8afbc7a34278a96dc.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/american_football.svg"
-dest_files=["res://.godot/imported/american_football.svg-03ab42de44b265cd905c853bc011a4b9.ctex"]
+source_file="res://addons/at-icons/control/american_football.svg"
+dest_files=["res://.godot/imported/american_football.svg-9324af512f1698d8afbc7a34278a96dc.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbpyprujbpf7i"
-path="res://.godot/imported/arrow_uturn_down_left.svg-3f9a84aa8e1d4659308d6d8dcc3c75bb.ctex"
+path="res://.godot/imported/arrow_uturn_down_left.svg-6ad495bb8f38d0f680475d92bef171d7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/arrow_uturn_down_left.svg"
-dest_files=["res://.godot/imported/arrow_uturn_down_left.svg-3f9a84aa8e1d4659308d6d8dcc3c75bb.ctex"]
+source_file="res://addons/at-icons/node2d/arrow_uturn_down_left.svg"
+dest_files=["res://.godot/imported/arrow_uturn_down_left.svg-6ad495bb8f38d0f680475d92bef171d7.ctex"]
 
 [params]
 

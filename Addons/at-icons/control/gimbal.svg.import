@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nidrttrnxnqm"
-path="res://.godot/imported/gimbal.svg-06f40b3eeb4d79f85d6872ad9dc44c92.ctex"
+path="res://.godot/imported/gimbal.svg-9ca755e29c0769ace395b479759f1fc7.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/gimbal.svg"
-dest_files=["res://.godot/imported/gimbal.svg-06f40b3eeb4d79f85d6872ad9dc44c92.ctex"]
+source_file="res://addons/at-icons/control/gimbal.svg"
+dest_files=["res://.godot/imported/gimbal.svg-9ca755e29c0769ace395b479759f1fc7.ctex"]
 
 [params]
 

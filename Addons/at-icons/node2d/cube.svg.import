@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6it47sorendu"
-path="res://.godot/imported/cube.svg-82d8c46086b59c069ef1dcf8b8607c2c.ctex"
+path="res://.godot/imported/cube.svg-f214a49909860db8623545429ea3be1e.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/cube.svg"
-dest_files=["res://.godot/imported/cube.svg-82d8c46086b59c069ef1dcf8b8607c2c.ctex"]
+source_file="res://addons/at-icons/node2d/cube.svg"
+dest_files=["res://.godot/imported/cube.svg-f214a49909860db8623545429ea3be1e.ctex"]
 
 [params]
 

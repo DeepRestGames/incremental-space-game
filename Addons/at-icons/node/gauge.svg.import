@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca25be1mxetfu"
-path="res://.godot/imported/gauge.svg-466240b67a60562db7b6341ded43ba0f.ctex"
+path="res://.godot/imported/gauge.svg-d378fc0066aca182206e7bb8111b3e80.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/gauge.svg"
-dest_files=["res://.godot/imported/gauge.svg-466240b67a60562db7b6341ded43ba0f.ctex"]
+source_file="res://addons/at-icons/node/gauge.svg"
+dest_files=["res://.godot/imported/gauge.svg-d378fc0066aca182206e7bb8111b3e80.ctex"]
 
 [params]
 

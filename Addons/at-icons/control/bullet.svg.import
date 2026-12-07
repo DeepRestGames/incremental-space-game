@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://kxvrqtxxsugn"
-path="res://.godot/imported/bullet.svg-248d6d8a4e49cc31d0ecd7d2d24c15b8.ctex"
+path="res://.godot/imported/bullet.svg-29db3ca62e6201810893d8e01f7def91.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/bullet.svg"
-dest_files=["res://.godot/imported/bullet.svg-248d6d8a4e49cc31d0ecd7d2d24c15b8.ctex"]
+source_file="res://addons/at-icons/control/bullet.svg"
+dest_files=["res://.godot/imported/bullet.svg-29db3ca62e6201810893d8e01f7def91.ctex"]
 
 [params]
 

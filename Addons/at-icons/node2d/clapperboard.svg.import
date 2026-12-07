@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctehs7t0g6j3t"
-path="res://.godot/imported/clapperboard.svg-984bc8e558ef0a9f9e4d848d96bda13a.ctex"
+path="res://.godot/imported/clapperboard.svg-e77a6406f670fe701a80cc932a865437.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/clapperboard.svg"
-dest_files=["res://.godot/imported/clapperboard.svg-984bc8e558ef0a9f9e4d848d96bda13a.ctex"]
+source_file="res://addons/at-icons/node2d/clapperboard.svg"
+dest_files=["res://.godot/imported/clapperboard.svg-e77a6406f670fe701a80cc932a865437.ctex"]
 
 [params]
 

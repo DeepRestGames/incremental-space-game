@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wr0f8j8d72e3"
-path="res://.godot/imported/tileset.svg-0e38356a0331591ecde1471aee4448db.ctex"
+path="res://.godot/imported/tileset.svg-dd89673a1ce55c2b86a423cde0c80a58.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/tileset.svg"
-dest_files=["res://.godot/imported/tileset.svg-0e38356a0331591ecde1471aee4448db.ctex"]
+source_file="res://addons/at-icons/node/tileset.svg"
+dest_files=["res://.godot/imported/tileset.svg-dd89673a1ce55c2b86a423cde0c80a58.ctex"]
 
 [params]
 

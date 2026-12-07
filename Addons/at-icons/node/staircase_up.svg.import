@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ba7fh525aj371"
-path="res://.godot/imported/staircase_up.svg-8bf32e22883f4f331667e3b6910c7a2f.ctex"
+path="res://.godot/imported/staircase_up.svg-e175618bcec5bdff66c6426e625dac67.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/staircase_up.svg"
-dest_files=["res://.godot/imported/staircase_up.svg-8bf32e22883f4f331667e3b6910c7a2f.ctex"]
+source_file="res://addons/at-icons/node/staircase_up.svg"
+dest_files=["res://.godot/imported/staircase_up.svg-e175618bcec5bdff66c6426e625dac67.ctex"]
 
 [params]
 

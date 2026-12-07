@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxyay56qxb0p7"
-path="res://.godot/imported/dice.svg-7b62cc9802a3af4d42d1e046efb0c28b.ctex"
+path="res://.godot/imported/dice.svg-cbb39f5684ec47b15e0e259f9e2a68bf.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/dice.svg"
-dest_files=["res://.godot/imported/dice.svg-7b62cc9802a3af4d42d1e046efb0c28b.ctex"]
+source_file="res://addons/at-icons/node/dice.svg"
+dest_files=["res://.godot/imported/dice.svg-cbb39f5684ec47b15e0e259f9e2a68bf.ctex"]
 
 [params]
 

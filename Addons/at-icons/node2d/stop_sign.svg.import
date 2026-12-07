@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfx6pb4qgo6ti"
-path="res://.godot/imported/stop_sign.svg-923a22d733360a11414066b71e9c96a3.ctex"
+path="res://.godot/imported/stop_sign.svg-b74cade10c80b1cedaabae05cbcf7d72.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/stop_sign.svg"
-dest_files=["res://.godot/imported/stop_sign.svg-923a22d733360a11414066b71e9c96a3.ctex"]
+source_file="res://addons/at-icons/node2d/stop_sign.svg"
+dest_files=["res://.godot/imported/stop_sign.svg-b74cade10c80b1cedaabae05cbcf7d72.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccr43xc41y5h4"
-path="res://.godot/imported/gobot.svg-1f3070a389624d17f351e8a18b07167d.ctex"
+path="res://.godot/imported/gobot.svg-5c5d49e55fbdc48b54792db530c26df1.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/gobot.svg"
-dest_files=["res://.godot/imported/gobot.svg-1f3070a389624d17f351e8a18b07167d.ctex"]
+source_file="res://addons/at-icons/node2d/gobot.svg"
+dest_files=["res://.godot/imported/gobot.svg-5c5d49e55fbdc48b54792db530c26df1.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cik3jkita2l11"
-path="res://.godot/imported/wrench.svg-019b1a1f13c5fe96b10206cc410dcf78.ctex"
+path="res://.godot/imported/wrench.svg-03d7c6fdae32c4ec8c9cf94a676bf565.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/wrench.svg"
-dest_files=["res://.godot/imported/wrench.svg-019b1a1f13c5fe96b10206cc410dcf78.ctex"]
+source_file="res://addons/at-icons/control/wrench.svg"
+dest_files=["res://.godot/imported/wrench.svg-03d7c6fdae32c4ec8c9cf94a676bf565.ctex"]
 
 [params]
 

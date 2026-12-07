@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c7y7o1qe2nfs1"
-path="res://.godot/imported/drawing_compass.svg-95b33b4626ef9536d7081d0f78eb986c.ctex"
+path="res://.godot/imported/drawing_compass.svg-5acc91c6757c1c810df9ff8b6640a7ca.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/drawing_compass.svg"
-dest_files=["res://.godot/imported/drawing_compass.svg-95b33b4626ef9536d7081d0f78eb986c.ctex"]
+source_file="res://addons/at-icons/control/drawing_compass.svg"
+dest_files=["res://.godot/imported/drawing_compass.svg-5acc91c6757c1c810df9ff8b6640a7ca.ctex"]
 
 [params]
 

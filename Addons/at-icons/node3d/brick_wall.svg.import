@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d03dclsi7lk56"
-path="res://.godot/imported/brick_wall.svg-39cdd779423cf0902dcded2d0c561419.ctex"
+path="res://.godot/imported/brick_wall.svg-10cd70fd4f0f22b3e29c9d56a0e38feb.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/brick_wall.svg"
-dest_files=["res://.godot/imported/brick_wall.svg-39cdd779423cf0902dcded2d0c561419.ctex"]
+source_file="res://addons/at-icons/node3d/brick_wall.svg"
+dest_files=["res://.godot/imported/brick_wall.svg-10cd70fd4f0f22b3e29c9d56a0e38feb.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddto5if5eqemu"
-path="res://.godot/imported/bandages.svg-2c25dfcb55c881c258fedba218e736db.ctex"
+path="res://.godot/imported/bandages.svg-4656948f510b1856c2da6fafb4edf56b.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/bandages.svg"
-dest_files=["res://.godot/imported/bandages.svg-2c25dfcb55c881c258fedba218e736db.ctex"]
+source_file="res://addons/at-icons/node3d/bandages.svg"
+dest_files=["res://.godot/imported/bandages.svg-4656948f510b1856c2da6fafb4edf56b.ctex"]
 
 [params]
 

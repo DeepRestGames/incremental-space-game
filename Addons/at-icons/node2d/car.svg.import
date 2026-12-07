@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv541igvhqwpx"
-path="res://.godot/imported/car.svg-23be58913ac4adf12d850c3a21c50f8a.ctex"
+path="res://.godot/imported/car.svg-0c2ece42a574617ab2a99c3aeeecbfde.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/car.svg"
-dest_files=["res://.godot/imported/car.svg-23be58913ac4adf12d850c3a21c50f8a.ctex"]
+source_file="res://addons/at-icons/node2d/car.svg"
+dest_files=["res://.godot/imported/car.svg-0c2ece42a574617ab2a99c3aeeecbfde.ctex"]
 
 [params]
 

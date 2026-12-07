@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0tk0ckw65p3r"
-path="res://.godot/imported/parking_sign.svg-60fb343217a1fba088ad6f2549b64f6a.ctex"
+path="res://.godot/imported/parking_sign.svg-7a5ef0af18266ba5af7a53c338d158cb.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/parking_sign.svg"
-dest_files=["res://.godot/imported/parking_sign.svg-60fb343217a1fba088ad6f2549b64f6a.ctex"]
+source_file="res://addons/at-icons/node/parking_sign.svg"
+dest_files=["res://.godot/imported/parking_sign.svg-7a5ef0af18266ba5af7a53c338d158cb.ctex"]
 
 [params]
 

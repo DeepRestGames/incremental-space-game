@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcqelebtbcw8m"
-path="res://.godot/imported/fast_forward.svg-141fe6cf7f01e99a5e88adfb7206331e.ctex"
+path="res://.godot/imported/fast_forward.svg-086451e45a6212a5eee7c94a89411888.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/fast_forward.svg"
-dest_files=["res://.godot/imported/fast_forward.svg-141fe6cf7f01e99a5e88adfb7206331e.ctex"]
+source_file="res://addons/at-icons/control/fast_forward.svg"
+dest_files=["res://.godot/imported/fast_forward.svg-086451e45a6212a5eee7c94a89411888.ctex"]
 
 [params]
 

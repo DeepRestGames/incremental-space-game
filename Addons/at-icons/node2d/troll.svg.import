@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu208ri58pj56"
-path="res://.godot/imported/troll.svg-3afb0b25f05cd1b6a08f0e6cad2077a8.ctex"
+path="res://.godot/imported/troll.svg-cbb2fb4bc46885f9d523cb66eac4ca5a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/troll.svg"
-dest_files=["res://.godot/imported/troll.svg-3afb0b25f05cd1b6a08f0e6cad2077a8.ctex"]
+source_file="res://addons/at-icons/node2d/troll.svg"
+dest_files=["res://.godot/imported/troll.svg-cbb2fb4bc46885f9d523cb66eac4ca5a.ctex"]
 
 [params]
 

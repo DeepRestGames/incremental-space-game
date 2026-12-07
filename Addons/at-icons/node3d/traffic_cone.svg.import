@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ysf6rvuq5suo"
-path="res://.godot/imported/traffic_cone.svg-f7c0a9dfde6e9d48e21b702184cebccd.ctex"
+path="res://.godot/imported/traffic_cone.svg-117257d00d38f9c55abca5698922e2e6.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/traffic_cone.svg"
-dest_files=["res://.godot/imported/traffic_cone.svg-f7c0a9dfde6e9d48e21b702184cebccd.ctex"]
+source_file="res://addons/at-icons/node3d/traffic_cone.svg"
+dest_files=["res://.godot/imported/traffic_cone.svg-117257d00d38f9c55abca5698922e2e6.ctex"]
 
 [params]
 

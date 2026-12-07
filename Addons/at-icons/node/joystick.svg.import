@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drb3cti1wslkx"
-path="res://.godot/imported/joystick.svg-99143dea0891f85a5a77ee5115fd8289.ctex"
+path="res://.godot/imported/joystick.svg-58f4856eb214781a13828990d4cd1277.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/joystick.svg"
-dest_files=["res://.godot/imported/joystick.svg-99143dea0891f85a5a77ee5115fd8289.ctex"]
+source_file="res://addons/at-icons/node/joystick.svg"
+dest_files=["res://.godot/imported/joystick.svg-58f4856eb214781a13828990d4cd1277.ctex"]
 
 [params]
 

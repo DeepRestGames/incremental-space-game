@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bat5wh7id0wes"
-path="res://.godot/imported/racket.svg-6ec3b33aaec8e145e5d0503fe3d16aeb.ctex"
+path="res://.godot/imported/racket.svg-6de1d48071c7e0c12efff323f2067693.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/racket.svg"
-dest_files=["res://.godot/imported/racket.svg-6ec3b33aaec8e145e5d0503fe3d16aeb.ctex"]
+source_file="res://addons/at-icons/node3d/racket.svg"
+dest_files=["res://.godot/imported/racket.svg-6de1d48071c7e0c12efff323f2067693.ctex"]
 
 [params]
 

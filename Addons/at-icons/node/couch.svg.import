@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2uxkr66m23i7"
-path="res://.godot/imported/couch.svg-ffa2416757af494fed42740724e0de60.ctex"
+path="res://.godot/imported/couch.svg-acdcb44b61a7b04169a2b58f3f50c4e8.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/couch.svg"
-dest_files=["res://.godot/imported/couch.svg-ffa2416757af494fed42740724e0de60.ctex"]
+source_file="res://addons/at-icons/node/couch.svg"
+dest_files=["res://.godot/imported/couch.svg-acdcb44b61a7b04169a2b58f3f50c4e8.ctex"]
 
 [params]
 

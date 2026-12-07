@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmilj2u18ht5u"
-path="res://.godot/imported/projector.svg-fcd1ca3768d0eba3cd974376d813fc97.ctex"
+path="res://.godot/imported/projector.svg-5f2e2b588263ead0f30203427ac8ca43.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/projector.svg"
-dest_files=["res://.godot/imported/projector.svg-fcd1ca3768d0eba3cd974376d813fc97.ctex"]
+source_file="res://addons/at-icons/node/projector.svg"
+dest_files=["res://.godot/imported/projector.svg-5f2e2b588263ead0f30203427ac8ca43.ctex"]
 
 [params]
 

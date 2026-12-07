@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brgu0fvsr832c"
-path="res://.godot/imported/arrow_left_to_line.svg-8ae0e6b9062cf065e3b0d37d4b944ddc.ctex"
+path="res://.godot/imported/arrow_left_to_line.svg-a6bca04569c2cd5347ce1a4a4b840f9a.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_left_to_line.svg"
-dest_files=["res://.godot/imported/arrow_left_to_line.svg-8ae0e6b9062cf065e3b0d37d4b944ddc.ctex"]
+source_file="res://addons/at-icons/node/arrow_left_to_line.svg"
+dest_files=["res://.godot/imported/arrow_left_to_line.svg-a6bca04569c2cd5347ce1a4a4b840f9a.ctex"]
 
 [params]
 

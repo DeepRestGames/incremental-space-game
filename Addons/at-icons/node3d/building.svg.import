@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bciscfkqdfyuj"
-path="res://.godot/imported/building.svg-361730aed249b9bd8b0e36141a824425.ctex"
+path="res://.godot/imported/building.svg-cd85b13850e9db0de21d837c40c21958.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/building.svg"
-dest_files=["res://.godot/imported/building.svg-361730aed249b9bd8b0e36141a824425.ctex"]
+source_file="res://addons/at-icons/node3d/building.svg"
+dest_files=["res://.godot/imported/building.svg-cd85b13850e9db0de21d837c40c21958.ctex"]
 
 [params]
 

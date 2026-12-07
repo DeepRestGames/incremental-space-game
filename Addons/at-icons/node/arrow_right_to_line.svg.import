@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsar3lpdp8enc"
-path="res://.godot/imported/arrow_right_to_line.svg-25b9eaf90222a0315b19efc0f37af86d.ctex"
+path="res://.godot/imported/arrow_right_to_line.svg-2274d1f076f1fbd032abdba0f73db7fb.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node/arrow_right_to_line.svg"
-dest_files=["res://.godot/imported/arrow_right_to_line.svg-25b9eaf90222a0315b19efc0f37af86d.ctex"]
+source_file="res://addons/at-icons/node/arrow_right_to_line.svg"
+dest_files=["res://.godot/imported/arrow_right_to_line.svg-2274d1f076f1fbd032abdba0f73db7fb.ctex"]
 
 [params]
 

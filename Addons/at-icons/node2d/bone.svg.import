@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gdf7rh86cjfa"
-path="res://.godot/imported/bone.svg-c7ec33a1e88893b62f66eba2a76fef02.ctex"
+path="res://.godot/imported/bone.svg-a7f40f629a25270c65a6f329d1a54447.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/bone.svg"
-dest_files=["res://.godot/imported/bone.svg-c7ec33a1e88893b62f66eba2a76fef02.ctex"]
+source_file="res://addons/at-icons/node2d/bone.svg"
+dest_files=["res://.godot/imported/bone.svg-a7f40f629a25270c65a6f329d1a54447.ctex"]
 
 [params]
 

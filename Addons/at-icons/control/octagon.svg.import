@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wuxhys88qnyv"
-path="res://.godot/imported/octagon.svg-c1d8cfe8df9ee32030fc33f7bca66dc2.ctex"
+path="res://.godot/imported/octagon.svg-676f8087ec43b07c9c7ecc565d05a012.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/octagon.svg"
-dest_files=["res://.godot/imported/octagon.svg-c1d8cfe8df9ee32030fc33f7bca66dc2.ctex"]
+source_file="res://addons/at-icons/control/octagon.svg"
+dest_files=["res://.godot/imported/octagon.svg-676f8087ec43b07c9c7ecc565d05a012.ctex"]
 
 [params]
 

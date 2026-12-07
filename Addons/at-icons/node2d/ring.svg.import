@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbdl4u2fbe1h0"
-path="res://.godot/imported/ring.svg-517ddbd3b652dc089abbcdd59fb9e85e.ctex"
+path="res://.godot/imported/ring.svg-bb8ea26e60bdaca0d49009e9974b2e50.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/ring.svg"
-dest_files=["res://.godot/imported/ring.svg-517ddbd3b652dc089abbcdd59fb9e85e.ctex"]
+source_file="res://addons/at-icons/node2d/ring.svg"
+dest_files=["res://.godot/imported/ring.svg-bb8ea26e60bdaca0d49009e9974b2e50.ctex"]
 
 [params]
 

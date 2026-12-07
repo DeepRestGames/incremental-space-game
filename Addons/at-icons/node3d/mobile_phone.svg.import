@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dsw37wikf0kti"
-path="res://.godot/imported/mobile_phone.svg-919cbae1ac47c0aeca58d766ac9e3eb8.ctex"
+path="res://.godot/imported/mobile_phone.svg-f5d10801423a5351a76c8c56273e0ada.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/mobile_phone.svg"
-dest_files=["res://.godot/imported/mobile_phone.svg-919cbae1ac47c0aeca58d766ac9e3eb8.ctex"]
+source_file="res://addons/at-icons/node3d/mobile_phone.svg"
+dest_files=["res://.godot/imported/mobile_phone.svg-f5d10801423a5351a76c8c56273e0ada.ctex"]
 
 [params]
 

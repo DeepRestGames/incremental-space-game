@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnpr3d484qmw2"
-path="res://.godot/imported/fingerprint.svg-a23f2abb58e93715286b2f9a33194aab.ctex"
+path="res://.godot/imported/fingerprint.svg-a8e79446ad21cc8f294ed78e03c92a42.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/control/fingerprint.svg"
-dest_files=["res://.godot/imported/fingerprint.svg-a23f2abb58e93715286b2f9a33194aab.ctex"]
+source_file="res://addons/at-icons/control/fingerprint.svg"
+dest_files=["res://.godot/imported/fingerprint.svg-a8e79446ad21cc8f294ed78e03c92a42.ctex"]
 
 [params]
 

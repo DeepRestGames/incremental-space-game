@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://co2dbg267dnnc"
-path="res://.godot/imported/scissors.svg-a1d16b05e2e292f5dc7b5c6de101d872.ctex"
+path="res://.godot/imported/scissors.svg-f0705df17d9e7bf8cdf88c64f0d8c850.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node2d/scissors.svg"
-dest_files=["res://.godot/imported/scissors.svg-a1d16b05e2e292f5dc7b5c6de101d872.ctex"]
+source_file="res://addons/at-icons/node2d/scissors.svg"
+dest_files=["res://.godot/imported/scissors.svg-f0705df17d9e7bf8cdf88c64f0d8c850.ctex"]
 
 [params]
 

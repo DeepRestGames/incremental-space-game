@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://hhr6vd3bbgs8"
-path="res://.godot/imported/piano.svg-54948c2e33b1eaf990ca44544fe8d4ac.ctex"
+path="res://.godot/imported/piano.svg-501172ae7cac6028e82cad80b038ef98.ctex"
 metadata={
 "has_editor_variant": true,
 "vram_texture": false
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Addons/at-icons/node3d/piano.svg"
-dest_files=["res://.godot/imported/piano.svg-54948c2e33b1eaf990ca44544fe8d4ac.ctex"]
+source_file="res://addons/at-icons/node3d/piano.svg"
+dest_files=["res://.godot/imported/piano.svg-501172ae7cac6028e82cad80b038ef98.ctex"]
 
 [params]
 
