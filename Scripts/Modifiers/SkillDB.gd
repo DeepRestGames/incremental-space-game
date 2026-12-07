@@ -208,7 +208,7 @@ const DATABASE: Dictionary = {
 	"zoom": {
 		"name": "Superior Vision",
 		"description": "Zoom out during the expedition so you can see mining nodes further away.",
-		# Placeholder price (was LOCKED while unimplemented).
+		# Placeholder price 
 		"cost": [{ResourceDB.WHITE_CHIP: 25}],
 		"effects": {
 			"camera_view_scale": {
@@ -220,24 +220,24 @@ const DATABASE: Dictionary = {
 	"magnet range": {
 		"name": "Pickup range",
 		"description": "Increase Resources Pickup range.",
-		# Placeholder price (was LOCKED while unimplemented).
-		"cost": [{ResourceDB.WHITE_CHIP: 30}],
+		# Placeholder price 
+		"cost": [{ResourceDB.WHITE_CHIP: 30}, {ResourceDB.WHITE_CHIP: 60}, {ResourceDB.WHITE_CHIP: 90}],
 		"effects": {
 			"pickup_range_scale": {
 				"type": "ADDITIVE",
-				"value": 0.3
+				"value": 0.5
 			}
 		}
 	},
 	"magnet strength": {
 		"name": "Pickup strength",
 		"description": "Resources within pickup range come towards you faster.",
-		# Placeholder price (was LOCKED while unimplemented).
-		"cost": [{ResourceDB.WHITE_CHIP: 30}],
+		# Placeholder price 
+		"cost": [{ResourceDB.WHITE_CHIP: 30}, {ResourceDB.WHITE_CHIP: 60}, {ResourceDB.WHITE_CHIP: 90}],
 		"effects": {
 			"pickup_speed": {
 				"type": "ADDITIVE",
-				"value": 0.5
+				"value": 1.0
 			}
 		}
 	},

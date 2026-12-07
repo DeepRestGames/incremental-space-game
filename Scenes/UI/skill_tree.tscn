@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://d4gvuhk6tkqbo" path="res://Assets/UI/skill tree/skill icons/U.svg" id="8_6jc7t"]
 [ext_resource type="Texture2D" uid="uid://dq3igj1w5mfn3" path="res://Assets/UI/skill tree/skill icons/Boot.svg" id="8_at6o2"]
 [ext_resource type="Texture2D" uid="uid://b27o6j3c7cowf" path="res://Assets/UI/skill tree/skill icons/DrillCritMany.svg" id="9_q004n"]
+[ext_resource type="Texture2D" uid="uid://duuebuyd763e" path="res://Addons/at-icons/node/speech_bubble_question.svg" id="9_skama"]
 [ext_resource type="Texture2D" uid="uid://bm6aobii3b8te" path="res://Assets/UI/skill tree/skill icons/Double.svg" id="10_665xq"]
 [ext_resource type="Texture2D" uid="uid://dyapnxc8yihmf" path="res://Assets/UI/skill tree/skill icons/DrillCritBig.svg" id="10_etyxl"]
 [ext_resource type="Texture2D" uid="uid://doy30hyj7rvoy" path="res://Assets/UI/skill tree/skill icons/Speed3.svg" id="11_6jc7t"]
@@ -177,7 +178,7 @@ mouse_filter = 2
 parent_node = NodePath("../BagSizeNode")
 is_connector = true
 
-[node name="MoveSpeedNode2" parent="TreeView" unique_id=2030164587 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
+[node name="MagnetRange" parent="TreeView" unique_id=2030164587 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -190,6 +191,21 @@ grow_horizontal = 1
 grow_vertical = 1
 skill_id = "magnet range"
 icon = ExtResource("8_6jc7t")
+parent_node = NodePath("../ConnectorNode12")
+
+[node name="Zoom" parent="TreeView" unique_id=973109719 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1691.0
+offset_top = 791.0
+offset_right = 1831.0
+offset_bottom = 931.0
+grow_horizontal = 1
+grow_vertical = 1
+skill_id = "zoom"
+icon = ExtResource("9_skama")
 parent_node = NodePath("../ConnectorNode12")
 
 [node name="ConnectorNode18" parent="TreeView" unique_id=893357607 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
@@ -205,10 +221,10 @@ offset_bottom = 770.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 2
-parent_node = NodePath("../MoveSpeedNode2")
+parent_node = NodePath("../MagnetRange")
 is_connector = true
 
-[node name="MoveSpeedNode3" parent="TreeView" unique_id=406852069 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
+[node name="MagnetStrength" parent="TreeView" unique_id=406852069 node_paths=PackedStringArray("parent_node") instance=ExtResource("1_c1qs3")]
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -219,7 +235,7 @@ offset_right = 2470.0
 offset_bottom = 770.0
 grow_horizontal = 1
 grow_vertical = 1
-skill_id = "magnet range"
+skill_id = "magnet strength"
 icon = ExtResource("8_6jc7t")
 parent_node = NodePath("../ConnectorNode18")
 
