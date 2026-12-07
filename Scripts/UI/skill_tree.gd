@@ -310,12 +310,13 @@ func display_skill_info(skill_id: String) -> void:
 				or effect_name.contains("pct")
 				or (type == "FLAT" and val < 1.0))
 
-		var current_val = _calculate_effect_value(points, type, val)
+		var mods := SkillModifiers.get_stat_modifiers(effect_name)
+		var current_val := _get_total_effect_value(mods, type)
 		var cur_str = _format_effect_value(current_val, is_percentage)
 
 		var stat_value_text = ""
 		if points < max_pts:
-			var next_val = _calculate_effect_value(points + 1, type, val)
+			var next_val := _get_next_total_effect_value(mods, points, type, val)
 			var next_str = _format_effect_value(next_val, is_percentage)
 			stat_value_text = "Effect: %s -> %s" % [cur_str, next_str]
 		else:
@@ -340,14 +341,29 @@ func clear_skill_info() -> void:
 		detail_panel.hide()
 
 
-func _calculate_effect_value(rank: int, type: String, value: float) -> float:
-	if rank <= 0:
-		return 0.0
+func _get_total_effect_value(mods: Dictionary, type: String) -> float:
 	match type:
-		"FLAT", "ADDITIVE":
-			return rank * value
+		"FLAT":
+			return mods["flat"]
+		"ADDITIVE":
+			return mods["additive"]
 		"MULTIPLICATIVE":
-			return value * pow(1.2, rank - 1)
+			# `mult` starts at 1.0 → subtract 1.0 so +0% displays as 0%.
+			return mods["mult"] - 1.0
+	return 0.0
+
+
+func _get_next_total_effect_value(mods: Dictionary, current_rank: int, type: String, value: float) -> float:
+	match type:
+		"FLAT":
+			return mods["flat"] + value
+		"ADDITIVE":
+			return mods["additive"] + value
+		"MULTIPLICATIVE":
+			# Swap out this skill's current rank factor for its next rank factor.
+			var cur_factor := 1.0 + value * pow(1.2, current_rank - 1) if current_rank > 0 else 1.0
+			var next_factor := 1.0 + value * pow(1.2, current_rank)
+			return (mods["mult"] / cur_factor) * next_factor - 1.0
 	return 0.0
 
 

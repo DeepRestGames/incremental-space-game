@@ -86,7 +86,12 @@ static func get_stat(stat_id: String) -> float:
 	push_error("SkillModifiers: unknown stat '%s'. Add it to BaseValuesDB.BASE_VALUES." % stat_id)
 	return 0.0
 
-
+## Returns the summed {"flat", "additive", "mult"} bucket for a stat across all owned skills.
+static func get_stat_modifiers(stat_id: String) -> Dictionary:
+	# already summed by rebuild
+	return _mods.get(stat_id, {"flat": 0.0, "additive": 0.0, "mult": 1.0})
+	
+	
 # Typed accessors - the API the rest of the game uses.
 # They keep the stat id strings confined to this file and to SkillDB, so a typo
 # elsewhere is a compile error instead of a silently ignored upgrade.
