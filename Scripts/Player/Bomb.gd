@@ -59,6 +59,7 @@ func _spawn_frags() -> void:
 		# Set BEFORE add_child so _ready() applies the smaller scale & faster fuse.
 		frag.is_frag = true
 		frag.global_position = global_position
+		# add to parent otherwise when bomb disappears they also do
 		get_parent().add_child(frag)
 
 		# Evenly space around the circle with slight jitter → natural spread, no clumping.
