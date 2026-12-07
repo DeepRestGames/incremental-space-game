@@ -121,6 +121,10 @@ _data = {
 
 [node name="Bomb" type="Node2D" unique_id=1414524752 groups=["Bombs"]]
 script = ExtResource("1_d3y8j")
+frag_scale = null
+frag_damage_multiplier = null
+frag_scatter_distance = null
+frag_fuse_speed = null
 
 [node name="HitboxArea" type="Area2D" parent="." unique_id=293161821]
 collision_layer = 0

@@ -624,6 +624,7 @@ offset_right = -250.0
 offset_bottom = 290.0
 grow_horizontal = 1
 grow_vertical = 1
+skill_id = "bomb_frag"
 icon = ExtResource("20_wu4in")
 parent_node = NodePath("../ConnectorNode5")
 
@@ -744,6 +745,7 @@ offset_right = 870.0
 offset_bottom = -350.0
 grow_horizontal = 1
 grow_vertical = 1
+skill_id = "processor_slots_2"
 icon = ExtResource("24_i3xgk")
 parent_node = NodePath("../ConnectorNode13")
 
@@ -942,14 +944,6 @@ offset_right = -250.0
 offset_bottom = 700.0
 text = "throwing bombs?"
 
-[node name="Label4" type="Label" parent="." unique_id=1593284466]
-layout_mode = 0
-offset_left = -550.0
-offset_top = 210.0
-offset_right = -261.0
-offset_bottom = 230.0
-text = "FRAG BOMB"
-
 [node name="Label3" type="Label" parent="." unique_id=1597615184]
 layout_mode = 0
 offset_left = 240.0
@@ -957,11 +951,3 @@ offset_top = -280.0
 offset_right = 529.0
 offset_bottom = -260.0
 text = "BETTER CONVERSION PROCESSOR"
-
-[node name="Label2" type="Label" parent="." unique_id=829588671]
-layout_mode = 0
-offset_left = 470.0
-offset_top = -440.0
-offset_right = 759.0
-offset_bottom = -420.0
-text = "ANOTHER PROCESSOR SLOT"

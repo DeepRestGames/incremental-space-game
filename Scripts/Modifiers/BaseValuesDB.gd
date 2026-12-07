@@ -10,6 +10,7 @@ const BASE_OXYGEN_DRAIN_RATE: float = 1  # drain rate in O2units / seconds#
 const BOMB_CHARGES: int = 0
 const BOMB_DAMAGE: float = 300.0
 const BOMB_AREA_SCALE: float = 1.0  # multiplier on Bomb HitboxArea & ExplosionParticles
+const BOMB_FRAG_COUNT: int = 0  # mini-bombs spawned when a main bomb detonates
 
 const CAMERA_VIEW_SCALE: float = 1.0  # >1.0 zooms out on expeditions (Camera2D.zoom = 1 / scale)
 
@@ -55,6 +56,7 @@ const BASE_VALUES: Dictionary = {
 	"bomb_charges": BOMB_CHARGES,
 	"bomb_damage": BOMB_DAMAGE,
 	"bomb_area_scale": BOMB_AREA_SCALE,
+	"bomb_frag_count": BOMB_FRAG_COUNT,
 	"camera_view_scale": CAMERA_VIEW_SCALE,
 	"pickup_range_scale": PICKUP_RANGE_SCALE,
 	"pickup_speed": PICKUP_SPEED,

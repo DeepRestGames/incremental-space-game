@@ -151,6 +151,9 @@ static func get_bomb_damage(base_value: float=BaseValuesDB.BOMB_DAMAGE) -> float
 static func get_bomb_area_scale() -> float:
 	return get_stat("bomb_area_scale")
 
+static func get_bomb_frag_count() -> int:
+	return maxi(int(get_stat("bomb_frag_count")), 0)
+
 static func get_camera_view_scale() -> float:
 	return maxf(get_stat("camera_view_scale"), 0.5)
 	

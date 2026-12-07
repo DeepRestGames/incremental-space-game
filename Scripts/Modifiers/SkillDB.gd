@@ -307,6 +307,18 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+	"bomb_frag": {
+		"name": "Fragmentation GFD",
+		"description": "Detonating a GFD scatters smaller charges around it.",
+		# Placeholder cost.
+		"cost": [{ResourceDB.WHITE_CHIP: 60}],
+		"effects": {
+			"bomb_frag_count": {
+				"type": "FLAT",
+				"value": 3.0
+			}
+		}
+	},
 	"processor_slots": {
 		"name": "Parallel Processing",
 		"description": "Adds one more row to the Material Processor.",
