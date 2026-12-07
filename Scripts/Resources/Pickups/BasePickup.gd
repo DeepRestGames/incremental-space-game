@@ -5,6 +5,7 @@ extends Area2D
 @onready var animation_player_glow = $AnimationPlayerGlow
 @onready var animation_player_shine_spikes = $AnimationPlayerShineSpikes
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var move_to_player_area: Area2D = $MoveToPlayerArea2D
 
 @export_group("Pickup Info")
 @export var resource_type: ResourceType
@@ -14,12 +15,16 @@ extends Area2D
 var player_in_attraction_area: bool = false
 var player_is_touching: bool = false
 @export var movement_speed: float = 200
-
+var _effective_speed: float = 200.0
 
 func _ready() -> void:
 	#Initialize glowing animation
 	play_randomized_animation(animation_player_glow)
 	play_randomized_animation(animation_player_shine_spikes)
+	
+	# Scale attraction Area2D uniformly so we never mutate the shared CircleShape2D.
+	move_to_player_area.scale = Vector2.ONE * SkillModifiers.get_pickup_range_scale()
+	_effective_speed = SkillModifiers.get_pickup_speed(movement_speed)
 
 
 func play_randomized_animation(aniamtion: AnimationPlayer):
@@ -61,8 +66,7 @@ func _physics_process(delta: float) -> void:
 		try_collect()
 	elif player_in_attraction_area and not GameManager.is_inventory_full():
 		if GameManager.player:
-			global_position = global_position.move_toward(GameManager.player.global_position, delta * movement_speed)
-
+						global_position = global_position.move_toward(GameManager.player.global_position, delta * _effective_speed)
 
 func _on_move_to_player_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):

@@ -135,6 +135,12 @@ static func get_bomb_area_scale() -> float:
 static func get_camera_view_scale() -> float:
 	return maxf(get_stat("camera_view_scale"), 0.5)
 	
+static func get_pickup_range_scale() -> float:
+	return maxf(get_stat("pickup_range_scale"), 0.1)
+
+static func get_pickup_speed(base_value: float = BaseValuesDB.PICKUP_SPEED) -> float:
+	return get_modified_stat("pickup_speed", base_value)
+	
 # These two take a base value because their callers own it per-instance.
 static func get_drill_area_size(base_value: float=BaseValuesDB.DRILL_AREA_SIZE) -> float:
 	return get_modified_stat("drill_area_size", base_value)

@@ -217,25 +217,27 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
-		"magnet range": { #TO BE IMPLEMENTED
+	"magnet range": {
 		"name": "Pickup range",
 		"description": "Increase Resources Pickup range.",
-		"cost": [{ResourceDB.LOCKED: 1}],
+		# Placeholder price (was LOCKED while unimplemented).
+		"cost": [{ResourceDB.WHITE_CHIP: 30}],
 		"effects": {
-			"inventory_capacity": {
-				"type": "FLAT",
-				"value": 1
+			"pickup_range_scale": {
+				"type": "ADDITIVE",
+				"value": 0.3
 			}
 		}
 	},
-		"magnet strength": { #TO BE IMPLEMENTED
+	"magnet strength": {
 		"name": "Pickup strength",
 		"description": "Resources within pickup range come towards you faster.",
-		"cost": [{ResourceDB.LOCKED: 1}],
+		# Placeholder price (was LOCKED while unimplemented).
+		"cost": [{ResourceDB.WHITE_CHIP: 30}],
 		"effects": {
-			"inventory_capacity": {
-				"type": "FLAT",
-				"value": 1
+			"pickup_speed": {
+				"type": "ADDITIVE",
+				"value": 0.5
 			}
 		}
 	},
