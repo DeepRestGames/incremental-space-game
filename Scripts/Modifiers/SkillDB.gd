@@ -364,6 +364,13 @@ const DATABASE: Dictionary = {
 		"effects": {
 		}
 	},
+	"layer_skip": {
+		"name": "Tectonic Plate Drill",
+		"description": "Start an expedition on a previously reached depth.",
+		# Placeholder cost.
+		"cost": [{ResourceDB.WHITE_CHIP: 50}],
+		"effects": {}
+	},
 	
 	
 	#"XXX": {

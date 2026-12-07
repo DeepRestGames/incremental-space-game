@@ -16,7 +16,7 @@ var current_depth: int = 0
 enum LayerUnlockMode { ON_REACH, ON_EXTRACT }
 var layer_unlock_mode := LayerUnlockMode.ON_REACH
 ## Skill required before any layer can be picked directly. "" = no skill needed.
-var direct_descent_skill: String = ""
+var layer_skip_skill: String = "layer_skip"
 
 ## Per level id: deepest layer ever reached / ever returned to the ship from.
 # NOTE: not saved yet (save system is deferred).
@@ -258,7 +258,7 @@ func get_max_selectable_depth(level: LevelData) -> int:
 	if level == null:
 		return 0
 	# A skill is set and we own 0 ranks of it: direct travel is locked.
-	if direct_descent_skill != "" and get_skill_points(direct_descent_skill) <= 0:
+	if layer_skip_skill != "" and get_skill_points(layer_skip_skill) <= 0:
 		return 0
 	var record := _max_depth_reached if layer_unlock_mode == LayerUnlockMode.ON_REACH else _max_depth_extracted
 	# Never offer a layer the planet no longer has (e.g. a layer removed in an update).
