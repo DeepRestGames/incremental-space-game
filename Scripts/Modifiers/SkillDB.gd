@@ -186,7 +186,7 @@ const DATABASE: Dictionary = {
 	"move_speed": {
 		"name": "Thruster Tuning",
 		"description": "Increase movement speed.",
-		"cost": [{ResourceDB.WHITE_CHIP: 10}],
+		"cost": [{ResourceDB.WHITE_CHIP: 30}],
 		"effects": {
 			"movement_speed": {
 				"type": "ADDITIVE",
@@ -311,8 +311,19 @@ const DATABASE: Dictionary = {
 		"name": "Parallel Processing",
 		"description": "Adds one more row to the Material Processor.",
 		# One rank per extra row: base 1 + 3 ranks = ProcessorManager.MAX_SLOTS (4).
-		# Placeholder prices
-		"cost": [{ResourceDB.WHITE_CHIP: 20}, {ResourceDB.WHITE_CHIP: 40}, {ResourceDB.WHITE_CHIP: 80}],
+		"cost": [{ResourceDB.WHITE_CHIP: 20}],
+		"effects": {
+			"processor_slots": {
+				"type": "FLAT",
+				"value": 1.0
+			}
+		}
+	},
+	"processor_slots_2": {
+		"name": "Parallel Processing",
+		"description": "Adds one more row to the Material Processor.",
+		# One rank per extra row: base 1 + 3 ranks = ProcessorManager.MAX_SLOTS (4).
+		"cost": [{ResourceDB.WHITE_CHIP: 60}],
 		"effects": {
 			"processor_slots": {
 				"type": "FLAT",
@@ -325,7 +336,7 @@ const DATABASE: Dictionary = {
 		"description": "Increases Material Processor conversion speed.",
 		# 3 ranks × +25% = 1.75x speed (cycle_time = duration / 1.75). 
 		# Placeholder prices.
-		"cost": [{ResourceDB.WHITE_CHIP: 15}, {ResourceDB.WHITE_CHIP: 30}, {ResourceDB.WHITE_CHIP: 60}],
+		"cost": [{ResourceDB.WHITE_CHIP: 25}, {ResourceDB.WHITE_CHIP: 45}, {ResourceDB.WHITE_CHIP: 70}],
 		"effects": {
 			"processor_speed": {
 				"type": "ADDITIVE",
