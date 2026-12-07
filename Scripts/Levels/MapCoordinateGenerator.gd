@@ -5,7 +5,7 @@ extends Node
 ## Uses a Cluster Spawner approach with rejection sampling to generate clumpy spawn points.
 
 
-## ----- ALGORITHM PARAMETERS -----
+#region ALGORITHM PARAMETERS
 # TODO: Map size should ideally be inherited from the game/level scene (e.g., boundary rectangle or level width/height) instead of being hardcoded.
 @export var map_size: Vector2 = Vector2(2000, 2000)  ## The size of the map/arena in pixels.
 @export var border_margin: float = 100.0  ## The padding margin from the map edges where objects cannot spawn.
@@ -19,7 +19,12 @@ extends Node
 @export var center_safe_radius: float = 400.0  ## Safe zone radius around the center (where player spawns) where nothing can spawn.
 @export var custom_exclusion_points: Array[Vector2] = []  ## Custom level-space exclusion points (e.g., ship, deposit box positions relative to center).
 @export var custom_exclusion_radius: float = 400.0  ## Safe radius around custom exclusion points.
-## / ----- ALGORITHM PARAMETERS -----
+#endregion
+
+#region post-generation
+@export var min_near_spawn_count: int = 5
+@export var near_spawn_radius: float = 750.0
+#endregion
 
 ## The planet's own entries if it has any, otherwise the in-code fallback that
 ## BaseLevel fills in for planets left empty in the editor.
@@ -99,7 +104,8 @@ func generate_sync() -> Array[Dictionary]:
 			push_warning("MapCoordinateGenerator: Generation budget exceeded. Placed %d/%d items." % [
 				accepted_positions.size(), target_count])
 			break
-
+	
+	_ensure_near_spawn(results, accepted_positions)
 	return results
 
 
@@ -190,3 +196,57 @@ func _pick_weighted_item() -> PackedScene:
 			return _scenes_pool[i]
 
 	return _scenes_pool.back()
+
+# Helper: Top up the ring around spawn if RNG left fewer than min_near_spawn_count rocks nearby.
+func _ensure_near_spawn(results: Array[Dictionary], accepted_positions: Array[Vector2]) -> void:
+	if min_near_spawn_count <= 0 or near_spawn_radius <= center_safe_radius:
+		return
+
+	var center := map_size / 2.0
+	var near_radius_sq := near_spawn_radius * near_spawn_radius
+	var near_count := 0
+	for pos in accepted_positions:
+		if pos.distance_squared_to(center) <= near_radius_sq:
+			near_count += 1
+
+	# Already enough rocks near spawn → leave the roll untouched.
+	if near_count >= min_near_spawn_count:
+		return
+
+	var scene := _get_highest_weight_scene()
+	if scene == null:
+		return
+
+	while near_count < min_near_spawn_count:
+		var placed := false
+		for retry in range(max_retries):
+			# picks any direction in a full circle (360°= 2π =TAU)
+			var angle := randf_range(0.0, TAU)
+			# picks a distance between the safe hole and near_spawn_radius
+			var radius := randf_range(center_safe_radius, near_spawn_radius)
+			var pos := center + Vector2.from_angle(angle) * radius
+			if _is_position_valid(pos, accepted_positions):
+				accepted_positions.append(pos)
+				results.append({
+					"position": pos,
+					"scene": scene
+				})
+				near_count += 1
+				placed = true
+				break
+		# Ring is too crowded to fit another rock → stop instead of looping forever.
+		if not placed:
+			break
+
+
+# Helper: Returns the scene with the highest spawn weight (usually the planet's weakest/common rock).
+func _get_highest_weight_scene() -> PackedScene:
+	var highest_weight_scene: PackedScene = null
+	var highest_weight := 0.0
+	var spawn_weights := get_effective_weights()
+	for scene in spawn_weights:
+		var weight: float = spawn_weights[scene]
+		if scene is PackedScene and weight > highest_weight:
+			highest_weight = weight
+			highest_weight_scene = scene
+	return highest_weight_scene
