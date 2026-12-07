@@ -8,5 +8,6 @@ script = ExtResource("2_2dgcp")
 id = &"white_chip"
 display_name = "White Chip"
 icon = ExtResource("1_7n2jf")
-description = "TODO"
+description = "Can be used to buy most upgrades.
+Aquired by processing most raw materials."
 metadata/_custom_type_script = "uid://bss1cajnebhpo"

@@ -84,4 +84,4 @@ func _on_row_input_hovered(slot_idx: int, control: Control) -> void:
 	if _picker.visible:
 		return
 	if ProcessorManager.slots[slot_idx].recipe == null:
-		_tooltip.show_text(control, "Add a material to\nan empty slot")
+		_tooltip.show_text(control, "Click to add a material to an empty slot")

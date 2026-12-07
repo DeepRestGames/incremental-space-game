@@ -8,5 +8,6 @@ script = ExtResource("2_8rlug")
 id = &"blue_diamond"
 display_name = "Blue Diamond"
 icon = ExtResource("1_e44ni")
-description = "BLUE DIAMOND! description. TODO."
+description = "Can be used raw to buy certain upgrades,
+or processed into [img height=25 align=center]res://Assets/Sprites/Resources/Currencies/white_chip.png[/img]"
 metadata/_custom_type_script = "uid://bss1cajnebhpo"

@@ -8,5 +8,6 @@ script = ExtResource("2_aqksq")
 id = &"white_square"
 display_name = "White Square"
 icon = ExtResource("1_meetb")
-description = "White SQUARE description. TODO."
+description = "Can be used raw to buy certain upgrades,
+or processed into [img height=25 align=center]res://Assets/Sprites/Resources/Currencies/white_chip.png[/img]"
 metadata/_custom_type_script = "uid://bss1cajnebhpo"

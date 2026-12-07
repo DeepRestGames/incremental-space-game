@@ -8,5 +8,5 @@ script = ExtResource("2_bmksr")
 id = &"white_triangle"
 display_name = "White Triangle"
 icon = ExtResource("1_12fk7")
-description = "White triangle description. TODO."
+description = "Only valuable when processed into [img height=25 align=center]res://Assets/Sprites/Resources/Currencies/white_chip.png[/img]"
 metadata/_custom_type_script = "uid://bss1cajnebhpo"

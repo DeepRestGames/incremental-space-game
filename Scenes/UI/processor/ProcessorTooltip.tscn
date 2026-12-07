@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://d03pvpdae8jmt" path="res://Scripts/UI/processor/ProcessorTooltip.gd" id="2_2d23c"]
 
 [node name="ProcessorTooltip" type="PanelContainer" unique_id=1855726579]
+custom_minimum_size = Vector2(260, 110)
+custom_maximum_size = Vector2(-1, 700)
+offset_right = 200.0
+offset_bottom = 110.0
 mouse_filter = 2
 theme = ExtResource("1_kou84")
 script = ExtResource("2_2d23c")
@@ -11,10 +15,10 @@ script = ExtResource("2_2d23c")
 [node name="Margin" type="MarginContainer" parent="." unique_id=775612955]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
-theme_override_constants/margin_bottom = 30
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
 [node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1206616563]
 layout_mode = 2
@@ -57,7 +61,12 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DescLabel" type="Label" parent="Margin/VBox" unique_id=1766984592]
+[node name="DescLabel" type="RichTextLabel" parent="Margin/VBox" unique_id=1832494756]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
 text = "Description"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
