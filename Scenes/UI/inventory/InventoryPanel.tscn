@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0wuenu84q3vi" path="res://Scripts/UI/inventory/InventoryPanel.gd" id="1_4l517"]
 [ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="1_24myb"]
+[ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="2_ilc0e"]
 [ext_resource type="PackedScene" uid="uid://dtydx2v6tt14k" path="res://Scenes/UI/inventory/ResourceList.tscn" id="3_4l517"]
 
 [node name="InventoryPanel" type="CanvasLayer" unique_id=2043500793]
@@ -45,3 +46,10 @@ text = "12"
 unique_name_in_owner = true
 layout_mode = 2
 columns = 3
+
+[node name="ProcessorTooltip" parent="." unique_id=1855726579 instance=ExtResource("2_ilc0e")]
+unique_name_in_owner = true
+offset_left = 65.0
+offset_top = 884.0
+offset_right = 299.0
+offset_bottom = 1015.0

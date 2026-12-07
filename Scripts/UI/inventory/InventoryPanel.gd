@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var _title: Label = %Title
 @onready var _capacity: Label = %Capacity
 @onready var _list: ResourceList = %List
+@onready var _tooltip: ProcessorTooltip = %ProcessorTooltip
 
 ## Opened on top of the skill tree
 var _over_skill_tree := false
@@ -14,6 +15,9 @@ var _tween: Tween
 
 func _ready() -> void:
 	_panel.hide()
+	_tooltip.hide()
+	_list.slot_hovered.connect(func(t: ResourceType, s: Control): _tooltip.show_resource(s, t))
+	_list.slot_unhovered.connect(_tooltip.hide)
 	EventBus.update_HUD.connect(_refresh)
 	EventBus.ui_state_changed.connect(_refresh)
 
@@ -53,6 +57,7 @@ func _open() -> void:
 
 func _close(animate := true) -> void:
 	GameManager.inventory_open = false
+	_tooltip.hide()
 	if animate:
 		_play(false)  # hides the panel when the animation ends
 	else:
@@ -84,9 +89,10 @@ func _play(opening: bool) -> void:
 
 
 func _refresh() -> void:
-	# nothing to draw while closed
-	if not _panel.visible:
+	# Closed, closing, or leaving the tree → skip rebuild
+	if not GameManager.inventory_open or not is_inside_tree():
 		return
+	_tooltip.hide()
 	if _over_skill_tree and not GameManager.skill_tree_open:
 		_close()
 		return

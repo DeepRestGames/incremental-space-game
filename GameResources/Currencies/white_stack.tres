@@ -8,4 +8,5 @@ script = ExtResource("2_mpevw")
 id = &"white_stack"
 display_name = "White Stack"
 icon = ExtResource("1_o24le")
+description = "TODO"
 metadata/_custom_type_script = "uid://bss1cajnebhpo"
