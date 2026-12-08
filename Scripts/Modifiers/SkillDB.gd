@@ -30,8 +30,8 @@ const DATABASE: Dictionary = {
 	},
 	"drill_damage": {
 		"name": "Torque Power",
-		"description": "Increases drill damage per tick.",
-		"cost": [{ResourceDB.WHITE_CHIP: 6}],
+		"description": "Increase drill damage per tick.",
+		"cost": [{ResourceDB.WHITE_CHIP: 5}],
 		"effects": {
 			"drill_damage_per_tick": {
 				"type": "ADDITIVE",
@@ -41,7 +41,7 @@ const DATABASE: Dictionary = {
 	},
 	"drill_damage_2": {
 		"name": "That's gonna hurt",
-		"description": "Significantly increases drill damage per tick.",
+		"description": "Significantly increase drill damage per tick.",
 		"cost": [{ResourceDB.WHITE_CHIP: 30}],
 		"effects": {
 			"drill_damage_per_tick": {
@@ -52,8 +52,8 @@ const DATABASE: Dictionary = {
 	},
 	"drill_speed_1": {
 		"name": "Drill Speed",
-		"description": "Increases drill attack speed.",
-		"cost": [{ResourceDB.WHITE_CHIP: 8}],
+		"description": "Increase drill attack speed.",
+		"cost": [{ResourceDB.WHITE_CHIP: 7}],
 		"effects": {
 			"drill_attack_speed": {
 				"type": "ADDITIVE",
@@ -64,7 +64,7 @@ const DATABASE: Dictionary = {
 	
 	"drill_speed_2": {
 		"name": "More Drill Speed",
-		"description": "Increases drill attack speed significantly.",
+		"description": "Significantly increase drill attack speed.",
 		"cost": [{ResourceDB.WHITE_CHIP: 17}],
 		"effects": {
 			"drill_attack_speed": {
@@ -74,8 +74,8 @@ const DATABASE: Dictionary = {
 		}
 	},
 	"drill_crit": {
-		"name": "Beginner's Luck",
-		"description": "Increases chance of critical damage per tick",
+		"name": "+10% Crit chanche",
+		"description": "Unlock chance of critical damage per tick",
 		"cost": [{ResourceDB.WHITE_CHIP: 8}],
 		"effects": {
 			"drill_crit_chance": {
@@ -86,7 +86,7 @@ const DATABASE: Dictionary = {
 	},
 	"drill_crit_2": {
 		"name": "Superior Technique",
-		"description": "Increases chance of critical damage per tick",
+		"description": "Increase chance of critical damage per tick",
 		"cost": [{ResourceDB.WHITE_CHIP: 15}],
 		"effects": {
 			"drill_crit_chance": {
@@ -97,7 +97,7 @@ const DATABASE: Dictionary = {
 	},
 	"drill_crit_damage": {
 		"name": "Devastating Criticals",
-		"description": "Increases critical damage multiplier.",
+		"description": "Increase critical damage multiplier.",
 		"cost": [{ResourceDB.WHITE_CHIP: 13}, {ResourceDB.WHITE_CHIP: 17}],
 		"effects": {
 			"drill_crit_damage": {
@@ -108,8 +108,8 @@ const DATABASE: Dictionary = {
 	},
 	"drill_area": {
 		"name": "Big Drilling",
-		"description": "Increases drill area size.",
-		"cost": [{ResourceDB.WHITE_CHIP: 4}],
+		"description": "Increase drill area size.",
+		"cost": [{ResourceDB.WHITE_CHIP: 8}],
 		"effects": {
 			"drill_area_size": {
 				"type": "ADDITIVE",
@@ -119,7 +119,7 @@ const DATABASE: Dictionary = {
 	},
 	"drill_area_2": {
 		"name": "Big Ass Drill",
-		"description": "Significantly increases drill area size.",
+		"description": "Significantly increase drill area size.",
 		"cost": [{ResourceDB.WHITE_CHIP: 30}],
 		"effects": {
 			"drill_area_size": {
@@ -130,7 +130,7 @@ const DATABASE: Dictionary = {
 	},
 	"oxygen_capacity": {
 		"name": "Oxygen Reserve",
-		"description": "Increases oxygen tank capacity.",
+		"description": "Increase oxygen tank capacity.",
 		"cost": [{ResourceDB.WHITE_CHIP: 2}],
 		"effects": {
 			"oxygen_tank_capacity": {
@@ -141,7 +141,7 @@ const DATABASE: Dictionary = {
 	},
 	"oxygen_capacity_2": {
 		"name": "Bigger Oxygen Reserve",
-		"description": "Increases oxygen tank capacity.",
+		"description": "Increase oxygen tank capacity.",
 		"cost": [{ResourceDB.WHITE_SQUARE: 7}],
 		"effects": {
 			"oxygen_tank_capacity": {
@@ -186,7 +186,7 @@ const DATABASE: Dictionary = {
 	"move_speed": {
 		"name": "Thruster Tuning",
 		"description": "Increase movement speed.",
-		"cost": [{ResourceDB.WHITE_CHIP: 30}],
+		"cost": [{ResourceDB.WHITE_CHIP: 80}],
 		"effects": {
 			"movement_speed": {
 				"type": "ADDITIVE",
@@ -205,11 +205,22 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+	"inventory_capacity_2": {
+		"name": "Massive Bag",
+		"description": "Significantly increase expedition inventory capacity",
+		"cost": [{ResourceDB.WHITE_CHIP: 100}],
+		"effects": {
+			"inventory_capacity": {
+				"type": "FLAT",
+				"value": 80.0
+			}
+		}
+	},
 	"zoom": {
 		"name": "Superior Vision",
 		"description": "Zoom out during the expedition so you can see mining nodes further away.",
 		# Placeholder price 
-		"cost": [{ResourceDB.WHITE_CHIP: 25}],
+		"cost": [{ResourceDB.WHITE_CHIP: 50}],
 		"effects": {
 			"camera_view_scale": {
 				"type": "ADDITIVE",
@@ -255,7 +266,7 @@ const DATABASE: Dictionary = {
 	"bomb_charges": {
 		"name": "+1 GDF charge",
 		"description": "Unlock additional Geofracturing Device charge.",
-		"cost": [{ResourceDB.WHITE_CHIP: 45}],
+		"cost": [{ResourceDB.BLUE_DIAMOND: 2, ResourceDB.WHITE_CHIP: 60}],
 		"effects": {
 			"bomb_charges": {
 				"type": "FLAT",
@@ -266,7 +277,7 @@ const DATABASE: Dictionary = {
 	"bomb_charges_2": {
 		"name": "+1 GDF charge",
 		"description": "Unlock additional Geofracturing Device charge.",
-		"cost": [{ResourceDB.WHITE_CHIP: 90}],
+		"cost": [{ResourceDB.BLUE_DIAMOND: 4, ResourceDB.WHITE_CHIP: 90}],
 		"effects": {
 			"bomb_charges": {
 				"type": "FLAT",
@@ -277,7 +288,7 @@ const DATABASE: Dictionary = {
 	"bomb_charges_3": {
 		"name": "+1 GDF charge",
 		"description": "Unlock additional Geofracturing Device charge.",
-		"cost": [{ResourceDB.WHITE_CHIP: 180}],
+		"cost": [{ResourceDB.BLUE_DIAMOND: 10, ResourceDB.WHITE_CHIP: 120}],
 		"effects": {
 			"bomb_charges": {
 				"type": "FLAT",
@@ -288,7 +299,7 @@ const DATABASE: Dictionary = {
 	"bomb_area": {
 		"name": "+ GFD Area",
 		"description": "Increase Geofracturing Device's area of effect.",
-		"cost": [{ResourceDB.WHITE_CHIP: 60}],
+		"cost": [{ResourceDB.WHITE_CHIP: 100}],
 		"effects": {
 			"bomb_area_scale": {
 				"type": "ADDITIVE",
@@ -299,7 +310,7 @@ const DATABASE: Dictionary = {
 	"bomb_damage": {
 		"name": "+ GFD Damage",
 		"description": "Increase Geofracturing Device's damage.",
-		"cost": [{ResourceDB.WHITE_CHIP: 60}],
+		"cost": [{ResourceDB.WHITE_CHIP: 200}],
 		"effects": {
 			"bomb_damage": {
 				"type": "ADDITIVE",
@@ -311,7 +322,7 @@ const DATABASE: Dictionary = {
 		"name": "Fragmentation GFD",
 		"description": "Detonating a GFD scatters smaller charges around it.",
 		# Placeholder cost.
-		"cost": [{ResourceDB.WHITE_CHIP: 60}],
+		"cost": [{ResourceDB.WHITE_CHIP: 300}],
 		"effects": {
 			"bomb_frag_count": {
 				"type": "FLAT",
@@ -345,7 +356,7 @@ const DATABASE: Dictionary = {
 	},
 	"processor_speed": {
 		"name": "Boosted Processing",
-		"description": "Increases Material Processor conversion speed.",
+		"description": "Increase Material Processor conversion speed.",
 		# 3 ranks × +25% = 1.75x speed (cycle_time = duration / 1.75). 
 		# Placeholder prices.
 		"cost": [{ResourceDB.WHITE_CHIP: 25}, {ResourceDB.WHITE_CHIP: 45}, {ResourceDB.WHITE_CHIP: 70}],
@@ -372,7 +383,7 @@ const DATABASE: Dictionary = {
 	"new_destination_yam": {
 		"name": "New Destination: Yam",
 		"description": "Unlock a new destination",
-		"cost": [{ResourceDB.BLUE_DIAMOND: 5}],
+		"cost": [{ResourceDB.HYPERFUEL: 1}],
 		"effects": {
 		}
 	},

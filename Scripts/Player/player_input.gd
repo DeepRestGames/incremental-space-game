@@ -40,9 +40,9 @@ func _process(delta: float) -> void:
 	else:
 		if Input.is_action_pressed("interact"):
 			EventBus.action_trigger_interact.emit()
-		if OS.is_debug_build() and Input.is_action_just_pressed("cheat"):
-			for t in ResourceDB.ALL:
-				GameManager.grant({t: 100})
+		#if OS.is_debug_build() and Input.is_action_just_pressed("cheat"):
+			#for t in ResourceDB.ALL:
+				#GameManager.grant({t: 100})
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("place_bomb"):
