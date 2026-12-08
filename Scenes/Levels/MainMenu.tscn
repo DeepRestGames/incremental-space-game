@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://cc41gqduwepch" path="res://Scripts/UI/MainMenu.gd" id="1_mainmenu"]
 [ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="2_koonp"]
 [ext_resource type="Script" uid="uid://yfpu8je8xrkh" path="res://Scripts/UI/PulseLabel.gd" id="3_d2tbo"]
+[ext_resource type="FontFile" uid="uid://y7oapvrbp6g4" path="res://Assets/Fonts/oxanium/ttf/Oxanium-ExtraBold.ttf" id="4_iruej"]
+[ext_resource type="FontFile" uid="uid://ul4rqbhlgb1f" path="res://Assets/Fonts/oxanium/ttf/Oxanium-Regular.ttf" id="4_v2at7"]
+[ext_resource type="Texture2D" uid="uid://dch174xnnhxqq" path="res://Assets/UI/HeaderGlowBlue_2.png" id="5_8dgdn"]
+[ext_resource type="FontFile" uid="uid://c8hh141vhoegi" path="res://Assets/Fonts/oxanium/ttf/Oxanium-Bold.ttf" id="6_ybd2e"]
 
 [node name="MainMenu" type="Control" unique_id=1566417360]
 layout_mode = 3
@@ -32,8 +36,8 @@ rotation = -0.5602507
 pivot_offset = Vector2(440.54596, 76.16049)
 theme = ExtResource("2_koonp")
 theme_override_colors/font_color = Color(0.86770296, 0.8344824, 0, 1)
-theme_override_font_sizes/font_size = 76
-text = "PLAYTEST EDITION!"
+theme_override_font_sizes/font_size = 48
+text = "2nd PLAYTEST EDITION!"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_d2tbo")
@@ -53,11 +57,38 @@ layout_mode = 2
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1150046483]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer" unique_id=1860125735]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer/MarginContainer" unique_id=1150046483]
 layout_mode = 2
 theme = ExtResource("2_koonp")
-theme_override_font_sizes/font_size = 76
+theme_override_fonts/font = ExtResource("4_iruej")
+theme_override_font_sizes/font_size = 200
+text = "E M I O S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/MarginContainer" unique_id=568079449]
+layout_mode = 2
+texture = ExtResource("5_8dgdn")
+expand_mode = 5
+
+[node name="TitleLabel3" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1775308297]
+layout_mode = 2
+theme = ExtResource("2_koonp")
+theme_override_fonts/font = ExtResource("6_ybd2e")
+theme_override_font_sizes/font_size = 53
 text = "Explosive Mining in Outer Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleLabel2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=780146797]
+layout_mode = 2
+theme = ExtResource("2_koonp")
+theme_override_fonts/font = ExtResource("4_v2at7")
+theme_override_font_sizes/font_size = 38
+text = "( Space Mining Incremental )"
 horizontal_alignment = 1
 vertical_alignment = 1
 

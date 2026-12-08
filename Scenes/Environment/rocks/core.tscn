@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b2r3xsabb4fq"]
+
+[ext_resource type="PackedScene" uid="uid://c6qwwmff8anwx" path="res://Scenes/Environment/rocks/breakable_template.tscn" id="1_7ho6v"]
+[ext_resource type="Script" uid="uid://cq1k63dpg13de" path="res://Scripts/Environment/DropEntry.gd" id="2_o5olw"]
+[ext_resource type="PackedScene" uid="uid://v7hflxub8sdt" path="res://Scenes/Resources/core_crystal.tscn" id="3_yndkr"]
+[ext_resource type="Texture2D" uid="uid://blkuu0km0qxuo" path="res://Assets/Sprites/environment/rocks/blue_diamond_rock.png" id="4_q3dg5"]
+[ext_resource type="Shader" uid="uid://b0avbbhfqmulx" path="res://Shaders/core.gdshader" id="4_sfupn"]
+[ext_resource type="Texture2D" uid="uid://bsnhljy1tngvp" path="res://Assets/Sprites/particles/chipGlow.png" id="6_iblhm"]
+
+[sub_resource type="Resource" id="Resource_dit80"]
+script = ExtResource("2_o5olw")
+scene = ExtResource("3_yndkr")
+metadata/_custom_type_script = "uid://cq1k63dpg13de"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f58rn"]
+shader = ExtResource("4_sfupn")
+shader_parameter/cool_color = Color(0.55, 0.08, 0, 1)
+shader_parameter/mid_color = Color(1, 0.45, 0.05, 1)
+shader_parameter/hot_color = Color(1, 0.92, 0.65, 1)
+shader_parameter/use_color_ramp = false
+shader_parameter/emission = 1.0
+shader_parameter/contrast = 1.5
+shader_parameter/limb_darkening = 0.6
+shader_parameter/granulation = 0.35
+shader_parameter/granule_size = 10.0
+shader_parameter/spot_independent = true
+shader_parameter/spot_threshold = 0.08
+shader_parameter/spot_scale = 0.6
+shader_parameter/spot_drift = 0.15
+shader_parameter/spot_darkness = 0.85
+shader_parameter/spot_relief = 0.5
+shader_parameter/spot_band_only = true
+shader_parameter/spot_light_dir = Vector2(-0.7, 0.7)
+shader_parameter/sun_radius = 0.75
+shader_parameter/corona_color = Color(1, 0.5, 0.1, 1)
+shader_parameter/corona_strength = 0.8
+shader_parameter/corona_falloff = 6.0
+shader_parameter/use_noise_texture = false
+shader_parameter/noise_texture_scale = 0.2
+shader_parameter/scale = 2.0
+shader_parameter/speed = 0.1
+shader_parameter/swirl = 1.5
+shader_parameter/spin_speed = 0.03
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_a76hy"]
+points = PackedVector2Array(-13.999815, 51.00005, -28, 0.00010135973, -15.000238, -65.99995, 6.9996595, -94.00003, 44.99981, -53.000164, 49.000145, 39.99982, 20.000263, 72.99992, 5.000272, 74.99998)
+
+[node name="core" unique_id=1949437542 instance=ExtResource("1_7ho6v")]
+totalHP = 2000
+can_open_hole = false
+particle_modulate = Color(1.331864, 0.9453824, 0.8586213, 1)
+drops = Array[ExtResource("2_o5olw")]([SubResource("Resource_dit80")])
+
+[node name="CanvasGroup" parent="." index="0" unique_id=1566489641]
+scale = Vector2(4.3726263, 4.3726263)
+
+[node name="Sprite2D" parent="CanvasGroup" index="0" unique_id=699384529]
+material = SubResource("ShaderMaterial_f58rn")
+position = Vector2(0, -39)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_q3dg5")
+offset = Vector2(0, -100)
+
+[node name="ChipGlow" type="Sprite2D" parent="CanvasGroup/Sprite2D" index="0" unique_id=1101690818]
+show_behind_parent = true
+position = Vector2(0, -100.00877)
+scale = Vector2(9.938732, 9.938732)
+texture = ExtResource("6_iblhm")
+
+[node name="DamageCrack" parent="CanvasGroup/Sprite2D" index="1" unique_id=764549181]
+visible = false
+position = Vector2(1.9073486e-06, -100.83795)
+rotation = 2.0600905
+scale = Vector2(0.975, 0.975)
+
+[node name="Area2D" parent="." index="1" unique_id=127977022]
+visible = false
+scale = Vector2(3.4981012, 3.4981012)
+
+[node name="CollisionHit" parent="Area2D" index="0" unique_id=1865449784]
+position = Vector2(-9.049726e-12, -85.12399)
+polygon = PackedVector2Array(63.750008, -150, 126.250015, -88.75001, 143.75002, 21.250004, 66.25001, 105.000015, -63.750008, 101.250015, -127.500015, 37.500008, -141.25002, -32.5, -96.25001, -125.00001, -15.000002, -167.5)
+
+[node name="CollisionWalk" parent="." index="2" unique_id=1774859622]
+visible = false
+position = Vector2(-14, -152.00002)
+scale = Vector2(4.3726263, 4.3726263)
+shape = SubResource("ConvexPolygonShape2D_a76hy")

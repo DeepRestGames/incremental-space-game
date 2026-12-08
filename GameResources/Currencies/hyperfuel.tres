@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ResourceType" format=3 uid="uid://cp3o6m0ab7uil"]
+
+[ext_resource type="Texture2D" uid="uid://cn5wosdn3re4v" path="res://Assets/Sprites/Resources/drops/hyperfuel_drop.png" id="1_j5fu7"]
+[ext_resource type="Script" uid="uid://bss1cajnebhpo" path="res://Scripts/Resources/Minerals/ResourceType.gd" id="2_h62r8"]
+
+[resource]
+script = ExtResource("2_h62r8")
+id = &"hyperfuel"
+display_name = "Hyperfuel"
+icon = ExtResource("1_j5fu7")
+description = "Required for faster-than-light space travel. Place it in the ship's hyperfuel tank"
+metadata/_custom_type_script = "uid://bss1cajnebhpo"

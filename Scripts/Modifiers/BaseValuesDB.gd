@@ -8,8 +8,8 @@ const INVINCIBILITY_COOLDOWN: float = 0.5
 const BASE_OXYGEN_DRAIN_RATE: float = 1  # drain rate in O2units / seconds#
 
 const BOMB_CHARGES: int = 0
-const BOMB_DAMAGE: float = 300.0
-const BOMB_AREA_SCALE: float = 1.0  # multiplier on Bomb HitboxArea & ExplosionParticles
+const BOMB_DAMAGE: float = 200.0
+const BOMB_AREA_SCALE: float = 0.5  # multiplier on Bomb HitboxArea & ExplosionParticles
 const BOMB_FRAG_COUNT: int = 0  # mini-bombs spawned when a main bomb detonates
 
 const CAMERA_VIEW_SCALE: float = 1.0  # >1.0 zooms out on expeditions (Camera2D.zoom = 1 / scale)

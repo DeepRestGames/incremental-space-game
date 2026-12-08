@@ -916,6 +916,7 @@ text = "Skill Name"
 
 [node name="SkillPoints" type="RichTextLabel" parent="DetailPanel/HBoxContainer/VBoxContainer" unique_id=2013656394]
 layout_mode = 2
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.2, 0.9019608, 0.2, 1)
 theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true

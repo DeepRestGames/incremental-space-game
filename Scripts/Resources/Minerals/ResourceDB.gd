@@ -4,11 +4,13 @@ class_name ResourceDB
 const WHITE_TRIANGLE = preload("uid://4xra85surmlh")
 const WHITE_SQUARE = preload("uid://cag2bw6x17n46")
 const BLUE_DIAMOND = preload("uid://d1r5ngv5sjq48")
+const CORE_CRYSTAL = preload("uid://v0t4quk2wlcw")
 #Currencies
 const WHITE_CHIP = preload("uid://2q7gnpjkf8pp")
 const WHITE_STACK = preload("uid://8wmsviqcnic8")
 const WHITE_BOX = preload("uid://brf3wf1qbvkk3")
 const WHITE_BLOCK = preload("uid://5pbr7w37g0y4")
+const HYPERFUEL = preload("uid://cp3o6m0ab7uil")
 
 #Unavailable
 const LOCKED = preload("res://GameResources/Currencies/locked.tres")
@@ -16,7 +18,7 @@ const LOCKED = preload("res://GameResources/Currencies/locked.tres")
 const RESOURCE_ROOT := "res://GameResources/"
 
 # NOTE: questo può essere usato per definire l'ordine di display or smth
-const ALL: Array[ResourceType] = [WHITE_CHIP, WHITE_STACK, WHITE_BOX, WHITE_BLOCK,
+const ALL: Array[ResourceType] = [WHITE_CHIP, WHITE_STACK, WHITE_BOX, WHITE_BLOCK, CORE_CRYSTAL, HYPERFUEL,
 BLUE_DIAMOND, WHITE_SQUARE, WHITE_TRIANGLE, LOCKED]
 
 static var _by_id: Dictionary = {}

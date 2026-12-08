@@ -6,6 +6,7 @@ const ALL: Array[ConversionRecipe] = [
 preload("res://GameResources/Recipes/white_triangle_to_chip.tres"),
 preload("res://GameResources/Recipes/white_square_to_chips.tres"),
 preload("res://GameResources/Recipes/blue_diamond_to_chips.tres"),
+preload("res://GameResources/Recipes/core_crystal_to_hyperfuel.tres")
 ]
 
 # currently inactive recipes. Drag into ALL to activate

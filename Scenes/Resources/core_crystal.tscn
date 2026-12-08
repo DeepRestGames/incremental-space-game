@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://v7hflxub8sdt"]
+
+[ext_resource type="PackedScene" uid="uid://k5air2e7arh4" path="res://Scenes/Resources/BasePickup.tscn" id="1_kutut"]
+[ext_resource type="Resource" uid="uid://v0t4quk2wlcw" path="res://GameResources/Materials/core_crystal.tres" id="2_kutut"]
+[ext_resource type="Texture2D" uid="uid://bllmt7ojm1mle" path="res://Assets/Sprites/Resources/drops/coreCrystal_drop.png" id="3_bx46g"]
+
+[node name="core_crystal" unique_id=572087542 instance=ExtResource("1_kutut")]
+resource_type = ExtResource("2_kutut")
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1468897170]
+scale = Vector2(1.975, 1.975)
+
+[node name="Sprite2D" parent="." index="1" unique_id=675609398]
+texture = ExtResource("3_bx46g")
+offset = Vector2(0, 0)

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://buuds51scm5ib" path="res://Assets/Sprites/kenney_particle-pack/PNG (Transparent)/trace_01.png" id="3_1sd45"]
 [ext_resource type="Texture2D" uid="uid://bsnhljy1tngvp" path="res://Assets/Sprites/particles/chipGlow.png" id="4_ugb4t"]
 [ext_resource type="Texture2D" uid="uid://bat8u0tp60lr7" path="res://Assets/Sprites/player/DrillCable.png" id="5_2iiac"]
+[ext_resource type="Texture2D" uid="uid://b8k587am8xmnh" path="res://Assets/Sprites/player/PlayerSpriteSheet.png" id="5_uclhn"]
 [ext_resource type="Texture2D" uid="uid://cjp4k7l36vp6i" path="res://Assets/Sprites/player/DrillBody.png" id="6_uclhn"]
 [ext_resource type="Texture2D" uid="uid://dwtge20wu4a2f" path="res://Assets/Sprites/player/Backpack.png" id="7_xh7tk"]
 [ext_resource type="Texture2D" uid="uid://cnma827eq6bts" path="res://Assets/Sprites/player/Head.png" id="8_wmoid"]
@@ -138,7 +139,17 @@ material = SubResource("CanvasItemMaterial_ugb4t")
 scale = Vector2(4, 4)
 texture = ExtResource("4_ugb4t")
 
+[node name="PlayerSpriteSheet" type="Sprite2D" parent="PlayerRig" unique_id=398258174]
+position = Vector2(-8.036987, 17.245605)
+rotation = -0.5585054
+scale = Vector2(1.0000001, 1.0000001)
+texture = ExtResource("5_uclhn")
+hframes = 5
+vframes = 6
+frame = 7
+
 [node name="Sprite" type="Node2D" parent="PlayerRig" unique_id=566460046]
+visible = false
 position = Vector2(0, 120)
 scale = Vector2(2, 2)
 

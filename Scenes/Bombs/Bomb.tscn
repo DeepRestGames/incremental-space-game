@@ -123,8 +123,9 @@ _data = {
 script = ExtResource("1_d3y8j")
 frag_scale = null
 frag_damage_multiplier = null
-frag_scatter_distance = null
+frag_scatter_distance = 300.0
 frag_fuse_speed = null
+frag_arc_height = 300.0
 
 [node name="HitboxArea" type="Area2D" parent="." unique_id=293161821]
 collision_layer = 0
