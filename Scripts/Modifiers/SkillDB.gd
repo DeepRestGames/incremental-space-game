@@ -74,7 +74,7 @@ const DATABASE: Dictionary = {
 		}
 	},
 	"drill_crit": {
-		"name": "+10% Crit chanche",
+		"name": "+10% Crit chance",
 		"description": "Unlock chance of critical damage per tick",
 		"cost": [{ResourceDB.WHITE_CHIP: 8}],
 		"effects": {
