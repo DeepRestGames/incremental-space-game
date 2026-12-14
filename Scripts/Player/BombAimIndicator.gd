@@ -39,6 +39,7 @@ func _draw() -> void:
 	draw_arc(_target_offset, landing_radius, 0.0, TAU, 32, accent_color, 2.5, true)
 	draw_circle(_target_offset, 4.5, accent_color)
 
+	# TODO: Swap for a TextureProgressBar to have a fancier look in the future
 	# 3) Half-moon charge bar curving over the player (PI = left → TAU = right).
 	draw_arc(meter_offset, meter_radius, PI, TAU, 24, track_color, meter_thickness + 2.0, true)
 	if _charge > 0.01:

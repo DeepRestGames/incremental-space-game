@@ -13,6 +13,9 @@ var selected_depth: int = 0
 var _group := ButtonGroup.new()
 var _layer_group := ButtonGroup.new()
 
+@onready var _start_button: Button = $Layout/VBox/StartButton
+var _start_pulse_tween: Tween
+
 func _ready() -> void:
 	hide()
 	# Opening pauses the game, so the screen itself must keep running.
@@ -25,6 +28,9 @@ func _ready() -> void:
 		# Mouse click and arrow keys both end up here: either way the
 		# button gets the focus, and the focused planet is the selected one.
 		b.focus_entered.connect(_select.bind(b))
+		# Pulse when selected
+		b.pressed.connect(_pulse_start_button)
+		b.gui_input.connect(_on_planet_gui_input.bind(b))
 	EventBus.stats_changed.connect(_on_stats_changed)
 	# Run on its own (F6): open straight away, for testing.
 	if get_parent() == get_tree().root:
@@ -63,6 +69,30 @@ func _on_start_pressed() -> void:
 	GameManager.select_level(selected_level.id, selected_depth)
 	close()
 	EventBus.expedition_started.emit()
+	_pulse_start_button()
+
+func _on_planet_gui_input(event: InputEvent, b: PlanetButton) -> void:
+	if b.disabled:
+		return
+	# Double-clicking any unlocked planet → select it and launch immediately.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.double_click:
+		_select(b)
+		_on_start_pressed()
+
+
+func _pulse_start_button() -> void:
+	if not _start_button:
+		return
+	if _start_pulse_tween:
+		_start_pulse_tween.kill()
+	_start_button.pivot_offset = _start_button.size * 0.5
+	_start_pulse_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_start_pulse_tween.tween_property(_start_button, "scale", Vector2(1.04, 1.04), 0.12)
+	_start_pulse_tween.tween_property(_start_button, "scale", Vector2.ONE, 0.25)
+	var mat := _start_button.material as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter("shine_progress", -0.4)
+		_start_pulse_tween.parallel().tween_property(mat, "shader_parameter/shine_progress", 1.4, 0.45)
 
 func _select(b: PlanetButton) -> void:
 	b.button_pressed = true

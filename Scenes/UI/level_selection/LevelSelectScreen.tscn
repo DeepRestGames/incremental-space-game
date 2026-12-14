@@ -11,6 +11,14 @@
 [ext_resource type="Script" uid="uid://d3i00bipuo6xd" path="res://Scripts/UI/level_selection/HazardsPanel.gd" id="8_3i2ml"]
 [ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="9_6pfwv"]
 [ext_resource type="Texture2D" uid="uid://7fufexxrh3d0" path="res://Assets/UI/skill tree/skill icons/Oxygen.svg" id="9_fttwq"]
+[ext_resource type="Shader" uid="uid://c6u51yrswenn" path="res://Shaders/matt_animations/ui_shine.gdshader" id="12_x28l6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6pfwv"]
+shader = ExtResource("12_x28l6")
+shader_parameter/shine_progress = -0.5
+shader_parameter/shine_width = 0.18
+shader_parameter/shine_strength = 0.75
+shader_parameter/shine_color = Color(0.65, 0.98, 1, 1)
 
 [node name="LevelSelectScreen" type="Control" unique_id=1045728006]
 layout_mode = 3
@@ -177,6 +185,7 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="StartButton" type="Button" parent="Layout/VBox" unique_id=1201784335]
+material = SubResource("ShaderMaterial_6pfwv")
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("2_j85ej")
