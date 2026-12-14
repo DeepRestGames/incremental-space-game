@@ -4,7 +4,7 @@ extends Node2D
 @export var arc_height: float = 110.0
 @export var arc_dots: int = 12
 @export var landing_radius: float = 28.0
-@export var meter_offset: Vector2 = Vector2(0.0, -68.0)  # half-moon position above player
+@export var meter_offset: Vector2 = Vector2(0.0, -124.0)  # half-moon position above player
 @export var meter_radius: float = 34.0
 @export var meter_thickness: float = 6.0
 @export var accent_color: Color = Color("0DF2F2E6")  # matches cyan HUD glow
