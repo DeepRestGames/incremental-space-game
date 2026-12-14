@@ -27,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://bvct7d5k0elh5" path="res://Assets/Audio/SFX/BubblePop2.wav" id="14_0u84n"]
 [ext_resource type="Texture2D" uid="uid://c46rquynh15vd" path="res://Assets/Sprites/player/Visor.png" id="14_jbjyn"]
 [ext_resource type="AudioStream" uid="uid://cclila0mwxdt4" path="res://Assets/Audio/SFX/Drilling2.wav" id="16_6tu5v"]
+[ext_resource type="Script" uid="uid://o5k2rh0cycxt" path="res://Scripts/Player/BombAimIndicator.gd" id="28_wwmao"]
 
 [sub_resource type="Gradient" id="Gradient_d5qys"]
 offsets = PackedFloat32Array(0, 0.2535971, 0.5233813, 0.77517986, 1)
@@ -1166,6 +1167,10 @@ script = ExtResource("2_4wape")
 
 [node name="BombSpawner" type="Node2D" parent="." unique_id=1149285730]
 script = ExtResource("3_t26db")
+
+[node name="BombAimIndicator" type="Node2D" parent="." unique_id=1809712982]
+z_index = 10
+script = ExtResource("28_wwmao")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=571910561]
 position = Vector2(0, -2)

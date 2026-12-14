@@ -110,6 +110,7 @@ func can_use_bomb() -> bool:
 
 
 func use_bomb() -> bool:
+	# sends event that updates HUD and hupdates number of bombs
 	if can_use_bomb():
 		current_bombs -= 1
 		EventBus.update_bomb_HUD.emit(current_bombs, max_bombs)

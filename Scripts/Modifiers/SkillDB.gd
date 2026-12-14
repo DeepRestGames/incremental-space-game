@@ -330,6 +330,12 @@ const DATABASE: Dictionary = {
 			}
 		}
 	},
+	"bomb_throw": {
+		"name": "GFD displacement",
+		"description": "Unlock the ability to throw GFDs (hold to throw)",
+		"cost": [{ResourceDB.WHITE_CHIP: 60}],
+		"effects": {}
+	},
 	"processor_slots": {
 		"name": "Parallel Processing",
 		"description": "Adds one more row to the Material Processor.",

@@ -17,6 +17,7 @@ var mining_reticle_rotation: float = 2
 
 @onready var bomb_spawner: BombSpawner = $"../BombSpawner"
 
+
 func _ready() -> void:
 	EventBus.stats_changed.connect(update_stats)
 	update_stats()
@@ -44,13 +45,14 @@ func _process(delta: float) -> void:
 			for t in ResourceDB.ALL:
 				GameManager.grant({t: 100})
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("place_bomb"):
-		var player = get_parent()
-		if player and player.has_method("use_bomb"):
-			if player.use_bomb():
-				bomb_spawner.spawn_bomb(global_position)
+		bomb_spawner.on_bomb_pressed()
+	elif event.is_action_released("place_bomb"):
+		bomb_spawner.on_bomb_released()
 
+		
 func update_stats() -> void:
 	drill_cooldown = 0.5 ** (SkillModifiers.get_drill_attack_speed() - 1)
 	var mining_reticle_new_rotation_speed: float

@@ -68,18 +68,23 @@ func _spawn_frags() -> void:
 		var target := global_position + Vector2.from_angle(angle) * dist
 		frag.launch_to(target, frag_flight_time, frag_arc_height)
 
-func launch_to(target: Vector2, duration: float = 0.55, arc_height: float = 110.0) -> void:
+
+func launch_to(target: Vector2, duration: float = 0.70, arc_height: float = 125.0) -> void:
 	# Ground travel: slide across the floor while decelerating.
 	var move_tw := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	move_tw.tween_property(self, "global_position", target, duration)
 
-	# Vertical hop + bounce on the sprite only (works identically in all 360° directions).
+	# 3-bounce decay on sprite.position:y (100% → 45% → 16%) for a springy feel.
 	var hop_tw := create_tween()
-	hop_tw.tween_property(sprite, "position:y", -arc_height, duration * 0.30).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	hop_tw.tween_property(sprite, "position:y", 0.0, duration * 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	# Smaller second bounce before settling.
-	hop_tw.tween_property(sprite, "position:y", -arc_height * 0.35, duration * 0.17).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	hop_tw.tween_property(sprite, "position:y", 0.0, duration * 0.18).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	# Main arc (52%)
+	hop_tw.tween_property(sprite, "position:y", -arc_height, duration * 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	hop_tw.tween_property(sprite, "position:y", 0.0, duration * 0.27).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	# 2nd bounce (30%)
+	hop_tw.tween_property(sprite, "position:y", -arc_height * 0.45, duration * 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	hop_tw.tween_property(sprite, "position:y", 0.0, duration * 0.15).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	# 3rd mini-hop (18%)
+	hop_tw.tween_property(sprite, "position:y", -arc_height * 0.16, duration * 0.09).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	hop_tw.tween_property(sprite, "position:y", 0.0, duration * 0.09).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	
 func _on_explosion_particles_finished() -> void:
 	queue_free.call_deferred()
