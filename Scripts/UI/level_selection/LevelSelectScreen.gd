@@ -69,7 +69,7 @@ func _on_start_pressed() -> void:
 	GameManager.select_level(selected_level.id, selected_depth)
 	close()
 	EventBus.expedition_started.emit()
-	_pulse_start_button()
+
 
 func _on_planet_gui_input(event: InputEvent, b: PlanetButton) -> void:
 	if b.disabled:
@@ -101,6 +101,7 @@ func _select(b: PlanetButton) -> void:
 	selected_depth = GameManager.selected_depth if b.level.id == GameManager.selected_level_id else 0
 	_refresh_layers()
 	planet_selected.emit(b.level)
+	_pulse_start_button()
 
 ## Rebuilds %LayerBar for the selected planet and redraws the panels for the chosen layer.
 func _refresh_layers() -> void:

@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://httb3dovepok" path="res://Assets/UI/skill tree/skill icons/Array.svg" id="24_i3xgk"]
 [ext_resource type="Texture2D" uid="uid://dsrrrgh8n4pap" path="res://Assets/UI/skill tree/skill icons/Speed2.svg" id="25_p8w1n"]
 [ext_resource type="Texture2D" uid="uid://cgnep7jox16b0" path="res://Assets/UI/skill tree/skill icons/Value.svg" id="26_eh7sd"]
+[ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="31_wtko6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qgy1x"]
 shader = ExtResource("18_y0o01")
@@ -977,3 +978,8 @@ offset_top = -280.0
 offset_right = 529.0
 offset_bottom = -260.0
 text = "BETTER CONVERSION PROCESSOR"
+
+[node name="CloseButton" parent="." unique_id=1208751040 instance=ExtResource("31_wtko6")]
+layout_mode = 1
+
+[connection signal="pressed" from="CloseButton" to="." method="close"]

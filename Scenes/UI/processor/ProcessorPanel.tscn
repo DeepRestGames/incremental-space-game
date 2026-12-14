@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dij64k244mpv0" path="res://Scenes/UI/processor/MaterialPicker.tscn" id="2_57cpm"]
 [ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="2_x63fa"]
 [ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="3_07ype"]
+[ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="5_plorh"]
 
 [node name="ProcessorPanel" type="Control" unique_id=242882624]
 process_mode = 3
@@ -50,6 +51,17 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="Overlay" type="Control" parent="Panel" unique_id=1375481580]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseButton" parent="Panel/Overlay" unique_id=1208751040 instance=ExtResource("5_plorh")]
+layout_mode = 1
+offset_left = -24.0
+offset_top = -28.0
+offset_right = 34.0
+offset_bottom = 16.0
+
 [node name="MaterialPicker" parent="." unique_id=741773418 instance=ExtResource("2_57cpm")]
 unique_name_in_owner = true
 layout_mode = 0
@@ -59,3 +71,6 @@ offset_bottom = 36.0
 [node name="ProcessorTooltip" parent="." unique_id=1855726579 instance=ExtResource("3_07ype")]
 unique_name_in_owner = true
 layout_mode = 0
+offset_right = 260.0
+
+[connection signal="pressed" from="Panel/Overlay/CloseButton" to="." method="close"]

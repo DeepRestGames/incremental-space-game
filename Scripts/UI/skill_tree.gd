@@ -173,9 +173,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Pan with left click and drag on empty space, zoom with the mouse wheel.
-## Drags that start on a SkillNode are not seen here: the node handles its own
-## click first, so buying a skill never turns into a pan.
+## Middle-mouse pan works anywhere (even starting over a SkillNode).
+func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint() or not visible:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE:
+		_dragging = event.pressed
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _dragging:
+		tree_view.position += event.relative
+		_clamp_view()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and not event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = false
+
+
+## Empty-space LMB drag (handy for trackpads) + mouse wheel zoom.
 func _gui_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
@@ -191,10 +204,7 @@ func _gui_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_DOWN:
 				_zoom_at(event.position, -zoom_step)
 				accept_event()
-	elif event is InputEventMouseMotion and _dragging:
-		tree_view.position += event.relative
-		_clamp_view()
-		accept_event()
+
 
 ## Bounding box of every skill node, in TreeView's local space
 func _cache_content_rect() -> void:

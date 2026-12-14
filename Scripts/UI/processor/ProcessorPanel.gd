@@ -11,6 +11,7 @@ var _rows: Array[ProcessorRow] = []
 
 func _ready() -> void:
 	hide()
+	_tooltip.hide()
 	for i in ProcessorManager.MAX_SLOTS:
 		var row: ProcessorRow = ROW_SCENE.instantiate()
 		row.slot_index = i
