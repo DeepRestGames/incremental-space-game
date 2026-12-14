@@ -51,17 +51,6 @@ theme_override_constants/margin_top = 200
 theme_override_constants/margin_right = 400
 theme_override_constants/margin_bottom = 200
 
-[node name="Overlay" type="Control" parent="Layout" unique_id=1090017790]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="CloseButton" parent="Layout/Overlay" unique_id=1208751040 instance=ExtResource("13_jnlql")]
-layout_mode = 1
-offset_left = -24.0
-offset_top = -28.0
-offset_right = 34.0
-offset_bottom = 16.0
-
 [node name="VBox" type="VBoxContainer" parent="Layout" unique_id=654053042]
 layout_mode = 2
 theme_override_constants/separation = 24
@@ -204,5 +193,16 @@ theme = ExtResource("2_j85ej")
 theme_override_font_sizes/font_size = 48
 text = "Start Expedition"
 
-[connection signal="pressed" from="Layout/Overlay/CloseButton" to="." method="close"]
+[node name="Overlay" type="Control" parent="Layout" unique_id=1090017790]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseButton" parent="Layout/Overlay" unique_id=1208751040 instance=ExtResource("13_jnlql")]
+layout_mode = 1
+offset_left = -24.0
+offset_top = -28.0
+offset_right = 34.0
+offset_bottom = 16.0
+
 [connection signal="pressed" from="Layout/VBox/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Layout/Overlay/CloseButton" to="." method="close"]
