@@ -32,6 +32,7 @@ func _on_breakable_destroyed(rock: Breakable) -> void:
 	
 	var hole := DESCENT_HOLE.instantiate() as DescentHole
 	hole.position = rock.position
+	hole.scale = Vector2(0.8, 0.8)
 	# Deferred: this runs inside the rock's death, possibly mid physics step;
 	# adding an Area2D right now can trigger "can't change state while flushing queries".
 	rock.get_parent().add_child.call_deferred(hole)

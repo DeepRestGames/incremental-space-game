@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://gt08nd13x8uw" path="res://Scripts/Environment/DescentHole.gd" id="1_ilafu"]
 [ext_resource type="Texture2D" uid="uid://do3i6berkukf1" path="res://Assets/Sprites/environment/bastet_hole.png" id="2_ilafu"]
+[ext_resource type="AudioStream" uid="uid://dl4ucdlqbrdlu" path="res://Assets/Audio/SFX/Secret.wav" id="3_b3skr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_elr2n"]
-radius = 117.0
-height = 500.0
+radius = 160.0
+height = 640.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 90.0
+height = 440.0
 
 [node name="DescentHole" type="Area2D" unique_id=1025181566]
 z_index = -1
@@ -17,6 +22,19 @@ unique_name_in_owner = true
 texture = ExtResource("2_ilafu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=633765388]
-position = Vector2(0, 10)
+position = Vector2(0, 20)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_elr2n")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=227508221]
+stream = ExtResource("3_b3skr")
+volume_db = 1.0
+autoplay = true
+
+[node name="CollisionWalk" type="StaticBody2D" parent="." unique_id=586015209]
+collision_layer = 4
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CollisionWalk" unique_id=1160682775]
+position = Vector2(0, 20)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")

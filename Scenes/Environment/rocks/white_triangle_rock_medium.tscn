@@ -33,7 +33,6 @@ rotation = 0.8066351
 scale = Vector2(0.975, 0.975)
 
 [node name="Area2D" parent="." index="1" unique_id=127977022]
-visible = false
 position = Vector2(1.4551915e-11, -73.00001)
 
 [node name="CollisionHit" parent="Area2D" index="0" unique_id=1865449784]
