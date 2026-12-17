@@ -70,3 +70,10 @@ text = "Description"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="SlotsRow" type="HBoxContainer" parent="Margin/VBox" unique_id=206526535]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10

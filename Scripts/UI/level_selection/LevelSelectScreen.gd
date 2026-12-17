@@ -32,6 +32,13 @@ func _ready() -> void:
 		b.pressed.connect(_pulse_start_button)
 		b.gui_input.connect(_on_planet_gui_input.bind(b))
 	EventBus.stats_changed.connect(_on_stats_changed)
+	
+	%Tooltip.hide()
+	%HazardsPanel.hazard_hovered.connect(%Tooltip.show_titled_text)
+	%HazardsPanel.hazard_unhovered.connect(%Tooltip.hide)
+
+	%NodesPanel.rock_hovered.connect(%Tooltip.show_slots)
+	%NodesPanel.rock_unhovered.connect(%Tooltip.hide)	
 	# Run on its own (F6): open straight away, for testing.
 	if get_parent() == get_tree().root:
 		open()
@@ -53,6 +60,7 @@ func open() -> void:
 
 func close() -> void:
 	hide()
+	%Tooltip.hide()
 	GameManager.game_paused = false
 	GameManager.level_select_open = false
 

@@ -1,6 +1,9 @@
 class_name MiningNodesPanel
 extends PanelContainer
 
+signal rock_hovered(anchor: Control, drops: Array)
+signal rock_unhovered
+
 ## "Mining Nodes": one card per rock the planet spawns. The data comes from
 ## LevelPreview; this panel only draws it.
 
@@ -15,3 +18,5 @@ func show_level(level: LevelData, depth: int = 0) -> void:
 		var card: RockCard = ROCK_CARD.instantiate()
 		%Cards.add_child(card)
 		card.setup(rock)
+		card.hovered.connect(func(a, drops): rock_hovered.emit(a, drops))
+		card.unhovered.connect(func(): rock_unhovered.emit())

@@ -1,6 +1,9 @@
 class_name RockCard
 extends VBoxContainer
 
+signal hovered(anchor: Control, drops: Array)
+signal unhovered
+
 ## One rock in "Mining Nodes": its square with the spawn chance, and under it
 ## one line per thing it drops.
 
@@ -22,3 +25,6 @@ func setup(rock: Dictionary) -> void:
 		row.add_child(icon)
 		row.add_child(label)
 		_drops.add_child(row)
+		
+	_slot.mouse_entered.connect(func(): hovered.emit(_slot, rock["drops"]))
+	_slot.mouse_exited.connect(func(): unhovered.emit())

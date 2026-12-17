@@ -1,9 +1,14 @@
 class_name HazardsPanel
 extends PanelContainer
 
-## The red panel: what's dangerous about a planet. Hidden when nothing is.
+## The red panel: square hazard icons for a planet, with details on hover.
 
-## Shown next to hazards worked out from numbers, e.g. faster oxygen drain.
+signal hazard_hovered(anchor: Control, title: String, desc: String)
+signal hazard_unhovered
+
+const SLOT_SCENE := preload("res://Scenes/UI/inventory/ResourceSlot.tscn")
+
+## Shown for numeric hazards like faster oxygen drain.
 @export var oxygen_icon: Texture2D
 
 
@@ -12,24 +17,18 @@ func show_level(level: LevelData, depth: int = 0) -> void:
 		%Rows.remove_child(child)
 		child.queue_free()
 	var info := LevelPreview.read(level, depth)
-	# Worked out from the planet's own number, so the text can't drift from it.
 	var oxy: float = info["oxygen_multiplier"]
 	if oxy > 1.0:
-		_add_row(oxygen_icon, "Oxygen drains x%.1f" % oxy)
+		_add_slot(oxygen_icon, "x%.1f" % oxy, "High Oxygen Drain", "Oxygen drains x%.1f faster here." % oxy)
 	for c in info["conditions"]:
-		_add_row(c.icon, c.title)
+		_add_slot(c.icon, "", c.title, c.description)
 	visible = %Rows.get_child_count() > 0
 
 
-func _add_row(icon: Texture2D, text: String) -> void:
-	var row := HBoxContainer.new()
-	var tex := TextureRect.new()
-	tex.texture = icon
-	tex.custom_minimum_size = Vector2(32, 32)
-	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	var label := Label.new()
-	label.text = text
-	row.add_child(tex)
-	row.add_child(label)
-	%Rows.add_child(row)
+func _add_slot(icon: Texture2D, badge: String, title: String, desc: String) -> void:
+	var slot: ResourceSlot = SLOT_SCENE.instantiate()
+	slot.theme_type_variation = &"SlotDanger"
+	%Rows.add_child(slot)
+	slot.show_texture(icon, badge)
+	slot.mouse_entered.connect(func(): hazard_hovered.emit(slot, title, desc))
+	slot.mouse_exited.connect(func(): hazard_unhovered.emit())

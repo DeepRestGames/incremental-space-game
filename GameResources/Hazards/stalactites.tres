@@ -9,4 +9,5 @@ script = ExtResource("1_bsqc8")
 hazard_scene = ExtResource("1_46f0u")
 icon = ExtResource("2_46f0u")
 title = "Stalactites"
+description = "Big pointy things fall from the cave's ceiling."
 metadata/_custom_type_script = "uid://bsj5svitwv6ui"
