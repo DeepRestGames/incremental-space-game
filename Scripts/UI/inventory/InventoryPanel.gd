@@ -19,7 +19,7 @@ func _ready() -> void:
 	_list.slot_hovered.connect(func(t: ResourceType, s: Control): _tooltip.show_resource(s, t))
 	_list.slot_unhovered.connect(_tooltip.hide)
 	EventBus.update_HUD.connect(_refresh)
-	EventBus.ui_state_changed.connect(_refresh)
+	EventBus.ui_state_changed.connect(_on_ui_state_changed)
 
 
 func _input(event: InputEvent) -> void:
@@ -34,7 +34,7 @@ func _input(event: InputEvent) -> void:
 			# (+ il non mettere unhandled_input invece di _input)
 			return  
 		get_viewport().set_input_as_handled()
-	elif GameManager.inventory_open and event.is_action_pressed("ui_cancel"):
+	elif GameManager.inventory_open and not _over_skill_tree and event.is_action_pressed("ui_cancel"):
 		# Così ESC lo chiude invece di andare in pausa sopra all'inventario
 		_close()
 		get_viewport().set_input_as_handled()
@@ -87,6 +87,17 @@ func _play(opening: bool) -> void:
 		_tween.tween_property(_panel, "scale:x", 0.0, anim_time).set_ease(Tween.EASE_IN)
 		_tween.tween_callback(_panel.hide)
 
+
+func _on_ui_state_changed() -> void:
+	if not is_inside_tree():
+		return
+	# Skill tree opened → auto-open spendable inventory alongside it.
+	if GameManager.skill_tree_open and not GameManager.inventory_open and not _over_skill_tree:
+		_open()
+		return
+	_refresh()
+	if not GameManager.skill_tree_open:
+		_over_skill_tree = false
 
 func _refresh() -> void:
 	# Closed, closing, or leaving the tree → skip rebuild
