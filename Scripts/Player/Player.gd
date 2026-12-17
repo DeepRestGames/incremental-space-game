@@ -117,6 +117,12 @@ func use_bomb() -> bool:
 		return true
 	return false
 	
+func take_oxygen_damage(amount: float) -> void:
+	if GameManager.is_expedition_starting():
+		return  # never punish during landing grace period
+	current_oxygen = maxf(current_oxygen - amount, 0.0)
+	EventBus.update_oxygen_HUD.emit(current_oxygen, max_oxygen)
+	
 ## What survives a descent
 func get_carry_state() -> Dictionary:
 	# TODO: not super clean if we add other resources.

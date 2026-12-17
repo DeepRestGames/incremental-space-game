@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FallingHazardCondition" format=3 uid="uid://bbqd3w1igjyxk"]
+
+[ext_resource type="PackedScene" uid="uid://dcdupg2hsamjg" path="res://Scenes/Environment/HazardZone.tscn" id="1_46f0u"]
+[ext_resource type="Script" uid="uid://bsj5svitwv6ui" path="res://Scripts/Modifiers/hazards/FallingHazardCondition.gd" id="1_bsqc8"]
+[ext_resource type="Texture2D" uid="uid://bm56nmmyof0jr" path="res://Assets/Sprites/particles/ShineSpikes.png" id="2_3c7ro"]
+
+[resource]
+script = ExtResource("1_bsqc8")
+hazard_scene = ExtResource("1_46f0u")
+icon = ExtResource("2_3c7ro")
+title = "Stalactites"
+metadata/_custom_type_script = "uid://bsj5svitwv6ui"

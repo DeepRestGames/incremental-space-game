@@ -13,6 +13,11 @@ const PATH := ^"Objects/Modifiers"
 
 
 func _ready() -> void:
+	for condition in conditions:
+		if condition:
+			var runner := condition.create_runner()
+			if runner:
+				add_child(runner)
 	if not is_dark():
 		return
 	# Tints every CanvasItem on the main canvas: background, rocks, player, ship.

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dcdupg2hsamjg"]
+
+[ext_resource type="Script" uid="uid://ibdrxiq2lg6m" path="res://Scripts/Environment/HazardZone.gd" id="1_4uo6p"]
+[ext_resource type="Texture2D" uid="uid://4hwbl1yi4crm" path="res://Assets/Sprites/environment/hazards/stalactite.svg" id="2_424p1"]
+
+[node name="HazardZone" type="Area2D" unique_id=1391784649]
+z_index = -1
+collision_layer = 0
+script = ExtResource("1_4uo6p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1307044344]
+
+[node name="Stalactite" type="Sprite2D" parent="." unique_id=2125770210]
+z_index = 5
+position = Vector2(0, -120)
+texture = ExtResource("2_424p1")
