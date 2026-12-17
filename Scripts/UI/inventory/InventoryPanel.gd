@@ -74,11 +74,13 @@ func _update_tab_hint(animate := true) -> void:
 		return
 	if _hint_tween:
 		_hint_tween.kill()
+	# default is top left, so shrink/grow from center
 	_tab_hint.pivot_offset = _tab_hint.size * 0.5
 	if not animate:
 		_tab_hint.visible = should_show
 		_tab_hint.scale = Vector2.ONE if should_show else Vector2.ZERO
 		return
+	# keep animating while paused
 	_hint_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	if should_show:
 		_tab_hint.scale = Vector2.ZERO

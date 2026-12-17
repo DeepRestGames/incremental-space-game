@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		if current_drill_cooldown > 0:
 			current_drill_cooldown -= delta
 
-		if Input.is_action_pressed("mine"):
+		if InputManager.is_mining:
 			if current_drill_cooldown <= 0:
 				EventBus.action_trigger_interact.emit()
 				reticle_animation_player.play("tick")

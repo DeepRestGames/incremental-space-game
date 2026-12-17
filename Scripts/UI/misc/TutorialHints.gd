@@ -91,7 +91,7 @@ func _update_click_spam(delta: float) -> void:
 	if GameManager.player and GameManager.player.inside_interactable_area:
 		return
 
-	if Input.is_action_pressed("mine"):
+	if InputManager.is_mining:
 		_hold_duration += delta
 		if _hold_duration >= hold_to_retire_sec:
 			GameManager.retire_tip(TIP_MINE_SPAM)
