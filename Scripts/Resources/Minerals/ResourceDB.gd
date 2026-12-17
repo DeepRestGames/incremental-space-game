@@ -19,7 +19,7 @@ const RESOURCE_ROOT := "res://GameResources/"
 
 # NOTE: questo può essere usato per definire l'ordine di display or smth
 const ALL: Array[ResourceType] = [WHITE_CHIP, WHITE_STACK, WHITE_BOX, WHITE_BLOCK, CORE_CRYSTAL, HYPERFUEL,
-BLUE_DIAMOND, WHITE_SQUARE, WHITE_TRIANGLE, LOCKED]
+BLUE_DIAMOND, WHITE_SQUARE, WHITE_TRIANGLE]
 
 static var _by_id: Dictionary = {}
 
@@ -42,7 +42,6 @@ static func validate() -> void:
 				t.id, seen[t.id], t.resource_path])
 		else:
 			seen[t.id] = t.resource_path
-
 	_warn_unlisted(RESOURCE_ROOT)
 	
 ## Walks the folder tree and warns about any ResourceType on disk that isn't in
@@ -55,7 +54,8 @@ static func _warn_unlisted(dir: String) -> void:
 		if not f.ends_with(".tres"):
 			continue
 		var res := load(dir.path_join(f))
-		if res is ResourceType and not ALL.has(res):
+		# LOCKED is a display placeholder, never owned: deliberately not in ALL.
+		if res is ResourceType and not ALL.has(res) and res != LOCKED:
 			push_warning("ResourceDB: %s is not in ALL" % dir.path_join(f))
 
 	
@@ -113,7 +113,6 @@ static func format_cost(cost: Dictionary) -> String:
 static func format_cost_bbcode(cost: Dictionary, icon_size: int = 48) -> String:
 	var parts: Array[String] = []
 	for t in cost:
-		# [img=30] = 30 px wide, height follows the icon's aspect.
 		parts.append("%d [img=%d]%s[/img]" % [cost[t], icon_size, t.icon.resource_path])
 	return "  ".join(parts)
 #endregion

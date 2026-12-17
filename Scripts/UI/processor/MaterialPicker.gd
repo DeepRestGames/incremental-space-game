@@ -61,7 +61,7 @@ func _populate() -> void:
 			
 		var slot: ResourceSlot = SLOT_SCENE.instantiate()
 		_grid.add_child(slot)
-		slot.setup(mat, ResourceDB.format_amount(owned) if owned > 0 else "")
+		slot.setup(mat, ResourceDB.format_amount(owned))
 		if owned < recipe.input_amount():
 			slot.modulate = COLOR_DIM
 		slot.gui_input.connect(_on_recipe_slot_input.bind(recipe))

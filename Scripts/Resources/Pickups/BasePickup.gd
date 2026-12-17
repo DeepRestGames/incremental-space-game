@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 		try_collect()
 	elif player_in_attraction_area and not GameManager.is_inventory_full():
 		if GameManager.player:
-						global_position = global_position.move_toward(GameManager.player.global_position, delta * _effective_speed)
+			global_position = global_position.move_toward(GameManager.player.global_position, delta * _effective_speed)
 
 func _on_move_to_player_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):

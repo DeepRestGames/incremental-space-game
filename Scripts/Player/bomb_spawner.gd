@@ -73,7 +73,7 @@ func _launch_bomb() -> void:
 	var player: Player = get_parent()
 	if player and player.use_bomb():
 		var bomb = spawn_bomb(global_position)
-		bomb.launch_to(global_position + _get_throw_offset())
+		bomb.launch_to(global_position + _get_throw_offset(), 0.70, bomb_aim_indicator.arc_height)
 
 
 func _get_throw_offset() -> Vector2:
