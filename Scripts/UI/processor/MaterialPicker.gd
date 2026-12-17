@@ -51,7 +51,14 @@ func _populate() -> void:
 		var mat: ResourceType = recipe.input_type()
 		if mat == null:
 			continue
-		var owned: int = GameManager.stored_resources.get(mat.id, 0)
+		# undiscovered materials
+		if not GameManager.is_discovered(mat.id): 
+			continue
+		var owned: int = GameManager.stored_resources.get(mat.id, 0)	
+		# none owned
+		if owned <= 0: 
+			continue
+			
 		var slot: ResourceSlot = SLOT_SCENE.instantiate()
 		_grid.add_child(slot)
 		slot.setup(mat, ResourceDB.format_amount(owned) if owned > 0 else "")
