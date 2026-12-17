@@ -11,6 +11,7 @@ func _process(_delta: float) -> void:
 	if is_mining and not Input.is_action_pressed("mine"):
 		is_mining = false
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("mine"):
 		is_mining = true

@@ -23,9 +23,10 @@ func _process(delta: float) -> void:
 		current_throw_charge = pingpong(_bomb_hold_time / max_charge_time, 1.0)
 		bomb_aim_indicator.set_aim(_bomb_hold_time >= HOLD_THRESHOLD, _get_throw_offset(), current_throw_charge)
 
-	if GameManager.is_modal_ui_open() and _bomb_holding:
-		_bomb_holding = false
-		bomb_aim_indicator.set_aim(false)
+	# A menu took over, or the key was let go during a pause (that release event
+	# never reached us): cancel the throw. No bomb is spent.
+	if _bomb_holding and (GameManager.is_modal_ui_open() or not Input.is_action_pressed("place_bomb")):
+		_cancel_hold()
 
 
 func on_bomb_pressed() -> void:
@@ -46,6 +47,10 @@ func on_bomb_released() -> void:
 		_drop_bomb()
 	else:
 		_launch_bomb()
+	_cancel_hold()
+
+
+func _cancel_hold() -> void:
 	_bomb_holding = false
 	_bomb_hold_time = 0.0
 	bomb_aim_indicator.set_aim(false)
