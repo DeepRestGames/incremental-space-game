@@ -24,7 +24,7 @@ func _ready() -> void:
 	EventBus.player_enter_processor_area.connect(_push.bind(processor_text))
 	EventBus.player_exit_processor_area.connect(_pop.bind(processor_text))
 	
-	const descend_text: String = "Descend"
+	const descend_text: String = "Descend (deposit cargo & recover oxygen)"
 	EventBus.player_enter_descent_area.connect(_push.bind(descend_text))
 	EventBus.player_exit_descent_area.connect(_pop.bind(descend_text))
 

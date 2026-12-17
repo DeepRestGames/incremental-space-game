@@ -107,6 +107,12 @@ func _show_oxygen_refill(report: Dictionary) -> void:
 	# The ratio stands in for "current": with max 1.0 the bar reads it directly.
 	oxygen_meter.on_update_oxygen(report["oxygen_from"], 1.0)
 	oxygen_meter.fade_in()
+	
+	#TODO: quick and dirty, improve
+	var gained_pct := roundi((report["oxygen_to"] - report["oxygen_from"]) * 100.0)
+	if gained_pct > 0:
+		_spawn_popup("+%d%% OXYGEN" % gained_pct, player_rig.position + Vector2(-90, -120), Color("0DF2F2FF"))
+	
 	var tween := create_tween()
 	# A short beat first, so the eye finds the bar before it moves.
 	tween.tween_interval(0.25)
@@ -128,6 +134,8 @@ func _show_cargo_deposit(report: Dictionary) -> void:
 			icons.append(type.icon)
 	if icons.is_empty():
 		return  # empty backpack, or the F6 preview
+	#TODO: quick and dirty, improve
+	_spawn_popup("DEPOSITING CARGO", ship_rig.position + Vector2(-120, -140), Color("FFFFFFFF"))
 
 	# Launches are spread over half the hold, after the same 0.25 s beat as the oxygen bar.
 	# 0.25 + 0.5 * hold + flight ≈ hold, so the last gem lands as the rigs drop.
@@ -147,6 +155,22 @@ func _show_cargo_deposit(report: Dictionary) -> void:
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		tween.tween_callback(gem.queue_free)
 
+#TODO: quick and dirty, improve
+func _spawn_popup(msg: String, pos: Vector2, color: Color) -> void:
+	var lbl := Label.new()
+	lbl.text = msg
+	lbl.position = pos
+	lbl.modulate = Color(color.r, color.g, color.b, 0.0)
+	lbl.add_theme_font_size_override("font_size", 28)
+	add_child(lbl)
+
+	# Fade in + drift upward during the hold, then fade out and clean up.
+	var tw := lbl.create_tween()
+	tw.tween_property(lbl, "modulate:a", 1.0, 0.2)
+	tw.parallel().tween_property(lbl, "position:y", pos.y - 35.0, hold_duration * 0.85).set_trans(Tween.TRANS_SINE)
+	tw.tween_interval(hold_duration * 0.45)
+	tw.tween_property(lbl, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(lbl.queue_free)
 
 ## t goes from 0 (in the player's hands) to 1 (inside the ship).
 ## It reads the rigs every frame, so the gem follows their wobble instead of a stale point.

@@ -30,6 +30,7 @@ extends Node
 # Descent hole
 @warning_ignore("unused_signal") signal player_enter_descent_area
 @warning_ignore("unused_signal") signal player_exit_descent_area
+@warning_ignore("unused_signal") signal descent_progress_changed(current_damage: int, required_damage: int, hole_opened: bool)
 
 # Expedition
 @warning_ignore("unused_signal") signal expedition_started

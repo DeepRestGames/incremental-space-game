@@ -12,7 +12,7 @@
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
 color = Color(0.93, 0.1674, 0.34533986, 0.49803922)
 
-[node name="ExpeditionEnded" type="Control" unique_id=73982163 node_paths=PackedStringArray("death_label", "death_warning_panel", "death_tip_label", "death_effect", "time_label", "destroyed_label", "depth_label", "resource_list")]
+[node name="ExpeditionEnded" type="Control" unique_id=73982163 node_paths=PackedStringArray("death_label", "death_warning_panel", "death_tip_label", "death_effect", "time_label", "destroyed_label", "depth_label", "resource_list", "planet_progress_bar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,6 +29,7 @@ time_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/Mar
 destroyed_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DestroyedLabel")
 depth_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DepthLabel")
 resource_list = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer/List")
+planet_progress_bar = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/PlanetProgressBar")
 
 [node name="BackgroundDim" type="ColorRect" parent="." unique_id=89237645]
 layout_mode = 1
@@ -213,6 +214,17 @@ text = "Rocks Destroyed: 0"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Max Depth: X"
+
+[node name="PlanetProgressBar" type="HBoxContainer" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer" unique_id=335074279]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SegmentTemplate" type="ProgressBar" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/PlanetProgressBar" unique_id=857169387]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ProcessorBar"
+show_percentage = false
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer" unique_id=5610293]
 visible = false

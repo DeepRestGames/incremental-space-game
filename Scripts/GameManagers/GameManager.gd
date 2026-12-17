@@ -10,6 +10,8 @@ var selected_level_id: String = LevelDB.DEFAULT_LEVEL_ID
 ## How deep the current expedition is: 0 = surface. 
 # NOTE: Not saved: every expedition starts at the top.
 var current_depth: int = 0
+## 0.0..1.0 damage progress toward opening the descent hole on the current layer (read by ExpeditionEnded).
+var current_layer_progress: float = 0.0
 
 ## How direct travel unlocks a layer.
 # TODO: choose (on reach: just need to reach. on extract: need to escape safely)

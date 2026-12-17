@@ -12,7 +12,7 @@ extends Control
 @export var destroyed_label: Label
 @export var depth_label: Label
 @export var resource_list: ResourceList
-
+@export var planet_progress_bar: HBoxContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -23,7 +23,8 @@ func _ready() -> void:
 		death_label.text = asphyxiated_title
 	if death_tip_label and GameManager.expedition_end_reason == "oxygen":
 		death_tip_label.text = asphyxiated_tip
-		
+	
+	_build_planet_progress()
 	
 	# Display stats
 	var total_seconds = GameManager.expedition_time_spent
@@ -43,6 +44,28 @@ func _ready() -> void:
 	if death_warning_panel.visible:
 		var kept_pct := roundi(SkillModifiers.get_failure_keep_ratio() * 100)
 		death_effect.text = "Lost %d%% of your cargo" % (100-kept_pct)
+
+func _build_planet_progress() -> void:
+	if not planet_progress_bar:
+		return
+	var level := GameManager.get_selected_level()
+	var total_layers := level.layer_paths.size() if level else 0
+	var template := planet_progress_bar.get_node_or_null("SegmentTemplate") as ProgressBar
+	if total_layers <= 0 or template == null:
+		planet_progress_bar.hide()
+		return
+
+	template.hide()
+	for i in range(total_layers):
+		var seg := template.duplicate() as ProgressBar
+		seg.show()
+		if i < GameManager.current_depth:
+			seg.value = 100.0  # layer already cleared
+		elif i == GameManager.current_depth:
+			seg.value = GameManager.current_layer_progress * 100.0  # partial progress on current layer
+		else:
+			seg.value = 0.0  # deeper layer not reached yet
+		planet_progress_bar.add_child(seg)
 
 
 func _gathered(_t: ResourceType, amount: int) -> bool:

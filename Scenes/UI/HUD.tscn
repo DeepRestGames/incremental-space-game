@@ -24,6 +24,7 @@
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
 [ext_resource type="Texture2D" uid="uid://i8webf3ed8si" path="res://Assets/UI/HUD/miniBombsHUD.svg" id="25_gcvgm"]
+[ext_resource type="Script" uid="uid://bik57id6e7ydg" path="res://Scripts/UI/HUD/DescentProgressBar.gd" id="26_5h4o4"]
 [ext_resource type="Script" uid="uid://dle1o2nlnmwjs" path="res://Scripts/UI/misc/TutorialHints.gd" id="28_gcvgm"]
 
 [node name="HUDCanvasLayer" type="CanvasLayer" unique_id=1829917660]
@@ -436,3 +437,25 @@ oxygen_warn_ratio = 0.45
 unique_name_in_owner = true
 wait_time = 5.0
 one_shot = true
+
+[node name="DescentProgressBar" type="VBoxContainer" parent="." unique_id=1275597468]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 32.0
+offset_right = 180.0
+offset_bottom = 85.0
+grow_horizontal = 2
+script = ExtResource("26_5h4o4")
+
+[node name="StatusLabel" type="Label" parent="DescentProgressBar" unique_id=1410087085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="DescentProgressBar" unique_id=774427813]
+custom_minimum_size = Vector2(360, 24)
+layout_mode = 2
+theme_type_variation = &"ProcessorBar"
+show_percentage = false
