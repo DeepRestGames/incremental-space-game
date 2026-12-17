@@ -173,7 +173,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	var speed_multiplier := 1.0
-	var is_drilling = (Input.is_action_pressed("interact")
+	var is_drilling = (Input.is_action_pressed("mine")
 			and GameManager.expedition_started
 			and not inside_interactable_area)
 	if is_drilling:
@@ -243,7 +243,7 @@ func update_animation_parameters():
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/is_moving"] = true
 		dust_particles.emitting = true
-	if Input.is_action_pressed("interact") and GameManager.expedition_started and not inside_interactable_area:
+	if Input.is_action_pressed("mine") and GameManager.expedition_started and not inside_interactable_area:
 		animation_tree["parameters/conditions/drilling"] = true
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/is_moving"] = false

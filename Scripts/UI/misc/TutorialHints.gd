@@ -91,7 +91,7 @@ func _update_click_spam(delta: float) -> void:
 	if GameManager.player and GameManager.player.inside_interactable_area:
 		return
 
-	if Input.is_action_pressed("interact"):
+	if Input.is_action_pressed("mine"):
 		_hold_duration += delta
 		if _hold_duration >= hold_to_retire_sec:
 			GameManager.retire_tip(TIP_MINE_SPAM)
@@ -101,7 +101,7 @@ func _update_click_spam(delta: float) -> void:
 	else:
 		_hold_duration = 0.0
 
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("mine"):
 		var now: float = Time.get_ticks_msec() / 1000.0
 		_tap_times.append(now)
 		while not _tap_times.is_empty() and now - _tap_times[0] > spam_window:

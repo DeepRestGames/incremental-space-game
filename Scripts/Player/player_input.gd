@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		if current_drill_cooldown > 0:
 			current_drill_cooldown -= delta
 
-		if Input.is_action_pressed("interact"):
+		if Input.is_action_pressed("mine"):
 			if current_drill_cooldown <= 0:
 				EventBus.action_trigger_interact.emit()
 				reticle_animation_player.play("tick")
@@ -39,8 +39,6 @@ func _process(delta: float) -> void:
 		else:
 			audio_stream_player_drilling.stop()
 	else:
-		if Input.is_action_pressed("interact"):
-			EventBus.action_trigger_interact.emit()
 		if OS.is_debug_build() and Input.is_action_just_pressed("cheat"):
 			for t in ResourceDB.ALL:
 				GameManager.grant({t: 100})

@@ -13,5 +13,5 @@ script = ExtResource("1_4uo6p")
 [node name="Stalactite" type="Sprite2D" parent="." unique_id=2125770210]
 visible = false
 z_index = 5
-position = Vector2(0, -120)
 texture = ExtResource("2_424p1")
+offset = Vector2(0, -120)
