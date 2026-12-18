@@ -18,5 +18,6 @@ func show_level(level: LevelData, depth: int = 0) -> void:
 		var card: RockCard = ROCK_CARD.instantiate()
 		%Cards.add_child(card)
 		card.setup(rock)
-		card.hovered.connect(func(a, drops): rock_hovered.emit(a, drops))
-		card.unhovered.connect(func(): rock_unhovered.emit())
+		# Relay the card's hover straight out: signal → signal, no wrapper needed.
+		card.hovered.connect(rock_hovered.emit)
+		card.unhovered.connect(rock_unhovered.emit)

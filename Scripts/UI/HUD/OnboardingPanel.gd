@@ -14,7 +14,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	OnboardingManager.state_changed.connect(_on_state_changed)
-	EventBus.ui_state_changed.connect(_refresh_visibility)
+	EventBus.ui_state_changed.connect(_on_ui_state_changed)
 	_show_current_task(false)
 
 
@@ -87,6 +87,12 @@ func _refresh_visibility() -> void:
 	if visible and not OnboardingManager.has_introduced:
 		OnboardingManager.has_introduced = true
 		_play_panel_slit.call_deferred(true)
+
+
+## A menu closed / the world came back: celebrate a task finished while the panel was hidden.
+## Kept out of _refresh_visibility so _show_current_task's fade-in + pause isn't cut short.
+func _on_ui_state_changed() -> void:
+	_refresh_visibility()
 	if visible and not _celebrating and OnboardingManager.is_current_task_done():
 		_play_celebration.call_deferred()
 

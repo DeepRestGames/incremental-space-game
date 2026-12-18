@@ -66,7 +66,7 @@ func show_slots(anchor: Control, drops: Array) -> void:
 		slot.theme_type_variation = &"SlotWarning"
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_slots_row.add_child(slot)
-		slot.show_texture(d["icon"], "")  # swap d["text"] for "" if you want icon-only
+		slot.show_texture(d["icon"], "")  # icon-only; pass d["text"] instead of "" to show the drop range
 	_slots_row.show()
 	_place_below(anchor)
 

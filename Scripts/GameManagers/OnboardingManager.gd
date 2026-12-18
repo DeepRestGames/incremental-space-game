@@ -91,11 +91,14 @@ func _is_task_ready(task_id: StringName) -> bool:
 		&"upgrade":
 			if GameManager.expedition_started:
 				return false
-			for skill_id in SkillDB.DATABASE:
-				if skill_id == "center_node":
+			# Ask the tree itself: only skills the player can actually click right now
+			# (parent bought, not maxed, affordable). The Lobby always has the tree loaded.
+			for node in get_tree().get_nodes_in_group("SkillNodes"):
+				if node.is_connector or node.skill_id == "" or not node.can_add_point():
 					continue
-				var costs: Array = SkillDB.DATABASE[skill_id].get("cost", [])
-				if not costs.is_empty() and GameManager.can_afford(costs[0]):
+				var id: String = node.skill_id
+				if (GameManager.get_skill_points(id) < GameManager.get_skill_max_levels(id)
+						and GameManager.can_afford(GameManager.get_skill_cost(id))):
 					return true
 			return false
 	return true

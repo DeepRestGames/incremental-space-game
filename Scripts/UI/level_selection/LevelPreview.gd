@@ -57,18 +57,13 @@ static func _read_rock(scene: PackedScene, pct: float) -> Dictionary:
 	var info := {
 		"texture": rock.get_node("CanvasGroup/Sprite2D").texture,
 		"pct": roundi(pct),
-		"hp": int(rock.totalHP),
 		"drops": [],
 	}
 	for entry in rock.drops:
 		if entry and entry.scene:
 			var pickup: Node = entry.scene.instantiate()
 			if pickup.resource_type:
-				info["drops"].append({
-					"icon": pickup.resource_type.icon,
-					"name": pickup.resource_type.display_name,
-					"text": _range_text(entry),
-				})
+				info["drops"].append({"icon": pickup.resource_type.icon, "text": _range_text(entry)})
 			# Without .free(), every preview read would leave orphan nodes leaking in memory
 			pickup.free()
 	rock.free()
