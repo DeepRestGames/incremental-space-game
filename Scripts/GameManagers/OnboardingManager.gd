@@ -1,6 +1,5 @@
 extends Node
 
-signal task_completed(task_id: StringName)
 signal state_changed
 
 # Ordered tasks — add new ones here and call complete(&"id") when they happen.
@@ -13,10 +12,10 @@ const TASKS: Array[Dictionary] = [
 	{"id": &"depth_1", "text": "Breach the planet's surface."},
 ]
 
-var _done: Dictionary = {}
-## Holds a just-completed task until an OnboardingPanel is actually visible to animate it.
-var pending_celebration_id: StringName = &""
+var _done: Dictionary = {}        # every task ID achieved (in any order)
+var _cursor: int = 0              # which task the UI is currently showing
 var has_introduced: bool = false  # plays the slit pop-in only the very first time
+
 
 func _ready() -> void:
 	EventBus.player_movement.connect(_on_player_movement)
@@ -27,12 +26,13 @@ func _ready() -> void:
 	EventBus.descent_progress_changed.connect(_on_descent_progress_changed)
 	EventBus.update_HUD.connect(func(): state_changed.emit())
 
+
 func _on_player_movement(direction: Vector2) -> void:
 	if direction.length_squared() > 0.01 and not GameManager.is_world_obscured():
 		complete(&"move")
 
+
 func _on_processor_changed() -> void:
-	# Any slot has an active recipe or finished output → player used the processor.
 	for slot in ProcessorManager.slots:
 		if slot.recipe != null or slot.pending_output > 0:
 			complete(&"process")
@@ -40,7 +40,6 @@ func _on_processor_changed() -> void:
 
 
 func _on_stats_changed() -> void:
-	# Any skill beyond the free starting center_node has a point → player bought an upgrade.
 	for skill_id in SkillDB.DATABASE:
 		if skill_id != "center_node" and GameManager.get_skill_points(skill_id) > 0:
 			complete(&"upgrade")
@@ -51,30 +50,37 @@ func _on_descent_progress_changed(_cur: int, _req: int, _open: bool) -> void:
 	if GameManager.current_depth >= 1:
 		complete(&"depth_1")
 
+
 func complete(task_id: StringName) -> void:
 	if _done.has(task_id):
 		return
 	_done[task_id] = true
-	pending_celebration_id = task_id
-	task_completed.emit(task_id)
 	state_changed.emit()
 
 
-## Returns the first incomplete task dictionary, or {} when all tasks are done.
+## Returns the task at _cursor if it's ready to display (or already done and awaiting insta-complete).
 func get_current_task() -> Dictionary:
-	for task in TASKS:
-		if not _done.has(task["id"]):
-			# returns {} if the next task isn't ready to show yet
-			return task if _is_task_ready(task["id"]) else {}
+	if _cursor >= TASKS.size():
+		return {}
+	var task := TASKS[_cursor]
+	if _done.has(task["id"]) or _is_task_ready(task["id"]):
+		return task
 	return {}
+
+
+func is_current_task_done() -> bool:
+	return _cursor < TASKS.size() and _done.has(TASKS[_cursor]["id"])
+
+
+func advance_cursor() -> void:
+	_cursor = mini(_cursor + 1, TASKS.size())
+
 
 func _is_task_ready(task_id: StringName) -> bool:
 	match task_id:
 		&"mine_rock":
-			# Mostra se in una spedizione
 			return GameManager.expedition_started
 		&"process":
-			# mostra se non in spedizione e ha qualcosa da processare
 			if GameManager.expedition_started:
 				return false
 			for recipe in RecipeDB.recipes_for(&"processor"):
@@ -82,7 +88,6 @@ func _is_task_ready(task_id: StringName) -> bool:
 				if mat and GameManager.stored_resources.get(mat.id, 0) >= recipe.input_amount():
 					return true
 			return false
-		# mostra se non in spedizione e se ha qualcosada upgradare
 		&"upgrade":
 			if GameManager.expedition_started:
 				return false
@@ -94,15 +99,3 @@ func _is_task_ready(task_id: StringName) -> bool:
 					return true
 			return false
 	return true
-	
-func get_task(task_id: StringName) -> Dictionary:
-	for task in TASKS:
-		if task["id"] == task_id:
-			return task
-	return {}
-
-
-func consume_celebration() -> StringName:
-	var id := pending_celebration_id
-	pending_celebration_id = &""
-	return id
