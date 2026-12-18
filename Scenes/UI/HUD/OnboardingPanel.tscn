@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b70rio5xxdd2e"]
+
+[ext_resource type="Script" uid="uid://i3kncb7gwsrk" path="res://Scripts/UI/HUD/OnboardingPanel.gd" id="1_bk367"]
+
+[node name="OnboardingPanel" type="PanelContainer" unique_id=1133248384]
+anchors_preset = -1
+offset_left = 24.0
+offset_top = 24.0
+mouse_filter = 2
+script = ExtResource("1_bk367")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1583465712]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1604721721]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="MarginContainer/VBoxContainer" unique_id=982333418]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.9490196, 0.9490196, 1)
+theme_override_font_sizes/font_size = 28
+text = "Tutorial"
+
+[node name="TaskLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1918478475]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "test test"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="StrikeLine" type="ColorRect" parent="MarginContainer/VBoxContainer/TaskLabel" unique_id=1047879189]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -4.0
+offset_right = 36.0
+offset_bottom = -1.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.9019608, 0.2, 1)
