@@ -12,6 +12,7 @@ extends Node
 ## Emitted whenever skill levels change and the stat cache has been rebuilt.
 ## Anything that caches a value derived from SkillModifiers must listen to this.
 @warning_ignore("unused_signal") signal stats_changed
+@warning_ignore("unused_signal") signal starred_skill_changed(skill_id: String)
 
 # Expedition ship
 @warning_ignore("unused_signal") signal player_enter_expedition_ship_area

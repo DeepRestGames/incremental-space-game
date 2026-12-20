@@ -136,6 +136,8 @@ var _skill_levels: Dictionary = {
 # Base skills database (imported from SkillDB class). Read-only lookup table.
 var skill_db: Dictionary = SkillDB.DATABASE
 
+var starred_skill_id: String = ""
+
 # Audio
 var sfx_player: AudioStreamPlayer
 var sfx_pickup = preload("res://Assets/Audio/SFX/BubblePop_audioStreamRandomizer.tres")
@@ -455,6 +457,9 @@ func get_skill_points(skill_id: String) -> int:
 func set_skill_points(skill_id: String, points: int) -> void:
 	_skill_levels[skill_id] = points
 	_on_skills_changed()
+	if skill_id == starred_skill_id and points >= get_skill_max_levels(skill_id):
+		starred_skill_id = ""
+		EventBus.starred_skill_changed.emit("")
 
 
 ## Wipes every purchased skill, keeping only the always-on center node.
@@ -533,4 +538,10 @@ func retire_tip(tip_id: StringName) -> void:
 
 func is_tip_retired(tip_id: StringName, max_times: int = 1) -> bool:
 	return _tip_counts.get(tip_id, 0) >= max_times
+#endregion
+
+#region skill starring
+func toggle_starred_skill(skill_id: String) -> void:
+	starred_skill_id = "" if starred_skill_id == skill_id else skill_id
+	EventBus.starred_skill_changed.emit(starred_skill_id)
 #endregion

@@ -46,6 +46,7 @@ var width: int = 6
 @onready var radial_progress_bar: TextureRect = $RadialProgressBar
 @onready var glow: TextureRect = $Glow
 #@onready var too_expensive_overlay: Panel = $TooExpensiveOverlay
+@onready var star_button: TextureButton = get_node_or_null("%StarButton")
 
 
 func _ready() -> void:
@@ -80,6 +81,18 @@ func _ready() -> void:
 
 		# Refresh the affordability outline whenever money changes
 		EventBus.update_HUD.connect(update_appearance)
+		
+		if star_button:
+			star_button.pivot_offset = star_button.size * 0.5
+			star_button.pressed.connect(func():
+				GameManager.toggle_starred_skill(skill_id)
+				var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+				tw.tween_property(star_button, "scale", Vector2(1.35, 1.35), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				tw.tween_property(star_button, "scale", Vector2(1.15, 1.15), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			)
+			star_button.mouse_entered.connect(func(): create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(star_button, "scale", Vector2(1.18, 1.18), 0.1))
+			star_button.mouse_exited.connect(func(): create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(star_button, "scale", Vector2.ONE, 0.1))
+		EventBus.starred_skill_changed.connect(func(_id): _update_star())
 		
 		# Endless sine "breathing". 
 		# The skill tree is PROCESS_MODE_ALWAYS, so it keeps pulsing while the game is paused.
@@ -279,7 +292,8 @@ func update_appearance() -> void:
 
 	#if too_expensive_overlay:
 	#too_expensive_overlay.visible = _is_too_expensive()
-
+	_update_star()
+	
 	if is_connector:
 		background.visible = Engine.is_editor_hint()
 		skill_icon.visible = false
@@ -337,3 +351,21 @@ func update_appearance() -> void:
 		else:
 			# None of the cases above: reachable, not maxed, affordable → buy me!
 			glow.visible = true
+
+
+func _update_star() -> void:
+	if not star_button:
+		return
+	var can_star := (not Engine.is_editor_hint() and not is_connector
+			and skill_id != "" and skill_id != "center_node"
+			and not is_locked() and not is_fogged()
+			and GameManager.get_skill_points(skill_id) < GameManager.get_skill_max_levels(skill_id))
+	star_button.visible = can_star
+	if can_star:
+		var starred := GameManager.starred_skill_id == skill_id
+		# Swaps Texture Normal (outline) ↔ Texture Pressed (filled).
+		star_button.button_pressed = starred
+		#TODO: this will be the two textures I made.
+		# Also when hovered I want a slight biggening of the button
+		# also when I press it and a shineb to show I clicekd it. 
+		star_button.modulate = Color("F2CC0DFF") if starred else Color("FFFFFFAA")

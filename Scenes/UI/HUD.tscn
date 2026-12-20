@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://d1pk75jr5hq0n" path="res://Assets/UI/HUD/redVignette.svg" id="14_dds1n"]
 [ext_resource type="PackedScene" uid="uid://b70rio5xxdd2e" path="res://Scenes/UI/HUD/OnboardingPanel.tscn" id="14_p4bpa"]
 [ext_resource type="Script" uid="uid://bjq2cwyn63mmj" path="res://Scripts/UI/HUD/ShipIndicator.gd" id="15_5h4o4"]
+[ext_resource type="PackedScene" uid="uid://dau81e33xpwk" path="res://Scenes/UI/HUD/StarredSkillPanel.tscn" id="15_gcvgm"]
 [ext_resource type="PackedScene" uid="uid://bunkaeqa2kl3f" path="res://Scenes/UI/misc/ShipRadio.tscn" id="16_p4bpa"]
 [ext_resource type="PackedScene" uid="uid://iouq2jv2lbgj" path="res://Scenes/UI/HUD/OxygenBar.tscn" id="20_0n5r3"]
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
@@ -287,6 +288,10 @@ offset_left = 80.0
 offset_top = 48.0
 offset_right = 234.0
 offset_bottom = 145.0
+
+[node name="StarredSkillPanel" parent="HUD" unique_id=1541673406 instance=ExtResource("15_gcvgm")]
+layout_mode = 1
+offset_bottom = 115.0
 
 [node name="ExpeditionIntro" parent="." unique_id=1033768906 instance=ExtResource("13_intro")]
 visible = false

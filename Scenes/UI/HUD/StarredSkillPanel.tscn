@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dau81e33xpwk"]
+
+[ext_resource type="StyleBox" uid="uid://ct2sjcsjnlfc0" path="res://Scripts/UI/elements/box_texture_yellow.tres" id="1_tbgli"]
+[ext_resource type="Script" uid="uid://h0f10wkrtchk" path="res://Scripts/UI/HUD/StarredSkillPanel.gd" id="2_5gd4f"]
+[ext_resource type="Texture2D" uid="uid://cdng65fb5tjge" path="res://Assets/PLACEHOLDERS/star_full.svg" id="3_5gd4f"]
+
+[node name="StarredSkillPanel" type="PanelContainer" unique_id=1541673406]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 80.0
+offset_right = -24.0
+offset_bottom = 10.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_tbgli")
+script = ExtResource("2_5gd4f")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2144835109]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=730039300]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1006710577]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StarIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1775547819]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("3_5gd4f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1242171413]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.8, 0.050980393, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="CostLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=571092669]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
