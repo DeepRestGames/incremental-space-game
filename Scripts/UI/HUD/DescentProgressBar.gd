@@ -23,4 +23,4 @@ func _on_progress_changed(current_damage: int, required_damage: int, hole_opened
 	elif current_damage >= required_damage:
 		_label.text = "Surface integrity compromised: hole will spawn at the next rock broken!"
 	else:
-		_label.text = "Current surface integrity:"
+		_label.text = "Surface integrity:"
