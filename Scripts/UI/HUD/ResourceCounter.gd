@@ -10,13 +10,18 @@ extends HudCounter
 ## is one MoneyCounter node per resource you want on screen - that script
 ## already takes a ResourceType, so it needs no new code, only new nodes.
 
-@onready var value: Label = $HBoxContainer/Value
+@onready var value: Label = $GridBag/Value
 
 func _ready() -> void:
 	hide()
 	EventBus.update_HUD.connect(_refresh)
 	_refresh()
 	EventBus.hud_booted.connect(_appear)
+	
+	#show without amount in lobby
+	if !GameManager.expedition_started:
+		show()
+		value.hide()
 
 
 func _appear() -> void:
@@ -25,8 +30,6 @@ func _appear() -> void:
 
 
 func _refresh() -> void:
-#	visible = GameManager.expedition_started
-	key_hint.visible = visible
 	if not visible:
 		return
 	value.text = "%d/%d" % [GameManager.carried_total(), GameManager.get_max_player_resource()]

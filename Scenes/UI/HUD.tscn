@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://d02rqtjowyuap" path="res://Scripts/UI/HUD/hud_mockup_animation.gd" id="9_pydgx"]
 [ext_resource type="Resource" uid="uid://4xra85surmlh" path="res://GameResources/Materials/white_triangle.tres" id="9_yd1yt"]
 [ext_resource type="Resource" uid="uid://cag2bw6x17n46" path="res://GameResources/Materials/white_square.tres" id="10_5h4o4"]
-[ext_resource type="Texture2D" uid="uid://1whuycuvjxsl" path="res://Assets/UI/HUD_mockup_clean_2.png" id="10_jt2rc"]
+[ext_resource type="Texture2D" uid="uid://dvf8bx8gtqaxv" path="res://Assets/UI/HUD_frame.png" id="10_gcvgm"]
 [ext_resource type="Script" uid="uid://bc3f476l57gt1" path="res://Scripts/UI/HUD/MoneyCounter.gd" id="10_money"]
 [ext_resource type="Resource" uid="uid://d1r5ngv5sjq48" path="res://GameResources/Materials/blue_diamond.tres" id="11_p4bpa"]
 [ext_resource type="PackedScene" uid="uid://d4f1sfj1pbhqq" path="res://Scenes/UI/ExpeditionIntro.tscn" id="13_intro"]
@@ -24,10 +24,19 @@
 [ext_resource type="PackedScene" uid="uid://bunkaeqa2kl3f" path="res://Scenes/UI/misc/ShipRadio.tscn" id="16_p4bpa"]
 [ext_resource type="PackedScene" uid="uid://iouq2jv2lbgj" path="res://Scenes/UI/HUD/OxygenBar.tscn" id="20_0n5r3"]
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
+[ext_resource type="Texture2D" uid="uid://de0o140g75nna" path="res://Assets/UI/input prompts/input_prompt_rmb.png" id="22_dlptc"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
+[ext_resource type="Texture2D" uid="uid://ssav0ckfm7xd" path="res://Assets/UI/input prompts/input_prompt_tab.png" id="25_cg6gh"]
 [ext_resource type="Texture2D" uid="uid://i8webf3ed8si" path="res://Assets/UI/HUD/miniBombsHUD.svg" id="25_gcvgm"]
+[ext_resource type="Shader" uid="uid://clbrdlc0bvrcv" path="res://Shaders/antimodulate.gdshader" id="25_iub3o"]
 [ext_resource type="Script" uid="uid://bik57id6e7ydg" path="res://Scripts/UI/HUD/DescentProgressBar.gd" id="26_5h4o4"]
 [ext_resource type="Script" uid="uid://dle1o2nlnmwjs" path="res://Scripts/UI/misc/TutorialHints.gd" id="28_gcvgm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cg6gh"]
+shader = ExtResource("25_iub3o")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dlptc"]
+shader = ExtResource("25_iub3o")
 
 [node name="HUDCanvasLayer" type="CanvasLayer" unique_id=1829917660]
 
@@ -237,12 +246,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -41.5
-offset_top = -45.0
+offset_top = 129.0
 offset_right = 41.5
-offset_bottom = 639.0
+offset_bottom = 813.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("10_jt2rc")
+texture = ExtResource("10_gcvgm")
+stretch_mode = 5
 script = ExtResource("9_pydgx")
 
 [node name="ShipIndicator" type="Control" parent="HUD" unique_id=1201069654]
@@ -274,10 +284,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -212.0
-offset_top = -232.0
-offset_right = 212.0
-offset_bottom = -152.0
+offset_left = -300.0
+offset_top = -201.0
+offset_right = 300.0
+offset_bottom = -81.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -314,80 +324,62 @@ mouse_filter = 2
 texture = ExtResource("14_dds1n")
 metadata/_edit_lock_ = true
 
-[node name="ExpeditionResources" type="GridContainer" parent="." unique_id=1666590042]
-anchors_preset = 7
-anchor_left = 0.5
+[node name="MarginContainerOxygen" type="MarginContainer" parent="." unique_id=1244016476]
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -310.5
-offset_top = -107.0
-offset_right = 310.5
-offset_bottom = 18.0
-grow_horizontal = 2
+offset_top = -93.0
+offset_right = 398.0
+offset_bottom = -23.0
 grow_vertical = 0
-columns = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="ExpeditionResources" unique_id=1462024164]
-layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_right = 30
 
-[node name="ResourcesCounter" type="VBoxContainer" parent="ExpeditionResources/MarginContainer" unique_id=350836136 node_paths=PackedStringArray("key_hint")]
+[node name="OxygenBarNew" parent="MarginContainerOxygen" unique_id=2095357853 node_paths=PackedStringArray("vignette", "chromatic_aberration") instance=ExtResource("20_0n5r3")]
 layout_mode = 2
-script = ExtResource("2_xaom8")
-key_hint = NodePath("../../MarginContainer4/KeyHint")
+vignette = NodePath("../../VignetteAsphyxiating")
+chromatic_aberration = NodePath("../../ChromaticAberration")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer/ResourcesCounter" unique_id=1396422376]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
+[node name="ExpeditionResources" type="HBoxContainer" parent="." unique_id=1368468728]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -95.119995
+offset_bottom = -28.119385
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
 
-[node name="BagIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer/ResourcesCounter/HBoxContainer" unique_id=1053525953]
-custom_minimum_size = Vector2(35, 35)
+[node name="MarginContainerBombs" type="MarginContainer" parent="ExpeditionResources" unique_id=681471078]
 layout_mode = 2
-texture = ExtResource("5_55bpt")
-expand_mode = 5
-stretch_mode = 5
-
-[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer/ResourcesCounter/HBoxContainer" unique_id=237583456]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 24
-text = "000000"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="MarginContainer2" type="MarginContainer" parent="ExpeditionResources" unique_id=1244016476]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/margin_left = 30
-theme_override_constants/margin_right = 30
-
-[node name="OxygenBarNew" parent="ExpeditionResources/MarginContainer2" unique_id=2095357853 node_paths=PackedStringArray("vignette", "chromatic_aberration") instance=ExtResource("20_0n5r3")]
-layout_mode = 2
-vignette = NodePath("../../../VignetteAsphyxiating")
-chromatic_aberration = NodePath("../../../ChromaticAberration")
-
-[node name="MarginContainer3" type="MarginContainer" parent="ExpeditionResources" unique_id=517898422]
-layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 4
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 30
 
-[node name="BombContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainer3" unique_id=2108750115 node_paths=PackedStringArray("key_hint")]
+[node name="BombContainer" type="VBoxContainer" parent="ExpeditionResources/MarginContainerBombs" unique_id=200921243]
 layout_mode = 2
 script = ExtResource("6_bombcounter")
-key_hint = NodePath("../../MarginContainer6/KeyHint")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ExpeditionResources/MarginContainer3/BombContainer" unique_id=899302716]
+[node name="GridBomb" type="GridContainer" parent="ExpeditionResources/MarginContainerBombs/BombContainer" unique_id=1036852854]
 layout_mode = 2
-theme_override_constants/separation = 15
-alignment = 2
+columns = 2
 
-[node name="BombIcon" type="TextureRect" parent="ExpeditionResources/MarginContainer3/BombContainer/HBoxContainer" unique_id=899302718]
+[node name="KeyHint" type="TextureRect" parent="ExpeditionResources/MarginContainerBombs/BombContainer/GridBomb" unique_id=995321319]
+material = SubResource("ShaderMaterial_cg6gh")
+layout_mode = 2
+texture = ExtResource("22_dlptc")
+stretch_mode = 5
+
+[node name="gap" type="TextureRect" parent="ExpeditionResources/MarginContainerBombs/BombContainer/GridBomb" unique_id=2028747111]
+layout_mode = 2
+
+[node name="BombIcon" type="TextureRect" parent="ExpeditionResources/MarginContainerBombs/BombContainer/GridBomb" unique_id=1619809365]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_vertical = 4
@@ -395,39 +387,57 @@ texture = ExtResource("25_gcvgm")
 expand_mode = 5
 stretch_mode = 5
 
-[node name="Value" type="Label" parent="ExpeditionResources/MarginContainer3/BombContainer/HBoxContainer" unique_id=899302717]
+[node name="Value" type="Label" parent="ExpeditionResources/MarginContainerBombs/BombContainer/GridBomb" unique_id=1449465311]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "0/0"
 vertical_alignment = 1
 
-[node name="MarginContainer4" type="MarginContainer" parent="ExpeditionResources" unique_id=1451444398]
+[node name="MarginContainerBag" type="MarginContainer" parent="ExpeditionResources" unique_id=386937068]
 layout_mode = 2
-theme_override_constants/margin_top = -10
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 30
 
-[node name="KeyHint" type="Label" parent="ExpeditionResources/MarginContainer4" unique_id=205835305]
+[node name="ResourcesCounter" type="VBoxContainer" parent="ExpeditionResources/MarginContainerBag" unique_id=1711411369]
+layout_mode = 2
+script = ExtResource("2_xaom8")
+
+[node name="GridBag" type="GridContainer" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter" unique_id=2112386139]
+layout_mode = 2
+columns = 2
+
+[node name="KeyHint" type="TextureRect" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter/GridBag" unique_id=679909317]
+material = SubResource("ShaderMaterial_dlptc")
+layout_mode = 2
+texture = ExtResource("25_cg6gh")
+stretch_mode = 5
+
+[node name="gap" type="TextureRect" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter/GridBag" unique_id=545276949]
+layout_mode = 2
+
+[node name="BagIcon" type="TextureRect" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter/GridBag" unique_id=600638154]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("5_55bpt")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter/GridBag" unique_id=1672107060]
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 16
-text = "[TAB]"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+text = "000000"
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="MarginContainer5" type="MarginContainer" parent="ExpeditionResources" unique_id=854072670]
+[node name="MarginContainerRMB" type="MarginContainer" parent="ExpeditionResources" unique_id=912669776]
 layout_mode = 2
 
-[node name="MarginContainer6" type="MarginContainer" parent="ExpeditionResources" unique_id=172989248]
+[node name="MarginContainerTab" type="MarginContainer" parent="ExpeditionResources" unique_id=1007544443]
 layout_mode = 2
-theme_override_constants/margin_top = -10
-
-[node name="KeyHint" type="Label" parent="ExpeditionResources/MarginContainer6" unique_id=982213283]
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 16
-text = "[RMB/⎵ ]"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ChromaticAberration" type="ColorRect" parent="." unique_id=793669502]
 material = ExtResource("20_cn5rm")
@@ -454,16 +464,16 @@ wait_time = 5.0
 one_shot = true
 
 [node name="DescentProgressBar" type="VBoxContainer" parent="." unique_id=1275597468]
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -467.0
-offset_top = -51.0
-offset_right = -17.0
-offset_bottom = -11.0
-grow_horizontal = 0
+offset_left = -452.0
+offset_top = -58.005005
+offset_right = 452.0
+offset_bottom = -18.005005
+grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("26_5h4o4")
 
@@ -472,8 +482,18 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="Bar" type="ProgressBar" parent="DescentProgressBar" unique_id=774427813]
+[node name="HBoxContainer" type="HBoxContainer" parent="DescentProgressBar" unique_id=1676106263]
+layout_mode = 2
+
+[node name="Bar" type="ProgressBar" parent="DescentProgressBar/HBoxContainer" unique_id=774427813]
 custom_minimum_size = Vector2(450, 11)
 layout_mode = 2
-theme_type_variation = &"ProcessorBar"
+theme_type_variation = &"DescentBar"
+fill_mode = 1
+show_percentage = false
+
+[node name="Bar2" type="ProgressBar" parent="DescentProgressBar/HBoxContainer" unique_id=844198381]
+custom_minimum_size = Vector2(450, 11)
+layout_mode = 2
+theme_type_variation = &"DescentBar"
 show_percentage = false

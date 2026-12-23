@@ -1,7 +1,7 @@
 extends HudCounter
 
-@onready var pct_label: Label = $HBoxContainer/Value
-@onready var texture_rect: TextureRect = $HBoxContainer/BombIcon
+@onready var pct_label: Label = $GridBomb/Value
+@onready var texture_rect: TextureRect = $GridBomb/BombIcon
 
 
 var hud_on: bool = false
@@ -9,7 +9,7 @@ var hud_on: bool = false
 func _ready() -> void:
 	hud_on = false
 	hide()
-	key_hint.visible = visible
+	#key_hint.visible = visible
 	
 	EventBus.update_bomb_HUD.connect(on_update_bomb)
 	EventBus.hud_booted.connect(_appear)
@@ -37,12 +37,10 @@ func _refresh() -> void:
 func on_update_bomb(current: int, max_val: int) -> void:
 	if max_val <= 0:
 		hide()
-		key_hint.visible = visible
 		return
 		
 	if GameManager.expedition_started and hud_on:
 		show()
-		key_hint.visible = visible
 		if pct_label:
 			pct_label.text = "%d/%d" % [current, max_val]
 			# No bombs left: dim to half, so "empty" reads at a glance.
@@ -51,7 +49,6 @@ func on_update_bomb(current: int, max_val: int) -> void:
 				
 	else:
 		hide()
-		key_hint.visible = visible
 
 
 #func on_expedition_started() -> void:

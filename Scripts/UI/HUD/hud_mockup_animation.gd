@@ -9,14 +9,14 @@ extends TextureRect
 ## timer/tween sequence desynchronises across any pause - such as the one a
 ## screen transition holds.
 
-const VISOR_CLOSED := preload("res://Assets/UI/HUD_mockup_clean_1.png")
-const VISOR_OPEN   := preload("res://Assets/UI/HUD_mockup_clean_2.png")
-const VISOR_ACTIVE := preload("res://Assets/UI/HUD_mockup_clean_3.png")
+#const VISOR_CLOSED := preload("res://Assets/UI/HUD_mockup_clean_1.png")
+#const VISOR_OPEN   := preload("res://Assets/UI/HUD_mockup_clean_2.png")
+#const VISOR_ACTIVE := preload("res://Assets/UI/HUD_mockup_clean_3.png")
 
-## Y position the visor settles at once it has dropped in.
-const RESTING_Y := -45.0
-## Y position it starts from, above the screen.
-const START_Y := -2000.0
+### Y position the visor settles at once it has dropped in.
+#const RESTING_Y := -45.0
+### Y position it starts from, above the screen.
+#const START_Y := -2000.0
 
 
 func _ready() -> void:
@@ -41,27 +41,32 @@ func _ready() -> void:
 ##   0.95  flicker off
 ##   1.05  flicker back on
 func _play_boot_sequence() -> void:
-	texture = VISOR_CLOSED
-	position.y = START_Y
-	visible = true
+	hide()
+	#texture = VISOR_CLOSED
+	#position.y = START_Y
+	#visible = true
 
 	# create_tween(), not get_tree().create_tween(): bound to this node, so it
 	# dies with the HUD instead of writing to a freed object after a scene change.
 	var tween := create_tween()
 
 	# Lower the visor.
-	tween.tween_property(self, "position:y", RESTING_Y, 0.7) \
-		.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BOUNCE)
+	#tween.tween_property(self, "position:y", RESTING_Y, 0.7) \
+		#.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BOUNCE)
 
 	# Open the view.
 	tween.tween_interval(0.2)
-	tween.tween_callback(_set_texture.bind(VISOR_OPEN))
+	#tween.tween_callback(_set_texture.bind(VISOR_OPEN))
+	show()
+
 
 	# Flicker.
 	tween.tween_interval(0.05)
-	tween.tween_callback(_set_texture.bind(VISOR_CLOSED))
+	hide()
+	#tween.tween_callback(_set_texture.bind(VISOR_CLOSED))
 	tween.tween_interval(0.1)
-	tween.tween_callback(_set_texture.bind(VISOR_OPEN))
+	show()
+	#tween.tween_callback(_set_texture.bind(VISOR_OPEN))
 	
 	# Booted: let the readouts come up.
 	tween.tween_callback(EventBus.hud_booted.emit)

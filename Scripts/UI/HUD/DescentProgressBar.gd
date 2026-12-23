@@ -2,7 +2,9 @@ class_name DescentProgressBar
 extends VBoxContainer
 
 @onready var _label: Label = $StatusLabel
-@onready var _bar: ProgressBar = $Bar
+@onready var _bar: ProgressBar = $HBoxContainer/Bar
+@onready var _bar_2: ProgressBar = $HBoxContainer/Bar2
+
 
 
 func _ready() -> void:
@@ -17,7 +19,9 @@ func _on_progress_changed(current_damage: int, required_damage: int, hole_opened
 		return
 	show()
 	_bar.max_value = maxi(required_damage, 1)
+	_bar_2.max_value = maxi(required_damage, 1)
 	_bar.value = maxi(required_damage - current_damage, 0)
+	_bar_2.value = maxi(required_damage - current_damage, 0)
 	if hole_opened:
 		_label.text = "Descent hole open!"
 	elif current_damage >= required_damage:

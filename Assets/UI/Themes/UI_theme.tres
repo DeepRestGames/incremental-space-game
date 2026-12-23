@@ -83,6 +83,12 @@ corner_radius_top_left = 8
 corner_radius_bottom_right = 8
 corner_detail = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1t0hq"]
+bg_color = Color(0, 0, 0, 0.3019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v1otb"]
+bg_color = Color(0.93333334, 0.16862746, 0.34509805, 1)
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_yf5fn"]
 color = Color(0.04750001, 0.95, 0.95, 0.49803922)
 
@@ -173,6 +179,9 @@ Button/styles/pressed = SubResource("StyleBoxFlat_gy8b0")
 DangerPanel/base_type = &"PanelContainer"
 DangerPanel/colors/header_color = Color(0.93333334, 0.16862746, 0.34509805, 0.9490196)
 DangerPanel/styles/panel = ExtResource("3_lfrpt")
+DescentBar/base_type = &"ProgressBar"
+DescentBar/styles/background = SubResource("StyleBoxFlat_1t0hq")
+DescentBar/styles/fill = SubResource("StyleBoxFlat_v1otb")
 HSeparator/styles/separator = SubResource("StyleBoxLine_yf5fn")
 HSeparator/styles/separator_red = SubResource("StyleBoxLine_g4v7s")
 Label/font_sizes/font_size = 18
