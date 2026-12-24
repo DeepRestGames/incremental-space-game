@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://7tfpxj7l5fyi" path="res://Scripts/UI/processor/ProcessorPanel.gd" id="1_posdf"]
 [ext_resource type="PackedScene" uid="uid://dij64k244mpv0" path="res://Scenes/UI/processor/MaterialPicker.tscn" id="2_57cpm"]
-[ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="2_x63fa"]
 [ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="3_07ype"]
 [ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="5_plorh"]
 
@@ -29,7 +28,6 @@ offset_right = 106.5
 offset_bottom = 53.5
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_x63fa")
 
 [node name="Margin" type="MarginContainer" parent="Panel" unique_id=1072852168]
 layout_mode = 2
@@ -44,7 +42,8 @@ theme_override_constants/separation = 30
 
 [node name="Title" type="Label" parent="Panel/Margin/VBox" unique_id=1902165048]
 layout_mode = 2
-text = "Material Processor"
+theme_type_variation = &"HeaderLarge"
+text = "MATERIAL PROCESSOR"
 
 [node name="Rows" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=683442780]
 unique_name_in_owner = true

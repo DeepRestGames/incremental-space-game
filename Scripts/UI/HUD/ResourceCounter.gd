@@ -37,9 +37,10 @@ func _refresh() -> void:
 	var ratio: float = float(GameManager.carried_total()) / GameManager.get_max_player_resource()
 	# Full = red, nearly full = yellow, otherwise the normal cyan.
 	# Now uses inherited set color method
-	if ratio >= 1:
-		set_color(COLOR_CRITICAL)
-	elif ratio >= 0.9:
-		set_color(COLOR_LOW)
-	else:
-		set_color(COLOR_BRIGHT)
+	if GameManager.expedition_started:
+		if ratio >= 1:
+			set_color(COLOR_CRITICAL)
+		elif ratio >= 0.9:
+			set_color(COLOR_LOW)
+		else:
+			set_color(COLOR_BRIGHT)

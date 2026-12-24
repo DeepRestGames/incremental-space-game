@@ -1,4 +1,11 @@
-<?xml version="1.0" standalone="no"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.99760288587959 103.27920936035713" width="223.99520577175917" height="206.55841872071426"><!-- svg-source:excalidraw --><metadata></metadata><defs><style class="style-fonts">
-      </style></defs><g stroke-linecap="round"><g transform="translate(16.170553277913086 85.23079985552477) rotate(0 19.957693637966713 -36.643981919337165)"><path d="M0.76 0.98 C7.34 -11.51, 33.62 -61.79, 40.22 -74.27 M-0.3 0.45 C6.14 -11.89, 33.05 -60, 39.8 -72.75" stroke="#1971c2" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(56.06249202099457 11.566709397518935) rotate(0 19.24395459612026 38.98469240318127)"><path d="M0.02 -0.34 C6.81 12.54, 33.31 64.75, 39.91 77.99 M-1.43 -1.57 C5.33 11.46, 32.53 66.38, 39.28 79.54" stroke="#1971c2" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(19.91042482381522 85.91078093899938) rotate(0 40.62722117834437 -24.50134054064972)"><path d="M-0.83 0.61 C12.55 -7.85, 66.25 -41.41, 79.71 -49.62 M0.93 -0.11 C14.76 -7.86, 69.08 -39.68, 82.09 -48.07" stroke="#1971c2" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(99.58096399166311 36.61250027530696) rotate(0 -44.07213286883973 0.6146823008780302)"><path d="M-0.5 -0.94 C-15.37 -0.71, -75.03 0.55, -89.58 0.63 M1.44 1.18 C-13 1.68, -72.29 2.29, -87.19 2.15" stroke="#1971c2" stroke-width="4" fill="none"></path></g></g><mask></mask><g stroke-linecap="round"><g transform="translate(11.184057883376909 40.1257134944849) rotate(0 41.4344841905031 26.709785922927807)"><path d="M-0.9 0.86 C12.88 9.57, 69.96 44.49, 83.77 53.15 M0.82 0.27 C14.45 8.57, 70.08 43.09, 83.43 51.51" stroke="#1971c2" stroke-width="4" fill="none"></path></g></g><mask></mask></svg>
+<svg width="100%" height="100%" viewBox="0 0 43 41" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-18027.598213,-16307.904791)">
+        <g transform="matrix(0.1038,0,0,0.173253,12435.209192,15299.250243)">
+            <g transform="matrix(11.148372,0,0,6.679264,-147663.848721,-103140.264357)">
+                <path d="M18096.156,16315.293L18100.015,16327.17L18112.503,16327.17L18102.4,16334.511L18106.259,16346.388L18096.156,16339.047L18086.053,16346.388L18089.912,16334.511L18079.808,16327.17L18092.297,16327.17L18096.156,16315.293Z" style="fill:none;stroke:white;stroke-width:3.6px;"/>
+            </g>
+        </g>
+    </g>
+</svg>

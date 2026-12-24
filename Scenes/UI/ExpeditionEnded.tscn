@@ -3,10 +3,8 @@
 [ext_resource type="Script" uid="uid://dq3kxlnugqpay" path="res://Scripts/UI/expedition_ended.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="2_lxyge"]
 [ext_resource type="StyleBox" uid="uid://dl3wag6kvbqpt" path="res://Scripts/UI/elements/box_texture_red.tres" id="3_b0seq"]
-[ext_resource type="FontFile" uid="uid://c7ja2qj7yn1xc" path="res://Assets/Fonts/oxanium/ttf/Oxanium-SemiBold.ttf" id="3_lm3tt"]
 [ext_resource type="PackedScene" uid="uid://dtydx2v6tt14k" path="res://Scenes/UI/inventory/ResourceList.tscn" id="3_reslist"]
 [ext_resource type="Texture2D" uid="uid://bnfqoeeva7jpy" path="res://Assets/UI/HeaderGlowRed.png" id="4_fykly"]
-[ext_resource type="FontFile" uid="uid://c8hh141vhoegi" path="res://Assets/Fonts/oxanium/ttf/Oxanium-Bold.ttf" id="4_wofar"]
 [ext_resource type="Texture2D" uid="uid://bff8vsousa43m" path="res://Assets/UI/HeaderGlowBlue.png" id="6_8uwvl"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
@@ -108,9 +106,8 @@ expand_mode = 5
 
 [node name="DeathLabel" type="Label" parent="VBoxContainer/MarginContainer/DeathWarningPanel/VBoxContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=65845535]
 layout_mode = 2
+theme_type_variation = &"HeaderLargeBold"
 theme_override_colors/font_color = Color(0.93333334, 0.16862746, 0.34509805, 1)
-theme_override_fonts/font = ExtResource("4_wofar")
-theme_override_font_sizes/font_size = 24
 text = "DEATH CAUSE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -168,9 +165,7 @@ expand_mode = 5
 
 [node name="TitleLabel" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerTitle" unique_id=12398457]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.050980393, 0.9490196, 0.9490196, 1)
-theme_override_fonts/font = ExtResource("4_wofar")
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"HeaderLargeBold"
 text = "EXPEDITION ENDED"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -195,9 +190,7 @@ theme_override_constants/separation = 15
 
 [node name="StatsTitle" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer" unique_id=741029]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.050980393, 0.9490196, 0.9490196, 1)
-theme_override_fonts/font = ExtResource("3_lm3tt")
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"HeaderLarge"
 text = "STATS"
 
 [node name="TimeLabel" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer" unique_id=329048]
@@ -238,9 +231,7 @@ theme_override_constants/separation = 15
 
 [node name="InventoryTitle" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer" unique_id=102938]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.050980393, 0.9490196, 0.9490196, 1)
-theme_override_fonts/font = ExtResource("3_lm3tt")
-theme_override_font_sizes/font_size = 24
+theme_type_variation = &"HeaderLarge"
 text = "RETRIEVED CARGO"
 
 [node name="List" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer" unique_id=1987123455 instance=ExtResource("3_reslist")]

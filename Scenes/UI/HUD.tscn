@@ -301,6 +301,7 @@ offset_right = 234.0
 offset_bottom = 145.0
 
 [node name="StarredSkillPanel" parent="HUD" unique_id=1541673406 instance=ExtResource("15_gcvgm")]
+custom_minimum_size = Vector2(0, 110)
 layout_mode = 1
 offset_bottom = 115.0
 

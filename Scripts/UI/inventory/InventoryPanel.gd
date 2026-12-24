@@ -139,16 +139,16 @@ func _refresh() -> void:
 		return
 
 	if GameManager.skill_tree_open:
-		_title.text = "Resources (spendable only)"
+		_title.text = "RESOURCES\n[spendable only]"
 		_capacity.hide()
 		_list.show_resources(GameManager.stored_resources, _spendable)
 	elif GameManager.expedition_started:
-		_title.text = "Resources (bag)"
-		_capacity.text = "%d / %d" % [GameManager.carried_total(), GameManager.get_max_player_resource()]
-		_capacity.show()
+		_title.text = "RESOURCES\n[bag]"
+		#_capacity.text = "%d / %d" % [GameManager.carried_total(), GameManager.get_max_player_resource()]
+		#_capacity.show()
 		_list.show_resources(GameManager.expedition_player_resources, _held)
 	else:
-		_title.text = "Resources (stored)"
+		_title.text = "RESOURCES\n[stored]"
 		_capacity.hide()
 		_list.show_resources(GameManager.stored_resources, _discovered)
 

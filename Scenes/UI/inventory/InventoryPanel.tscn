@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cw6u2dtceucpa"]
 
 [ext_resource type="Script" uid="uid://d0wuenu84q3vi" path="res://Scripts/UI/inventory/InventoryPanel.gd" id="1_4l517"]
-[ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="1_24myb"]
 [ext_resource type="Texture2D" uid="uid://f7045lqwy05n" path="res://Assets/UI/HUD/bagHUD.svg" id="2_1t0hq"]
 [ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="2_ilc0e"]
 [ext_resource type="PackedScene" uid="uid://dtydx2v6tt14k" path="res://Scenes/UI/inventory/ResourceList.tscn" id="3_4l517"]
@@ -41,7 +40,6 @@ offset_bottom = -110.0
 grow_horizontal = 0
 grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme = ExtResource("1_24myb")
 
 [node name="Margin" type="MarginContainer" parent="Panel" unique_id=1815004573]
 layout_mode = 2
@@ -53,13 +51,19 @@ theme_override_constants/margin_bottom = 16
 [node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=370603062]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/Margin/VBox" unique_id=1236827153]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Margin/VBox" unique_id=2099947144]
+layout_mode = 2
+theme_override_constants/margin_bottom = 15
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/MarginContainer" unique_id=1236827153]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"HeaderLarge"
 text = "Resourcerinos"
 
 [node name="Capacity" type="Label" parent="Panel/Margin/VBox" unique_id=375395858]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "12"
 

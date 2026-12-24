@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://bsouoomfrkjey"]
 
-[ext_resource type="Theme" uid="uid://cvjvny2ur7xve" path="res://Assets/UI/Themes/Crafting_theme.tres" id="1_w5t0q"]
 [ext_resource type="Script" uid="uid://csgnq5jrxf23t" path="res://Scripts/UI/inventory/ResourceSlot.gd" id="2_w5t0q"]
 [ext_resource type="Texture2D" uid="uid://dkrwk0exgfubs" path="res://addons/at-icons/node2d/at.svg" id="3_mo6oc"]
 
 [node name="ResourceSlot" type="PanelContainer" unique_id=802071946]
 custom_minimum_size = Vector2(64, 64)
-theme = ExtResource("1_w5t0q")
 theme_type_variation = &"SlotPanel"
 script = ExtResource("2_w5t0q")
 
@@ -25,8 +23,8 @@ stretch_mode = 5
 [node name="NegativeMargin" type="MarginContainer" parent="." unique_id=534675814]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = -4
-theme_override_constants/margin_bottom = -4
+theme_override_constants/margin_right = -3
+theme_override_constants/margin_bottom = -3
 
 [node name="Amount" type="Label" parent="NegativeMargin" unique_id=1845619408]
 unique_name_in_owner = true

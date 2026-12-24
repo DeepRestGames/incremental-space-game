@@ -27,22 +27,26 @@ theme_override_constants/margin_bottom = 10
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=730039300]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1006710577]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1468827729]
+layout_mode = 2
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1006710577]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="StarIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1775547819]
-custom_minimum_size = Vector2(44, 44)
+[node name="StarIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1775547819]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 texture = ExtResource("3_5gd4f")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1242171413]
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1242171413]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"HeaderLarge"
 theme_override_colors/font_color = Color(0.9490196, 0.8, 0.050980393, 1)
-theme_override_font_sizes/font_size = 24
 
 [node name="CostLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=571092669]
 unique_name_in_owner = true
