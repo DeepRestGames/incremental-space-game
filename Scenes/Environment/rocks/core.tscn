@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c6qwwmff8anwx" path="res://Scenes/Environment/rocks/breakable_template.tscn" id="1_7ho6v"]
 [ext_resource type="Script" uid="uid://cq1k63dpg13de" path="res://Scripts/Environment/DropEntry.gd" id="2_o5olw"]
 [ext_resource type="PackedScene" uid="uid://v7hflxub8sdt" path="res://Scenes/Resources/core_crystal.tscn" id="3_yndkr"]
+[ext_resource type="Script" uid="uid://b0k7xfwdqld7p" path="res://Scripts/Environment/core_light.gd" id="4_iblhm"]
 [ext_resource type="Texture2D" uid="uid://blkuu0km0qxuo" path="res://Assets/Sprites/environment/rocks/blue_diamond_rock.png" id="4_q3dg5"]
 [ext_resource type="Shader" uid="uid://b0avbbhfqmulx" path="res://Shaders/core.gdshader" id="4_sfupn"]
 [ext_resource type="Texture2D" uid="uid://bsnhljy1tngvp" path="res://Assets/Sprites/particles/chipGlow.png" id="6_iblhm"]
@@ -11,6 +12,18 @@
 script = ExtResource("2_o5olw")
 scene = ExtResource("3_yndkr")
 metadata/_custom_type_script = "uid://cq1k63dpg13de"
+
+[sub_resource type="Gradient" id="Gradient_d5qys"]
+offsets = PackedFloat32Array(0, 0.2535971, 0.5233813, 0.77517986, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8572954, 0.8572954, 0.8572954, 0.8572954, 0.7413223, 0.7413223, 0.7413223, 0.7413223, 0.36109155, 0.36109155, 0.36109155, 0.36109155, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yndkr"]
+gradient = SubResource("Gradient_d5qys")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f58rn"]
 shader = ExtResource("4_sfupn")
@@ -51,7 +64,16 @@ can_open_hole = false
 particle_modulate = Color(1.331864, 0.9453824, 0.8586213, 1)
 drops = Array[ExtResource("2_o5olw")]([SubResource("Resource_dit80")])
 
-[node name="CanvasGroup" parent="." index="0" unique_id=1566489641]
+[node name="Light" type="PointLight2D" parent="." index="0" unique_id=2008786]
+unique_name_in_owner = true
+position = Vector2(-3.0517578e-05, -179.99998)
+rotation = 1.5708
+scale = Vector2(4.3726263, 4.3726263)
+texture = SubResource("GradientTexture2D_yndkr")
+texture_scale = 2.0
+script = ExtResource("4_iblhm")
+
+[node name="CanvasGroup" parent="." index="1" unique_id=1566489641]
 scale = Vector2(4.3726263, 4.3726263)
 
 [node name="Sprite2D" parent="CanvasGroup" index="0" unique_id=699384529]
@@ -73,7 +95,7 @@ position = Vector2(1.9073486e-06, -100.83795)
 rotation = 2.0600905
 scale = Vector2(0.975, 0.975)
 
-[node name="Area2D" parent="." index="1" unique_id=127977022]
+[node name="Area2D" parent="." index="2" unique_id=127977022]
 visible = false
 scale = Vector2(3.4981012, 3.4981012)
 
@@ -81,7 +103,7 @@ scale = Vector2(3.4981012, 3.4981012)
 position = Vector2(-9.049726e-12, -85.12399)
 polygon = PackedVector2Array(63.750008, -150, 126.250015, -88.75001, 143.75002, 21.250004, 66.25001, 105.000015, -63.750008, 101.250015, -127.500015, 37.500008, -141.25002, -32.5, -96.25001, -125.00001, -15.000002, -167.5)
 
-[node name="CollisionWalk" parent="." index="2" unique_id=1774859622]
+[node name="CollisionWalk" parent="." index="3" unique_id=1774859622]
 visible = false
 position = Vector2(-14, -152.00002)
 scale = Vector2(4.3726263, 4.3726263)
