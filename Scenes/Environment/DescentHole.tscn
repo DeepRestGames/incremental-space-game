@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://gt08nd13x8uw" path="res://Scripts/Environment/DescentHole.gd" id="1_ilafu"]
 [ext_resource type="Texture2D" uid="uid://do3i6berkukf1" path="res://Assets/Sprites/environment/bastet_hole.png" id="2_ilafu"]
 [ext_resource type="AudioStream" uid="uid://dl4ucdlqbrdlu" path="res://Assets/Audio/SFX/Secret.wav" id="3_b3skr"]
+[ext_resource type="Texture2D" uid="uid://drogjm3uvn13b" path="res://Assets/UI/HUD/descent_hole_icon.svg" id="4_cmcch"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_elr2n"]
 radius = 160.0
@@ -38,3 +39,8 @@ collision_layer = 4
 position = Vector2(0, 20)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="DescentHoleIcon" type="Sprite2D" parent="." unique_id=294310171]
+modulate = Color(0.050980393, 0.9490196, 0.9490196, 1)
+position = Vector2(0, -14)
+texture = ExtResource("4_cmcch")

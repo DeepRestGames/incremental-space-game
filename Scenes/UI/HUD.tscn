@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://qe84tw2v6xbm" path="res://Scripts/UI/HUD/ResourceCounter.gd" id="2_xaom8"]
 [ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="3_k3th7"]
 [ext_resource type="PackedScene" uid="uid://d3ixveovn637y" path="res://Scenes/UI/PauseMenu.tscn" id="3_pausemenu"]
-[ext_resource type="Texture2D" uid="uid://f7045lqwy05n" path="res://Assets/UI/HUD/bagHUD.svg" id="5_55bpt"]
 [ext_resource type="PackedScene" uid="uid://cx4f5wal3t4pa" path="res://Scenes/UI/elements/ConfirmationPopup.tscn" id="5_confirmationpopup"]
 [ext_resource type="Script" uid="uid://dr7vi4ci7k7vu" path="res://Scripts/UI/HUD/BombCounter.gd" id="6_bombcounter"]
 [ext_resource type="Resource" uid="uid://2q7gnpjkf8pp" path="res://GameResources/Currencies/white_chip.tres" id="7_55bpt"]
@@ -26,11 +25,13 @@
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
 [ext_resource type="Texture2D" uid="uid://de0o140g75nna" path="res://Assets/UI/input prompts/input_prompt_rmb.png" id="22_dlptc"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
+[ext_resource type="Texture2D" uid="uid://cpo3mdnm5heya" path="res://Assets/UI/HUD/bomb_outline.svg" id="24_iub3o"]
 [ext_resource type="Texture2D" uid="uid://ssav0ckfm7xd" path="res://Assets/UI/input prompts/input_prompt_tab.png" id="25_cg6gh"]
-[ext_resource type="Texture2D" uid="uid://i8webf3ed8si" path="res://Assets/UI/HUD/miniBombsHUD.svg" id="25_gcvgm"]
 [ext_resource type="Shader" uid="uid://clbrdlc0bvrcv" path="res://Shaders/antimodulate.gdshader" id="25_iub3o"]
 [ext_resource type="Script" uid="uid://bik57id6e7ydg" path="res://Scripts/UI/HUD/DescentProgressBar.gd" id="26_5h4o4"]
+[ext_resource type="Texture2D" uid="uid://dk65seix8u2cr" path="res://Assets/UI/HUD/bag_outline.svg" id="27_eedsi"]
 [ext_resource type="Script" uid="uid://dle1o2nlnmwjs" path="res://Scripts/UI/misc/TutorialHints.gd" id="28_gcvgm"]
+[ext_resource type="Texture2D" uid="uid://drogjm3uvn13b" path="res://Assets/UI/HUD/descent_hole_icon.svg" id="32_u1rxn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cg6gh"]
 shader = ExtResource("25_iub3o")
@@ -384,7 +385,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
 size_flags_vertical = 4
-texture = ExtResource("25_gcvgm")
+texture = ExtResource("24_iub3o")
 expand_mode = 5
 stretch_mode = 5
 
@@ -422,7 +423,7 @@ layout_mode = 2
 [node name="BagIcon" type="TextureRect" parent="ExpeditionResources/MarginContainerBag/ResourcesCounter/GridBag" unique_id=600638154]
 custom_minimum_size = Vector2(35, 35)
 layout_mode = 2
-texture = ExtResource("5_55bpt")
+texture = ExtResource("27_eedsi")
 expand_mode = 5
 stretch_mode = 5
 
@@ -470,10 +471,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -452.0
-offset_top = -58.005005
-offset_right = 452.0
-offset_bottom = -18.005005
+offset_left = -302.0
+offset_top = -56.0
+offset_right = 302.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("26_5h4o4")
@@ -485,16 +486,27 @@ horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DescentProgressBar" unique_id=1676106263]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
 
 [node name="Bar" type="ProgressBar" parent="DescentProgressBar/HBoxContainer" unique_id=774427813]
-custom_minimum_size = Vector2(450, 11)
+custom_minimum_size = Vector2(300, 11)
 layout_mode = 2
 theme_type_variation = &"DescentBar"
 fill_mode = 1
 show_percentage = false
 
 [node name="Bar2" type="ProgressBar" parent="DescentProgressBar/HBoxContainer" unique_id=844198381]
-custom_minimum_size = Vector2(450, 11)
+custom_minimum_size = Vector2(300, 11)
 layout_mode = 2
 theme_type_variation = &"DescentBar"
 show_percentage = false
+
+[node name="Icon" type="TextureRect" parent="DescentProgressBar" unique_id=1681856526]
+visible = false
+modulate = Color(0.050980393, 0.9490196, 0.9490196, 1)
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+texture = ExtResource("32_u1rxn")
+expand_mode = 1
+stretch_mode = 5

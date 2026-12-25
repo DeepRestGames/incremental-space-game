@@ -8,8 +8,6 @@ const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
 const COLOR_LOW: Color = Color(0.949, 0.8, 0.051, 1.0)
 const COLOR_CRITICAL: Color = Color(0.933, 0.169, 0.345, 1.0)
 
-
-
 ## Higher = snappier. ~4.0 settles in about 1s.
 @export var fade_rate: float = 4.0
 ## Optional key badge ([TAB], [RMB]...) that follows this counter's color.

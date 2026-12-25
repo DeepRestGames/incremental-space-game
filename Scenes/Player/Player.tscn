@@ -29,12 +29,12 @@
 [ext_resource type="AudioStream" uid="uid://cclila0mwxdt4" path="res://Assets/Audio/SFX/Drilling2.wav" id="16_6tu5v"]
 [ext_resource type="Script" uid="uid://o5k2rh0cycxt" path="res://Scripts/Player/BombAimIndicator.gd" id="28_wwmao"]
 
-[sub_resource type="Gradient" id="Gradient_d5qys"]
+[sub_resource type="Gradient" id="Gradient_wwmao"]
 offsets = PackedFloat32Array(0, 0.2535971, 0.5233813, 0.77517986, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.8572954, 0.8572954, 0.8572954, 0.8572954, 0.7413223, 0.7413223, 0.7413223, 0.7413223, 0.36109155, 0.36109155, 0.36109155, 0.36109155, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hjp0y"]
-gradient = SubResource("Gradient_d5qys")
+gradient = SubResource("Gradient_wwmao")
 width = 512
 height = 512
 fill = 1

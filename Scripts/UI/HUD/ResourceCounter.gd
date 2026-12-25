@@ -10,6 +10,9 @@ extends HudCounter
 ## is one MoneyCounter node per resource you want on screen - that script
 ## already takes a ResourceType, so it needs no new code, only new nodes.
 
+## EF: for now I am just showing the icon and keyhint without number - 
+## as a reminder for the player to open the inventory with tab
+
 @onready var value: Label = $GridBag/Value
 
 func _ready() -> void:
