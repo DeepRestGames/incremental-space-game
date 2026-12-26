@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dtydx2v6tt14k" path="res://Scenes/UI/inventory/ResourceList.tscn" id="3_reslist"]
 [ext_resource type="Texture2D" uid="uid://bnfqoeeva7jpy" path="res://Assets/UI/HeaderGlowRed.png" id="4_fykly"]
 [ext_resource type="Texture2D" uid="uid://bff8vsousa43m" path="res://Assets/UI/HeaderGlowBlue.png" id="6_8uwvl"]
+[ext_resource type="Texture2D" uid="uid://7h5snrnsopfi" path="res://Assets/UI/skill tree/CircleFull.svg" id="6_b8cbb"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
 color = Color(0.93, 0.1674, 0.34533986, 0.49803922)
@@ -27,7 +28,7 @@ time_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/Mar
 destroyed_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DestroyedLabel")
 depth_label = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/DepthLabel")
 resource_list = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/InventoryContainer/List")
-planet_progress_bar = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/PlanetProgressBar")
+planet_progress_bar = NodePath("VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/VBoxContainer/PlanetProgressBar")
 
 [node name="BackgroundDim" type="ColorRect" parent="." unique_id=89237645]
 layout_mode = 1
@@ -208,16 +209,36 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Max Depth: X"
 
-[node name="PlanetProgressBar" type="HBoxContainer" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer" unique_id=335074279]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer" unique_id=111794418]
+propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/separation = 6
 
-[node name="SegmentTemplate" type="ProgressBar" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/StatsContainer/PlanetProgressBar" unique_id=857169387]
-custom_minimum_size = Vector2(0, 16)
+[node name="DepthTitle" type="Label" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/VBoxContainer" unique_id=138122782]
 layout_mode = 2
-size_flags_horizontal = 3
+theme_type_variation = &"HeaderLarge"
+text = "DEPTH"
+
+[node name="PlanetProgressBar" type="VBoxContainer" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/VBoxContainer" unique_id=598068253]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="SegmentTemplate" type="ProgressBar" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/VBoxContainer/PlanetProgressBar" unique_id=857169387]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+offset_transform_enabled = true
 theme_type_variation = &"ProcessorBar"
+fill_mode = 2
 show_percentage = false
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer/VBoxContainer" unique_id=873729907]
+modulate = Color(0.050980393, 0.9490196, 0.9490196, 1)
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+texture = ExtResource("6_b8cbb")
+expand_mode = 5
+stretch_mode = 5
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/MainPanel/MarginContainer/VBoxContainer/MarginContainerBody/ColumnsContainer" unique_id=5610293]
 visible = false

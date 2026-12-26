@@ -12,7 +12,7 @@ extends Control
 @export var destroyed_label: Label
 @export var depth_label: Label
 @export var resource_list: ResourceList
-@export var planet_progress_bar: HBoxContainer
+@export var planet_progress_bar: VBoxContainer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
