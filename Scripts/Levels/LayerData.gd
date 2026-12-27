@@ -19,5 +19,7 @@ func get_effective_weights() -> Dictionary:
 		var w := e.weight
 		if e.weight_stat != "":
 			w = SkillModifiers.get_modified_stat(e.weight_stat, w)
+			if not BaseValuesDB.BASE_VALUES.has(e.weight_stat):
+				push_warning("LayerData: unknown weight_stat '%s' in %s" % [e.weight_stat, resource_path.get_file()])
 		out[e.scene] = maxf(w, 0.0)
 	return out

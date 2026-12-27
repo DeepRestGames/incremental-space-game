@@ -1,7 +1,7 @@
 class_name LevelPreview
 
-## Everything the level select shows about a planet, read from the planet scene
-## itself. Instancing a planet isn't free, so each one is read once and cached;
+## Everything the level select shows about a planet, read from its LayerData files,
+## so the planet scene is never loaded here. Each layer is read once and cached;
 ## call clear_cache() when something that changes the numbers happens (skills).
 
 static var _cache: Dictionary = {}
@@ -20,28 +20,18 @@ static func read(level: LevelData, depth: int = 0) -> Dictionary:
 	if _cache.has(key):
 		return _cache[key]
 	var info := {"rocks": [], "conditions": [], "oxygen_multiplier": 1.0}
-	var path := level.get_scene_path_at(depth)
-	# "" = this planet has no such layer: return the empty info instead of crashing.
-	if level.is_playable() and path != "":
-		# Instanced but never added to the tree: _ready() doesn't run, so the
-		# planet generates nothing - we only read its configuration.
-		var planet: Node = load(path).instantiate()
-		info["rocks"] = _read_rocks(planet)
-		var mods := LevelModifiers.of(planet)
-		if mods:
-			info["conditions"] = mods.get_conditions()
-			info["oxygen_multiplier"] = mods.get_oxygen_drain_multiplier()
-		planet.free()
+	# No file for this depth: return the empty info instead of crashing.
+	if depth < level.data_paths.size():
+		var data: LayerData = load(level.data_paths[depth])
+		info["rocks"] = _read_rocks(data.get_effective_weights())
+		info["conditions"] = data.conditions
+		info["oxygen_multiplier"] = data.drain_rate_multiplier
 	_cache[key] = info
 	return info
 
 
-static func _read_rocks(planet: Node) -> Array:
+static func _read_rocks(weights: Dictionary) -> Array:
 	var rocks: Array = []
-	var gen = planet.get_node_or_null("Objects/MapCoordinateGenerator")
-	if gen == null:
-		return rocks
-	var weights: Dictionary = gen.get_effective_weights()
 	var total := 0.0
 	for scene in weights:
 		total += weights[scene]

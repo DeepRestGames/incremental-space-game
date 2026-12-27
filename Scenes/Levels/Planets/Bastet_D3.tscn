@@ -4,8 +4,6 @@
 [ext_resource type="Resource" uid="uid://b6ald31rai7y7" path="res://GameResources/Levels/Layers/bastet_d3.tres" id="2_4ox4l"]
 [ext_resource type="Shader" uid="uid://bba03aoftrdpw" path="res://Shaders/blend_mode_overlay.gdshader" id="2_ostby"]
 [ext_resource type="Texture2D" uid="uid://brkolo5onk4f5" path="res://Assets/Sprites/environment/backgrounds/textures/moon_04_ao_1k.jpg" id="3_hva7s"]
-[ext_resource type="PackedScene" uid="uid://b2r3xsabb4fq" path="res://Scenes/Environment/rocks/core.tscn" id="4_oq74x"]
-[ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="4_r5ndr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jle1m"]
 shader = ExtResource("2_ostby")
@@ -23,11 +21,6 @@ adjustment_enabled = true
 adjustment_brightness = 0.85
 adjustment_contrast = 1.15
 adjustment_saturation = 1.15
-
-[sub_resource type="Resource" id="Resource_5714e"]
-script = ExtResource("4_r5ndr")
-scene = ExtResource("4_oq74x")
-metadata/_custom_type_script = "uid://b403aot4lk3oo"
 
 [node name="BastetD3" unique_id=705757094 instance=ExtResource("1_upaxc")]
 data = ExtResource("2_4ox4l")
@@ -61,9 +54,6 @@ max_spawn_count = 0
 center_safe_radius = 1200.0
 min_near_spawn_count = 1
 near_spawn_radius = 1500.0
-
-[node name="SpawnDistribution" parent="Objects/MapCoordinateGenerator" index="0" unique_id=987654321]
-entries = Array[ExtResource("4_r5ndr")]([SubResource("Resource_5714e")])
 
 [node name="Modifiers" parent="Objects" parent_id_path=PackedInt32Array(1539187237) index="6" unique_id=1092594344]
 ambient_color = Color(0.5, 0.5, 0.5, 1)

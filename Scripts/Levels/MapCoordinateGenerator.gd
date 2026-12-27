@@ -26,32 +26,8 @@ extends Node
 @export var near_spawn_radius: float = 750.0
 #endregion
 
-## The planet's own entries if it has any, otherwise the in-code fallback that
-## BaseLevel fills in for planets left empty in the editor.
-func _dist_node() -> SpawnDistribution:
-	var node := get_node_or_null("SpawnDistribution") as SpawnDistribution
-	return node if node and not node.entries.is_empty() else null
-
-
-var spawn_distribution: Dictionary:
-	get:
-		var node := _dist_node()
-		return node.spawn_distribution if node else _spawn_distribution_fallback
-	set(value):
-		_spawn_distribution_fallback = value
-
-## Set by BaseLevel. 
+## The rocks to spawn. Set by BaseLevel, from the planet scene.
 var data: LayerData
-
-func get_effective_weights() -> Dictionary:
-	if data:
-		return data.get_effective_weights()
-	# Empty = still use the old SpawnDistribution node.
-	else:
-		var node := _dist_node()
-		return node.get_effective_weights() if node else _spawn_distribution_fallback
-
-var _spawn_distribution_fallback: Dictionary = {}
 
 # Cached weight distribution data
 var _total_weight: float = 0.0
@@ -64,8 +40,8 @@ func generate_sync() -> Array[Dictionary]:
 	var results: Array[Dictionary] = []
 	var accepted_positions: Array[Vector2] = []
 
-	if spawn_distribution.is_empty():
-		push_error("MapCoordinateGenerator: Spawning distribution is empty. Cannot generate coordinates.")
+	if data == null or data.entries.is_empty():
+		push_error("MapCoordinateGenerator: no rocks to spawn. Set Data on the root of the planet scene.")
 		return results
 
 	var target_count := randi_range(min_spawn_count, max_spawn_count)
@@ -182,7 +158,7 @@ func _prepare_weight_distribution() -> void:
 	_cumulative_weights.clear()
 	_scenes_pool.clear()
 
-	var weights := get_effective_weights()
+	var weights := data.get_effective_weights()
 	for scene in weights:
 		if scene is PackedScene:
 			var weight: float = weights[scene]
@@ -250,7 +226,7 @@ func _get_highest_weight_scene() -> PackedScene:
 	# e.g. rock prefab
 	var highest_weight_scene: PackedScene = null
 	var highest_weight := 0.0
-	var spawn_weights := get_effective_weights()
+	var spawn_weights := data.get_effective_weights()
 	for scene in spawn_weights:
 		var weight: float = spawn_weights[scene]
 		if scene is PackedScene and weight > highest_weight:

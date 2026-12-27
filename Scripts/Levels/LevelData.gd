@@ -18,6 +18,10 @@ extends Resource
 ## Each one is a scene that inherits BaseLevel, exactly like the surface.
 @export_file("*.tscn") var layer_paths: Array[String] = []
 
+## Rocks and hazards, one LayerData file per depth: 0 = surface, 1 = first layer below, ...
+## Paths for the same reason as scene_path.
+@export_file("*.tres") var data_paths: Array[String] = []
+
 ## Scene for a depth: 0 = surface, 1 = first layer below, ...
 ## Empty string if the planet doesn't go that deep.
 func get_scene_path_at(depth: int) -> String:

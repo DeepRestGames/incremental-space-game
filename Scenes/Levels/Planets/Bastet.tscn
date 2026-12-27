@@ -4,9 +4,6 @@
 [ext_resource type="Resource" uid="uid://b8wwrrgikwj1g" path="res://GameResources/Levels/Layers/bastet_surface.tres" id="2_7ycos"]
 [ext_resource type="Shader" uid="uid://bba03aoftrdpw" path="res://Shaders/blend_mode_overlay.gdshader" id="2_sptsf"]
 [ext_resource type="Texture2D" uid="uid://brkolo5onk4f5" path="res://Assets/Sprites/environment/backgrounds/textures/moon_04_ao_1k.jpg" id="2_u80cw"]
-[ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="4_1p6vp"]
-[ext_resource type="PackedScene" uid="uid://tpsnqnen1s5g" path="res://Scenes/Environment/rocks/white_triangle_rock_small.tscn" id="4_7ycos"]
-[ext_resource type="PackedScene" uid="uid://0itrhjtld40u" path="res://Scenes/Environment/rocks/white_triangle_rock_medium.tscn" id="5_1p6vp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d3for"]
 shader = ExtResource("2_sptsf")
@@ -23,19 +20,6 @@ glow_strength = 1.66
 adjustment_enabled = true
 adjustment_brightness = 1.15
 adjustment_contrast = 1.08
-
-[sub_resource type="Resource" id="Resource_1egrp"]
-script = ExtResource("4_1p6vp")
-scene = ExtResource("4_7ycos")
-weight = 16.0
-weight_stat = "bastet_common_weight"
-metadata/_custom_type_script = "uid://b403aot4lk3oo"
-
-[sub_resource type="Resource" id="Resource_svvui"]
-script = ExtResource("4_1p6vp")
-scene = ExtResource("5_1p6vp")
-weight = 2.0
-metadata/_custom_type_script = "uid://b403aot4lk3oo"
 
 [node name="Bastet" unique_id=119943232 instance=ExtResource("1_sptsf")]
 data = ExtResource("2_7ycos")
@@ -69,9 +53,6 @@ ship_modulate = Color(0.73149997, 0.85895836, 0.95, 1)
 min_distance = 150.0
 min_spawn_count = 50
 max_spawn_count = 100
-
-[node name="SpawnDistribution" parent="Objects/MapCoordinateGenerator" index="0" unique_id=987654321]
-entries = Array[ExtResource("4_1p6vp")]([SubResource("Resource_1egrp"), SubResource("Resource_svvui")])
 
 [node name="DepthTracker" parent="Objects" parent_id_path=PackedInt32Array(1539187237) index="7" unique_id=1775806529]
 hp_to_open = 301

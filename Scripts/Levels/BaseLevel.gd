@@ -16,13 +16,14 @@ func _ready() -> void:
 	var random_offset: float = randf_range(-2000, 0)
 	seamless_background.offset = Vector2(random_offset, random_offset)
 		
-	#ba Gather dynamic positions of central structures as spawning exclusion zones
+	# Gather dynamic positions of central structures as spawning exclusion zones
 	var exclusions: Array[Vector2] = []
 	for node_name in ["ExpeditionShip"]:
 		var structure := objects.get_node_or_null(node_name) as Node2D
 		if structure:
 			exclusions.append(structure.position)
 	coordinate_generator.custom_exclusion_points = exclusions
+	coordinate_generator.data = data
 
 	spawn_level_objects()
 

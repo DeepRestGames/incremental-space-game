@@ -10,4 +10,5 @@ display_name = "Yam"
 unlock_skill = "new_destination_yam"
 scene_path = "uid://co522yyv0i0v3"
 planet_texture = ExtResource("1_7jk10")
+data_paths = Array[String](["uid://b6bckrifwjv6v"])
 metadata/_custom_type_script = "uid://bh6djmbsvu7qw"

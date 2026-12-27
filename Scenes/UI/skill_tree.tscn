@@ -996,7 +996,6 @@ dialog_autowrap = true
 [node name="SlitAnimation" type="Node" parent="." unique_id=1491775532]
 unique_name_in_owner = true
 script = ExtResource("32_wu4in")
-anim_time = 0.16
 metadata/_custom_type_script = "uid://dy2yimolbx7ak"
 
 [connection signal="pressed" from="CloseButton" to="." method="close"]

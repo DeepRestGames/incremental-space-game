@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bcvxlujlsdn7w" path="res://Scenes/Player/Player.tscn" id="3_wpc3r"]
 [ext_resource type="PackedScene" uid="uid://ccmhp41okc8g0" path="res://Scenes/HUB/ExpeditionShip/ExpeditionShip.tscn" id="5_ship"]
 [ext_resource type="Script" uid="uid://bgj4pxkk5025l" path="res://Scripts/Levels/MapCoordinateGenerator.gd" id="9_generator"]
-[ext_resource type="Script" uid="uid://da20efwitnu52" path="res://Scripts/Levels/SpawnDistribution.gd" id="12_distribution"]
 [ext_resource type="Script" uid="uid://bdrwtnq1palho" path="res://Scripts/Levels/DepthTracker.gd" id="12_ngssm"]
 [ext_resource type="Script" uid="uid://m824l3abeisw" path="res://Scripts/Levels/Modifiers/LevelModifiers.gd" id="13_modifiers"]
 
@@ -48,9 +47,6 @@ min_spawn_count = 120
 max_spawn_count = 200
 num_seeds = 12
 cluster_spread = 280.0
-
-[node name="SpawnDistribution" type="Node" parent="Objects/MapCoordinateGenerator" unique_id=987654321]
-script = ExtResource("12_distribution")
 
 [node name="Modifiers" type="Node" parent="Objects" unique_id=1092594344]
 script = ExtResource("13_modifiers")
