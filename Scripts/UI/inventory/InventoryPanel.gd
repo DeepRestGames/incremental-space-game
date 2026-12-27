@@ -120,10 +120,13 @@ func _play(opening: bool) -> void:
 func _on_ui_state_changed() -> void:
 	if not is_inside_tree():
 		return
-	# Skill tree opened → auto-open spendable inventory alongside it.
-	if GameManager.skill_tree_open and not GameManager.inventory_open and not _over_skill_tree:
-		_open()
-		return
+	# Skill tree opened → show the spendable inventory alongside it.
+	if GameManager.skill_tree_open and not _over_skill_tree:
+		if not GameManager.inventory_open:
+			_open()
+			return
+		# Bag already open: it now belongs to the tree, so ESC closes both together.
+		_over_skill_tree = true
 	_refresh()
 	if not GameManager.skill_tree_open:
 		_over_skill_tree = false
