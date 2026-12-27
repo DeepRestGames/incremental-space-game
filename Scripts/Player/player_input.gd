@@ -52,7 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		
 func update_stats() -> void:
-	drill_cooldown = 0.5 ** (SkillModifiers.get_drill_attack_speed() - 1)
+	drill_cooldown = 1.0 / SkillModifiers.get_drill_attack_speed()
 	var mining_reticle_new_rotation_speed: float
 	mining_reticle_new_rotation_speed = mining_reticle_base_rotation_speed * SkillModifiers.get_drill_attack_speed()
 	mining_reticle_material.set_shader_parameter("circle_rotation_speed", mining_reticle_new_rotation_speed)
