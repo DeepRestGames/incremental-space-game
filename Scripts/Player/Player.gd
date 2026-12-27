@@ -63,9 +63,6 @@ func _ready() -> void:
 		player_camera.limit_top = -1200
 		player_camera.limit_bottom = 1100
 
-	# Input signals
-	EventBus.player_movement.connect(update_movement_direction)
-
 	# Refresh cached stats whenever a skill is bought, refunded or reset
 	EventBus.stats_changed.connect(update_stats)
 
@@ -137,10 +134,6 @@ func apply_carry_state(state: Dictionary) -> void:
 	EventBus.update_bomb_HUD.emit(current_bombs, max_bombs)
 
 
-func update_movement_direction(new_movement_direction: Vector2) -> void:
-	movement_direction = new_movement_direction
-
-
 func _process(delta: float) -> void:
 	if currentInvincibilityCooldown > 0:
 		currentInvincibilityCooldown -= delta
@@ -181,6 +174,9 @@ func _physics_process(_delta: float) -> void:
 	if is_drilling():
 		speed_multiplier = mining_speed_multiplier
 
+	# Read every frame, not from a signal: a key released during a pause is never missed.
+	movement_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	
 	velocity = movement_direction * (movement_speed * speed_multiplier)
 	move_and_slide()
 
