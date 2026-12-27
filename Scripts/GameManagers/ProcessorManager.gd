@@ -27,11 +27,24 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in MAX_SLOTS:
 		slots.append(Slot.new())
+	EventBus.stats_changed.connect(_empty_locked_slots)
+
+
+## Rows the player can use right now.
+func unlocked_slots() -> int:
+	return mini(SkillModifiers.get_processor_slots(), MAX_SLOTS)
+
+
+## A refunded row disappears from the panel: stop it and hand over its output first.
+func _empty_locked_slots() -> void:
+	for i in range(unlocked_slots(), MAX_SLOTS):
+		if slots[i].recipe:
+			clear_slot(i)
+		collect(i)
 
 
 func _process(delta: float) -> void:
-	var unlocked: int = mini(SkillModifiers.get_processor_slots(), MAX_SLOTS)
-	for i in unlocked:
+	for i in unlocked_slots():
 		_tick_slot(slots[i], delta)
 
 
@@ -124,8 +137,7 @@ func has_enough_input(slot_idx: int) -> bool:
 
 ## True while at least one unlocked row is actually converting (its bar is moving).
 func is_working() -> bool:
-	var unlocked: int = mini(SkillModifiers.get_processor_slots(), MAX_SLOTS)
-	for i in unlocked:
+	for i in unlocked_slots():
 		if has_enough_input(i):
 			return true
 	return false

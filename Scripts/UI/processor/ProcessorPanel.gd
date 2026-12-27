@@ -67,7 +67,7 @@ func _gui_input(event: InputEvent) -> void:
 func refresh() -> void:
 	if not visible:
 		return
-	var unlocked: int = mini(SkillModifiers.get_processor_slots(), ProcessorManager.MAX_SLOTS)
+	var unlocked: int = ProcessorManager.unlocked_slots()
 	for i in _rows.size():
 		_rows[i].visible = i < unlocked
 		if _rows[i].visible:
