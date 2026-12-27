@@ -184,4 +184,6 @@ visible = false
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=306583510]
 environment = SubResource("Environment_8haom")
 
+[connection signal="body_entered" from="Objects/ExpeditionShip" to="CanvasLayer/LevelSelectScreen" method="open" unbinds=1]
+[connection signal="body_entered" from="Objects/SkillTreeTerminal" to="CanvasLayer/SkillTree" method="open" unbinds=1]
 [connection signal="body_entered" from="Objects/Shop" to="CanvasLayer/ProcessorPanel" method="open" unbinds=1]

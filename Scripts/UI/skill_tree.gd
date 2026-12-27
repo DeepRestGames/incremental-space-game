@@ -29,6 +29,7 @@ const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
 const COLOR_LOCKED: Color = Color(0.18, 0.35, 0.61, 1.0)
 const COLOR_DARK: Color = Color(0.08, 0.16, 0.28, 1.0)
 
+@onready var _slit: SlitAnimation = %SlitAnimation
 @onready var refund_warning: ConfirmationDialog = $RefundWarning
 ## The refund waiting for the player's answer.
 var _pending_refund: Callable
@@ -69,9 +70,9 @@ func _draw() -> void:
 		# Per poterlo vedere nell'editor (dato che ha tool), altrimenti c'è la fog mentre editi
 		if not Engine.is_editor_hint() and child.is_fogged():
 			continue  # the line belongs to the hidden end
-		var start_pos = (child.global_position - global_position) + child.size * zoom / 2.0
-		var end_pos = (child.parent_node.global_position - global_position) + child.parent_node.size * zoom / 2.0
-
+				# TreeView's own transform (pan + zoom), so the fold animation can't distort the lines.
+		var start_pos = tree_view.get_transform() * (child.position + child.size / 2.0)
+		var end_pos = tree_view.get_transform() * (child.parent_node.position + child.parent_node.size / 2.0)
 		var line_color: Color = COLOR_LOCKED  # Unreachable node
 
 		if not Engine.is_editor_hint():
@@ -149,7 +150,6 @@ func is_node_fully_upgraded(node: SkillNode) -> bool:
 
 func open() -> void:
 	show()
-	GameManager.game_paused = true
 	GameManager.skill_tree_open = true
 	clear_skill_info()
 	_cache_content_rect()
@@ -157,6 +157,7 @@ func open() -> void:
 		reset_view()
 		_view_initialized = true
 	_clamp_view()
+	_slit.open()
 
 ## Puts the tree back to its authored position and scale.
 func reset_view() -> void:
@@ -184,8 +185,8 @@ func _on_refund_warning_confirmed() -> void:
 
 func close() -> void:
 	_dragging = false  # ESC can close the tree mid-drag
-	hide()
-	GameManager.game_paused = false
+	refund_warning.hide()  # a dialog is its own window: it would stay up without the tree
+	_slit.close()  # its `closed` signal hides the tree once it's folded
 	GameManager.skill_tree_open = false
 
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://5c3751t48a6v"]
 
 [ext_resource type="PackedScene" uid="uid://cl1025m5bhlxa" path="res://Scenes/Levels/Planets/BaseLevel.tscn" id="1_sptsf"]
+[ext_resource type="Resource" uid="uid://b8wwrrgikwj1g" path="res://GameResources/Levels/Layers/bastet_surface.tres" id="2_7ycos"]
 [ext_resource type="Shader" uid="uid://bba03aoftrdpw" path="res://Shaders/blend_mode_overlay.gdshader" id="2_sptsf"]
 [ext_resource type="Texture2D" uid="uid://brkolo5onk4f5" path="res://Assets/Sprites/environment/backgrounds/textures/moon_04_ao_1k.jpg" id="2_u80cw"]
 [ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="4_1p6vp"]
@@ -37,6 +38,7 @@ weight = 2.0
 metadata/_custom_type_script = "uid://b403aot4lk3oo"
 
 [node name="Bastet" unique_id=119943232 instance=ExtResource("1_sptsf")]
+data = ExtResource("2_7ycos")
 
 [node name="Parallax2D" parent="Background" parent_id_path=PackedInt32Array(1409712605) index="0" unique_id=1285738294]
 scale = Vector2(0.7, 0.7)

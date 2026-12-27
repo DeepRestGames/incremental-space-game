@@ -4,6 +4,7 @@ extends Node2D
 ## Base Level class that handles common environment elements
 ## and dynamic spawning using the MapCoordinateGenerator.
 
+@export var data: LayerData ## Rocks and hazards of this layer.
 @onready var objects: Node2D = $Objects
 @onready var coordinate_generator: MapCoordinateGenerator = $Objects/MapCoordinateGenerator
 @onready var seamless_background: Sprite2D = %SeamlessBackground

@@ -40,10 +40,16 @@ var spawn_distribution: Dictionary:
 	set(value):
 		_spawn_distribution_fallback = value
 
+## Set by BaseLevel. 
+var data: LayerData
 
 func get_effective_weights() -> Dictionary:
-	var node := _dist_node()
-	return node.get_effective_weights() if node else _spawn_distribution_fallback
+	if data:
+		return data.get_effective_weights()
+	# Empty = still use the old SpawnDistribution node.
+	else:
+		var node := _dist_node()
+		return node.get_effective_weights() if node else _spawn_distribution_fallback
 
 var _spawn_distribution_fallback: Dictionary = {}
 

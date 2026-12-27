@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LayerData" format=3 uid="uid://b6ald31rai7y7"]
+
+[ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://bjlifn73gqxvr" path="res://Scripts/Levels/LayerData.gd" id="2_layer"]
+[ext_resource type="PackedScene" uid="uid://b2r3xsabb4fq" path="res://Scenes/Environment/rocks/core.tscn" id="3_core"]
+
+[sub_resource type="Resource" id="Resource_core"]
+script = ExtResource("1_entry")
+scene = ExtResource("3_core")
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[resource]
+script = ExtResource("2_layer")
+entries = Array[ExtResource("1_entry")]([SubResource("Resource_core")])
+metadata/_custom_type_script = "uid://bjlifn73gqxvr"

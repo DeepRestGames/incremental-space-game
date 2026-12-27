@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="13_jnlql"]
 [ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="14_y8hyh"]
 [ext_resource type="StyleBox" uid="uid://ct2sjcsjnlfc0" path="res://Scripts/UI/elements/box_texture_yellow.tres" id="15_6jkvd"]
+[ext_resource type="Script" uid="uid://dy2yimolbx7ak" path="res://Scripts/UI/elements/SlitAnimation.gd" id="16_slit"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6pfwv"]
 shader = ExtResource("12_x28l6")
@@ -48,6 +49,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/margin_left = 400
 theme_override_constants/margin_top = 200
 theme_override_constants/margin_right = 400
@@ -206,6 +208,11 @@ offset_top = -28.0
 offset_right = 34.0
 offset_bottom = 16.0
 
+[node name="SlitAnimation" type="Node" parent="Layout" unique_id=1360274915]
+unique_name_in_owner = true
+script = ExtResource("16_slit")
+metadata/_custom_type_script = "uid://dy2yimolbx7ak"
+
 [node name="Tooltip" parent="." unique_id=1855726579 instance=ExtResource("14_y8hyh")]
 unique_name_in_owner = true
 layout_mode = 0
@@ -220,5 +227,6 @@ theme_override_colors/default_color = Color(0.9490196, 0.8, 0.050980393, 1)
 
 [connection signal="pressed" from="Layout/VBox/StartButton" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Layout/Overlay/CloseButton" to="." method="close"]
+[connection signal="closed" from="Layout/SlitAnimation" to="." method="hide"]
 
 [editable path="Tooltip"]

@@ -15,10 +15,11 @@ var _layer_group := ButtonGroup.new()
 
 @onready var _start_button: Button = $Layout/VBox/StartButton
 var _start_pulse_tween: Tween
+@onready var _slit: SlitAnimation = %SlitAnimation
 
 func _ready() -> void:
 	hide()
-	# Opening pauses the game, so the screen itself must keep running.
+	# Keep running while the launch transition pauses the game, so the panel can finish folding.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	# The ship finds the screen by group, not by path: move it around the
 	# Lobby freely without breaking anything.
@@ -46,7 +47,6 @@ func _ready() -> void:
 
 func open() -> void:
 	show()
-	GameManager.game_paused = true
 	GameManager.level_select_open = true
 	var current := _button_for(GameManager.selected_level_id)
 	if current == null:
@@ -56,12 +56,12 @@ func open() -> void:
 				break
 	if current:
 		current.grab_focus.call_deferred()
+	_slit.open()
 
 
 func close() -> void:
-	hide()
+	_slit.close()  # its `closed` signal hides the screen once it's folded
 	%Tooltip.hide()
-	GameManager.game_paused = false
 	GameManager.level_select_open = false
 
 

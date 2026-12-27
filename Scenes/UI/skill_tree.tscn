@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://dsrrrgh8n4pap" path="res://Assets/UI/skill tree/skill icons/Speed2.svg" id="25_p8w1n"]
 [ext_resource type="Texture2D" uid="uid://cgnep7jox16b0" path="res://Assets/UI/skill tree/skill icons/Value.svg" id="26_eh7sd"]
 [ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="31_wtko6"]
+[ext_resource type="Script" uid="uid://dy2yimolbx7ak" path="res://Scripts/UI/elements/SlitAnimation.gd" id="32_wu4in"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qgy1x"]
 shader = ExtResource("18_y0o01")
@@ -44,6 +45,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("2_skilltree")
 zoom_max = 1.6
 
@@ -991,5 +993,12 @@ ok_button_text = "Refund"
 dialog_text = "Warning: extra processor slots in use. Those resources will be moved to storage."
 dialog_autowrap = true
 
+[node name="SlitAnimation" type="Node" parent="." unique_id=1491775532]
+unique_name_in_owner = true
+script = ExtResource("32_wu4in")
+anim_time = 0.16
+metadata/_custom_type_script = "uid://dy2yimolbx7ak"
+
 [connection signal="pressed" from="CloseButton" to="." method="close"]
 [connection signal="confirmed" from="RefundWarning" to="." method="_on_refund_warning_confirmed"]
+[connection signal="closed" from="SlitAnimation" to="." method="hide"]

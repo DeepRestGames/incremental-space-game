@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="LayerData" format=3 uid="uid://cx73wr1a2p4ko"]
+
+[ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://bjlifn73gqxvr" path="res://Scripts/Levels/LayerData.gd" id="2_layer"]
+[ext_resource type="PackedScene" uid="uid://0itrhjtld40u" path="res://Scenes/Environment/rocks/white_triangle_rock_medium.tscn" id="3_medium"]
+[ext_resource type="PackedScene" uid="uid://syb24ng5dl8b" path="res://Scenes/Environment/rocks/white_square_rock.tscn" id="4_square"]
+[ext_resource type="PackedScene" uid="uid://cqsu8owqwvqmd" path="res://Scenes/Environment/rocks/blue_diamond_rock.tscn" id="5_blue"]
+
+[sub_resource type="Resource" id="Resource_medium"]
+script = ExtResource("1_entry")
+scene = ExtResource("3_medium")
+weight = 4.0
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[sub_resource type="Resource" id="Resource_square"]
+script = ExtResource("1_entry")
+scene = ExtResource("4_square")
+weight = 16.0
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[sub_resource type="Resource" id="Resource_blue"]
+script = ExtResource("1_entry")
+scene = ExtResource("5_blue")
+weight = 8.0
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[resource]
+script = ExtResource("2_layer")
+entries = Array[ExtResource("1_entry")]([SubResource("Resource_medium"), SubResource("Resource_square"), SubResource("Resource_blue")])
+metadata/_custom_type_script = "uid://bjlifn73gqxvr"

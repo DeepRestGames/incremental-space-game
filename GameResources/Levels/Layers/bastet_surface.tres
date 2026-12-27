@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="LayerData" format=3 uid="uid://b8wwrrgikwj1g"]
+
+[ext_resource type="Script" uid="uid://cndjksop4mfd4" path="res://Scripts/Levels/LevelCondition.gd" id="1_j02xu"]
+[ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="2_8nswm"]
+[ext_resource type="PackedScene" uid="uid://tpsnqnen1s5g" path="res://Scenes/Environment/rocks/white_triangle_rock_small.tscn" id="3_lp2e8"]
+[ext_resource type="Script" uid="uid://bjlifn73gqxvr" path="res://Scripts/Levels/LayerData.gd" id="3_rrnvv"]
+[ext_resource type="PackedScene" uid="uid://0itrhjtld40u" path="res://Scenes/Environment/rocks/white_triangle_rock_medium.tscn" id="4_mldf5"]
+
+[sub_resource type="Resource" id="Resource_lp2e8"]
+script = ExtResource("2_8nswm")
+scene = ExtResource("3_lp2e8")
+weight = 16.0
+weight_stat = "bastet_common_weight"
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[sub_resource type="Resource" id="Resource_mldf5"]
+script = ExtResource("2_8nswm")
+scene = ExtResource("4_mldf5")
+weight = 2.0
+metadata/_custom_type_script = "uid://b403aot4lk3oo"
+
+[resource]
+script = ExtResource("3_rrnvv")
+entries = Array[ExtResource("2_8nswm")]([SubResource("Resource_lp2e8"), SubResource("Resource_mldf5")])
+metadata/_custom_type_script = "uid://bjlifn73gqxvr"
