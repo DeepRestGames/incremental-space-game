@@ -82,16 +82,6 @@ func _ready() -> void:
 		# Refresh the affordability outline whenever money changes
 		EventBus.update_HUD.connect(update_appearance)
 		
-		if star_button:
-			star_button.pivot_offset = star_button.size * 0.5
-			star_button.pressed.connect(func():
-				GameManager.toggle_starred_skill(skill_id)
-				var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-				tw.tween_property(star_button, "scale", Vector2(1.35, 1.35), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-				tw.tween_property(star_button, "scale", Vector2(1.15, 1.15), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			)
-			star_button.mouse_entered.connect(func(): create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(star_button, "scale", Vector2(1.18, 1.18), 0.1))
-			star_button.mouse_exited.connect(func(): create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(star_button, "scale", Vector2.ONE, 0.1))
 		EventBus.starred_skill_changed.connect(func(_id): _update_star())
 		
 		# Endless sine "breathing". 
@@ -379,3 +369,32 @@ func _update_star() -> void:
 	elif (not Engine.is_editor_hint() and skill_id != ""
 			and GameManager.starred_skill_id == skill_id):
 		GameManager.toggle_starred_skill(skill_id)
+		
+		
+#region star
+## One tween at a time: a new one stops the old, so they can't fight over the size.
+var _star_tween: Tween
+
+
+func _resize_star(target: float) -> void:
+	if _star_tween:
+		_star_tween.kill()
+	_star_tween = create_tween()
+	_star_tween.tween_property(star_button, "scale", Vector2.ONE * target, 0.12)
+
+
+func _on_star_button_pressed() -> void:
+	GameManager.toggle_starred_skill(skill_id)
+	star_button.scale = Vector2.ONE * 1.35  # pop, then settle back to the hover size
+	_resize_star(1.18)
+
+
+func _on_star_button_mouse_entered() -> void:
+	_on_mouse_entered()  # the star covers the skill: keep its details open
+	_resize_star(1.18)
+
+
+func _on_star_button_mouse_exited() -> void:
+	_on_mouse_exited()
+	_resize_star(1.0)
+#endregion

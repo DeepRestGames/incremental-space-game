@@ -310,12 +310,6 @@ offset_bottom = 115.0
 [node name="ExpeditionIntro" parent="." unique_id=1033768906 instance=ExtResource("13_intro")]
 visible = false
 
-[node name="PauseMenu" parent="." unique_id=105724579 instance=ExtResource("3_pausemenu")]
-visible = false
-
-[node name="ConfirmationPopup" parent="." unique_id=105724580 instance=ExtResource("5_confirmationpopup")]
-visible = false
-
 [node name="VignetteAsphyxiating" type="TextureRect" parent="." unique_id=698153059]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -512,3 +506,9 @@ layout_mode = 2
 texture = ExtResource("32_u1rxn")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PauseMenu" parent="." unique_id=105724579 instance=ExtResource("3_pausemenu")]
+visible = false
+
+[node name="ConfirmationPopup" parent="." unique_id=105724580 instance=ExtResource("5_confirmationpopup")]
+visible = false

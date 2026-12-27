@@ -36,6 +36,8 @@ const DAMAGE_NUMBER := preload("res://Scenes/UI/elements/DamageNumber.tscn")
 #region sprite
 @onready var sprite_canvas: CanvasGroup = $CanvasGroup
 @onready var sprite_2d: Sprite2D = $CanvasGroup/Sprite2D
+## Normal size, read once: mid-animation the sprite's scale is not the real one.
+@onready var rest_scale: Vector2 = sprite_2d.scale
 # @export var rock_sprites: Array[Texture2D] # Outdated: now each rock scene only has one sprite; some instances are mirrored by the spawner.
 #endregion
 
@@ -173,11 +175,9 @@ func spawn_drop(entry_index: int, amount: int) -> void:
 
 func play_hurt_animation() -> void:
 	var squish_scale = 0.9
-	var default_scale = sprite_2d.scale
-	var _default_color = sprite_2d.modulate
 	var tween_scale = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	tween_scale.tween_property(sprite_2d, "scale", default_scale * squish_scale, 0.07)
-	tween_scale.tween_property(sprite_2d, "scale", default_scale, 0.07)
+	tween_scale.tween_property(sprite_2d, "scale", rest_scale * squish_scale, 0.07)
+	tween_scale.tween_property(sprite_2d, "scale", rest_scale, 0.07)
 	var tween_modulate = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 	tween_modulate.tween_property(sprite_canvas, "instance_shader_parameters/flash_value", 0.85, 0.05)
 	tween_modulate.tween_property(sprite_canvas, "instance_shader_parameters/flash_value", 0, 0.2)

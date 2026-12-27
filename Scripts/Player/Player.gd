@@ -247,7 +247,7 @@ func update_animation_parameters():
 	else:
 		animation_tree["parameters/conditions/drilling"] = false
 
-	if movement_direction != Vector2.ZERO:
+	if movement_direction != Vector2.ZERO and not is_drilling():
 		animation_tree["parameters/Idle/blend_position"] = movement_direction
 		animation_tree["parameters/Run/blend_position"] = movement_direction
 		animation_tree["parameters/Drill/blend_position"] = movement_direction
