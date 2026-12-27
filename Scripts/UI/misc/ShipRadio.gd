@@ -12,11 +12,8 @@ const HEADERS: Array[String] = ["[ %s // COMMS ]" % AI_NAME, "[ %s // WARNING ]"
 const PANELS: Array[StringName] = [&"PanelContainer", &"WarningPanel", &"DangerPanel"]
 
 @export_group("Timing")
-@export var slit_width_time: float = 0.12
-@export var slit_open_time: float = 0.18
 @export var type_time: float = 0.45
 @export var hold_time: float = 3.8
-@export var close_time: float = 0.16
 @export var static_flicker_interval: float = 0.06
 
 var _tween: Tween
@@ -29,6 +26,7 @@ var _static_timer: float = 0.0
 @onready var beep_player: AudioStreamPlayer = %BeepPlayer
 @onready var alert_player: AudioStreamPlayer = %AlertPlayer
 @onready var warning_header: RichTextLabel = %WarningHeader
+@onready var _slit: SlitAnimation = %SlitAnimation
 
 func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
@@ -84,10 +82,10 @@ func show_message(text: String, level: Level = Level.TIP) -> void:
 	message_label.visible_ratio = 0.0
 	show()
 	reset_size()
-	pivot_offset = size * 0.5
 
-	# Start as a thin horizontal line in the middle with heavy static that clears as it opens.
-	scale = Vector2(0.0, 0.04)
+	# Every message unfolds from the start, even over an old one, with heavy static that clears.
+	scale = SlitAnimation.FOLDED
+	_slit.open()
 	static_noise.modulate.a = 0.65
 	if level == Level.ALERT:
 		alert_player.play()
@@ -97,11 +95,8 @@ func show_message(text: String, level: Level = Level.TIP) -> void:
 		beep_player.play()
 
 	_tween = create_tween()
-	_tween.tween_property(self, "scale:x", 1.0, slit_width_time) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_tween.tween_property(self, "scale:y", 1.0, slit_open_time) \
-			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_tween.parallel().tween_property(static_noise, "modulate:a", 0.25, slit_open_time)
+	_tween.tween_interval(_slit.anim_time)  # wait for the first half (width)
+	_tween.tween_property(static_noise, "modulate:a", 0.25, _slit.anim_time)
 	_tween.tween_property(message_label, "visible_ratio", 1.0, type_time)
 	
 	_tween.tween_interval(hold_time)
@@ -119,8 +114,4 @@ func dismiss() -> void:
 	_closing = true
 	if _tween:
 		_tween.kill()
-	_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_tween.tween_property(self, "scale:y", 0.04, close_time) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	_tween.tween_property(self, "scale:x", 0.0, slit_width_time * 0.8)
-	_tween.tween_callback(hide)
+	_slit.close()  # its `closed` signal hides the radio once it's folded

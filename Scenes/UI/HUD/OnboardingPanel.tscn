@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b70rio5xxdd2e"]
 
 [ext_resource type="Script" uid="uid://i3kncb7gwsrk" path="res://Scripts/UI/HUD/OnboardingPanel.gd" id="1_bk367"]
+[ext_resource type="Script" uid="uid://dy2yimolbx7ak" path="res://Scripts/UI/elements/SlitAnimation.gd" id="2_5ue4o"]
 
 [node name="OnboardingPanel" type="PanelContainer" unique_id=1133248384]
 anchors_preset = -1
 offset_left = 24.0
 offset_top = 24.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 script = ExtResource("1_bk367")
 
@@ -49,3 +51,11 @@ offset_bottom = -1.0
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.2, 0.9019608, 0.2, 1)
+
+[node name="SlitAnimation" type="Node" parent="." unique_id=2125382208]
+unique_name_in_owner = true
+script = ExtResource("2_5ue4o")
+anim_time = 0.12
+metadata/_custom_type_script = "uid://dy2yimolbx7ak"
+
+[connection signal="closed" from="SlitAnimation" to="." method="hide"]

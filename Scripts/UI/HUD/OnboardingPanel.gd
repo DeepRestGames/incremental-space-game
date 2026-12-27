@@ -6,6 +6,7 @@ extends PanelContainer
 
 @onready var _task_label: RichTextLabel = %TaskLabel
 @onready var _strike_line: ColorRect = %StrikeLine
+@onready var _slit: SlitAnimation = %SlitAnimation
 
 var _shown_id: StringName = &""
 var _celebrating: bool = false
@@ -29,19 +30,18 @@ func _show_current_task(animate_in := true) -> void:
 	if task.is_empty():
 		_shown_id = &""
 		if visible and animate_in:
-			_play_panel_slit(false)
+			_slit.close()  # its `closed` signal hides the panel once it's folded
 		else:
 			hide()
 		return
 
-	var was_hidden := not visible
+
 	_shown_id = task["id"]
 	_task_label.text = task["text"]
-	_refresh_visibility()
-	if was_hidden and visible:
-		_play_panel_slit.call_deferred(true)
-	else:
+	# Back in a scene with the tutorial already introduced: start unfolded, no animation.
+	if not animate_in and OnboardingManager.has_introduced:
 		scale = Vector2.ONE
+	_refresh_visibility()
 	if animate_in and visible:
 		_task_label.modulate.a = 0.0
 		if _tween:
@@ -86,9 +86,9 @@ func _play_celebration() -> void:
 
 func _refresh_visibility() -> void:
 	visible = _shown_id != &"" and not GameManager.is_world_obscured()
-	if visible and not OnboardingManager.has_introduced:
+	if visible:
 		OnboardingManager.has_introduced = true
-		_play_panel_slit.call_deferred(true)
+		_slit.open()  # does nothing if it's already unfolded
 
 
 ## A menu closed / the world came back: celebrate a task finished while the panel was hidden.
@@ -97,17 +97,3 @@ func _on_ui_state_changed() -> void:
 	_refresh_visibility()
 	if visible and not _celebrating and OnboardingManager.is_current_task_done():
 		_play_celebration.call_deferred()
-
-
-## Same "slit" open/close as ShipRadio & InventoryPanel: wide then tall, reverse on exit.
-func _play_panel_slit(opening: bool) -> void:
-	pivot_offset = size * 0.5
-	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD)
-	if opening:
-		scale = Vector2(0.0, 0.04)
-		tw.tween_property(self, "scale:x", 1.0, 0.12).set_ease(Tween.EASE_OUT)
-		tw.tween_property(self, "scale:y", 1.0, 0.12).set_ease(Tween.EASE_OUT)
-	else:
-		tw.tween_property(self, "scale:y", 0.04, 0.10).set_ease(Tween.EASE_IN)
-		tw.tween_property(self, "scale:x", 0.0, 0.10).set_ease(Tween.EASE_IN)
-		tw.tween_callback(hide)

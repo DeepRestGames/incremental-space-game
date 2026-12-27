@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqs1lpovw7ibp" path="res://Scripts/UI/misc/ShipRadio.gd" id="1_fw6ej"]
 [ext_resource type="AudioStream" uid="uid://k6qvcpuxotul" path="res://Assets/Audio/SFX/BubblePop.wav" id="2_ldgr0"]
 [ext_resource type="AudioStream" uid="uid://b4r2cewh35ygh" path="res://Assets/Audio/SFX/Denied.wav" id="3_3qbn0"]
+[ext_resource type="Script" uid="uid://dy2yimolbx7ak" path="res://Scripts/UI/elements/SlitAnimation.gd" id="4_o8t5h"]
 
 [sub_resource type="Gradient" id="Gradient_3qbn0"]
 offsets = PackedFloat32Array(0.29968202, 0.7400636)
@@ -20,6 +21,7 @@ color_ramp = SubResource("Gradient_3qbn0")
 [node name="ShipRadio" type="PanelContainer" unique_id=771380091]
 clip_children = 2
 custom_minimum_size = Vector2(420, 110)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 script = ExtResource("1_fw6ej")
 
@@ -39,6 +41,7 @@ mouse_filter = 2
 texture = SubResource("NoiseTexture2D_hjp0y")
 expand_mode = 1
 stretch_mode = 1
+flip_h = true
 flip_v = true
 
 [node name="Content" type="MarginContainer" parent="." unique_id=397124556]
@@ -92,3 +95,11 @@ unique_name_in_owner = true
 stream = ExtResource("3_3qbn0")
 volume_db = -10.0
 bus = &"SFX"
+
+[node name="SlitAnimation" type="Node" parent="." unique_id=1866980906]
+unique_name_in_owner = true
+script = ExtResource("4_o8t5h")
+anim_time = 0.15
+metadata/_custom_type_script = "uid://dy2yimolbx7ak"
+
+[connection signal="closed" from="SlitAnimation" to="." method="hide"]

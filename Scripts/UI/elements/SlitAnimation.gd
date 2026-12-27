@@ -39,4 +39,6 @@ func close() -> void:
 func _restart_tween(ease_type: Tween.EaseType) -> void:
 	if _tween:
 		_tween.kill()
-	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(ease_type)
+	# Keep folding even while the game is paused.
+	_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(ease_type)
