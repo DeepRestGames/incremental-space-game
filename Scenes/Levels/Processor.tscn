@@ -29,6 +29,3 @@ collision_layer = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProcessorCollision" unique_id=82200843]
 position = Vector2(-0.5, -35)
 shape = SubResource("RectangleShape2D_yf5fn")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_exited" from="." to="." method="_on_body_exited"]

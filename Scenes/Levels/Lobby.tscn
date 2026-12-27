@@ -185,5 +185,8 @@ visible = false
 environment = SubResource("Environment_8haom")
 
 [connection signal="body_entered" from="Objects/ExpeditionShip" to="CanvasLayer/LevelSelectScreen" method="open" unbinds=1]
+[connection signal="body_exited" from="Objects/ExpeditionShip" to="CanvasLayer/LevelSelectScreen" method="close" unbinds=1]
 [connection signal="body_entered" from="Objects/SkillTreeTerminal" to="CanvasLayer/SkillTree" method="open" unbinds=1]
+[connection signal="body_exited" from="Objects/SkillTreeTerminal" to="CanvasLayer/SkillTree" method="closed" unbinds=1]
 [connection signal="body_entered" from="Objects/Shop" to="CanvasLayer/ProcessorPanel" method="open" unbinds=1]
+[connection signal="body_exited" from="Objects/Shop" to="CanvasLayer/ProcessorPanel" method="close" unbinds=1]
