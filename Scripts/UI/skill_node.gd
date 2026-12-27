@@ -365,7 +365,4 @@ func _update_star() -> void:
 		var starred := GameManager.starred_skill_id == skill_id
 		# Swaps Texture Normal (outline) ↔ Texture Pressed (filled).
 		star_button.button_pressed = starred
-		#TODO: this will be the two textures I made.
-		# Also when hovered I want a slight biggening of the button
-		# also when I press it and a shineb to show I clicekd it. 
 		star_button.modulate = Color("F2CC0DFF") if starred else Color("FFFFFFAA")

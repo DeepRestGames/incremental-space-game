@@ -103,10 +103,13 @@ func _pulse_start_button() -> void:
 		_start_pulse_tween.parallel().tween_property(mat, "shader_parameter/shine_progress", 1.4, 0.45)
 
 func _select(b: PlanetButton) -> void:
+	# TODO (optional, future: remember last depth of each planet?)
 	b.button_pressed = true
+	# Only when the planet changes, clicking the same one again keeps the chosen layer.
+	if b.level != selected_level:
+		# Same planet as the last launch: reopen on the layer picked then. Another planet: surface.
+		selected_depth = GameManager.selected_depth if b.level.id == GameManager.selected_level_id else 0
 	selected_level = b.level
-	# Same planet as the last launch: reopen on the layer picked then. Another planet: surface.
-	selected_depth = GameManager.selected_depth if b.level.id == GameManager.selected_level_id else 0
 	_refresh_layers()
 	planet_selected.emit(b.level)
 	_pulse_start_button()
@@ -161,6 +164,7 @@ func _on_stats_changed() -> void:
 	LevelPreview.clear_cache()
 	for b in _planet_buttons():
 		b.refresh()
-	if selected_level and GameManager.is_level_unlocked(selected_level):
+	# Hidden: skip the redraw, open() does it again anyway (it focuses a planet → _select).
+	if visible and selected_level and GameManager.is_level_unlocked(selected_level):
 		# A skill may open (or close) direct travel too, so rebuild the bar, not just the panels.
 		_refresh_layers()

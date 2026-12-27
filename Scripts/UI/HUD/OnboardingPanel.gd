@@ -15,7 +15,9 @@ var _tween: Tween
 func _ready() -> void:
 	OnboardingManager.state_changed.connect(_on_state_changed)
 	EventBus.ui_state_changed.connect(_on_ui_state_changed)
-	_show_current_task(false)
+	# call_deferred waits until the whole Lobby has finished loading, 
+	# then runs the function in the same frame, so nothing flickers
+	_show_current_task.call_deferred(false)
 
 
 func _show_current_task(animate_in := true) -> void:

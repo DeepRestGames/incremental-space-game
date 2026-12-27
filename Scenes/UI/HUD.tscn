@@ -77,6 +77,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+mouse_behavior_recursive = 1
 theme = ExtResource("3_k3th7")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1599018596]
@@ -477,6 +478,7 @@ offset_right = 302.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_behavior_recursive = 1
 script = ExtResource("26_5h4o4")
 
 [node name="StatusLabel" type="Label" parent="DescentProgressBar" unique_id=1410087085]

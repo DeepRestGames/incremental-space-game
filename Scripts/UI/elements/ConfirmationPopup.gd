@@ -21,6 +21,14 @@ func close() -> void:
 	hide()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	# ESC = "No", same as the other screens.
+	if visible and event.is_action_pressed("ui_cancel"):
+		close()
+		# Stop here, or the same ESC would also reach the pause menu and open it.
+		get_viewport().set_input_as_handled()
+
+
 func _on_yes_button_pressed() -> void:
 	close()
 	GameManager.end_expedition()
