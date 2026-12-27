@@ -27,7 +27,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		_player_in_area = true
-		body.inside_interactable_area = true  # stops drilling while standing here
+		body.inside_interactable_area = true
 		EventBus.player_enter_descent_area.emit()
 
 

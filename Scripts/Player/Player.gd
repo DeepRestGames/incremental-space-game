@@ -171,18 +171,15 @@ func _process(delta: float) -> void:
 			remove_hp(currentHP)
 
 
+func is_drilling() -> bool:
+	return InputManager.is_mining and GameManager.expedition_started
+
+
 func _physics_process(_delta: float) -> void:
 	var speed_multiplier := 1.0
-	var is_drilling = (InputManager.is_mining
-			and GameManager.expedition_started
-			and not inside_interactable_area)
-	if is_drilling:
+	
+	if is_drilling():
 		speed_multiplier = mining_speed_multiplier
-	#if mining_reticle and not mining_reticle.is_active:
-	#mining_reticle.activate()
-	#else:
-	#if mining_reticle and mining_reticle.is_active:
-	#mining_reticle.deactivate()
 
 	velocity = movement_direction * (movement_speed * speed_multiplier)
 	move_and_slide()
@@ -243,7 +240,7 @@ func update_animation_parameters():
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/is_moving"] = true
 		dust_particles.emitting = true
-	if InputManager.is_mining and GameManager.expedition_started and not inside_interactable_area:
+	if is_drilling():
 		animation_tree["parameters/conditions/drilling"] = true
 		animation_tree["parameters/conditions/idle"] = false
 		animation_tree["parameters/conditions/is_moving"] = false

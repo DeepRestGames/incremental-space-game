@@ -16,7 +16,7 @@ var mining_reticle_rotation: float = 2
 @onready var audio_stream_player_drilling: AudioStreamPlayer = $"../Audio/AudioStreamPlayer_drilling"
 
 @onready var bomb_spawner: BombSpawner = $"../BombSpawner"
-
+@onready var player: Player = $".."
 
 func _ready() -> void:
 	EventBus.stats_changed.connect(update_stats)
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		if current_drill_cooldown > 0:
 			current_drill_cooldown -= delta
 
-		if InputManager.is_mining:
+		if player.is_drilling():
 			if current_drill_cooldown <= 0:
 				EventBus.action_trigger_interact.emit()
 				reticle_animation_player.play("tick")
