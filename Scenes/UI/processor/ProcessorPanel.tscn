@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://7tfpxj7l5fyi" path="res://Scripts/UI/processor/ProcessorPanel.gd" id="1_posdf"]
 [ext_resource type="PackedScene" uid="uid://dij64k244mpv0" path="res://Scenes/UI/processor/MaterialPicker.tscn" id="2_57cpm"]
 [ext_resource type="PackedScene" uid="uid://bm76vdd42r0kf" path="res://Scenes/UI/processor/ProcessorTooltip.tscn" id="3_07ype"]
+[ext_resource type="Script" uid="uid://dy2yimolbx7ak" path="res://Scripts/UI/elements/SlitAnimation.gd" id="3_plorh"]
 [ext_resource type="PackedScene" uid="uid://7nudgp5qg0iv" path="res://Scenes/UI/elements/CloseButton.tscn" id="5_plorh"]
 
 [node name="ProcessorPanel" type="Control" unique_id=242882624]
@@ -28,6 +29,7 @@ offset_right = 106.5
 offset_bottom = 53.5
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Margin" type="MarginContainer" parent="Panel" unique_id=1072852168]
 layout_mode = 2
@@ -61,6 +63,11 @@ offset_top = -28.0
 offset_right = 34.0
 offset_bottom = 16.0
 
+[node name="SlitAnimation" type="Node" parent="Panel" unique_id=746777979]
+unique_name_in_owner = true
+script = ExtResource("3_plorh")
+metadata/_custom_type_script = "uid://dy2yimolbx7ak"
+
 [node name="MaterialPicker" parent="." unique_id=741773418 instance=ExtResource("2_57cpm")]
 unique_name_in_owner = true
 layout_mode = 0
@@ -73,3 +80,4 @@ layout_mode = 0
 offset_right = 260.0
 
 [connection signal="pressed" from="Panel/Overlay/CloseButton" to="." method="close"]
+[connection signal="closed" from="Panel/SlitAnimation" to="." method="hide"]

@@ -6,6 +6,7 @@ const ROW_SCENE := preload("res://Scenes/UI/processor/ProcessorRow.tscn")
 @onready var _rows_box: VBoxContainer = %Rows
 @onready var _picker: MaterialPicker = %MaterialPicker
 @onready var _tooltip: ProcessorTooltip = %ProcessorTooltip
+@onready var _slit: SlitAnimation = %SlitAnimation
 var _rows: Array[ProcessorRow] = []
 
 
@@ -34,16 +35,15 @@ func _ready() -> void:
 
 func open() -> void:
 	show()
-	GameManager.game_paused = true
 	GameManager.processor_open = true
 	refresh()
+	_slit.open()
 
 
 func close() -> void:
 	_picker.close()
 	_tooltip.hide()
-	hide()
-	GameManager.game_paused = false
+	_slit.close()  # its `closed` signal hides the screen once it's folded
 	GameManager.processor_open = false
 
 
