@@ -24,7 +24,8 @@ func _ready() -> void:
 func open() -> void:
 	_restart_tween(Tween.EASE_OUT)
 	_tween.tween_property(_panel, "scale:x", 1.0, anim_time)
-	_tween.tween_property(_panel, "scale:y", 1.0, anim_time)
+	# BACK goes slightly past full height, then settles: bounce.
+	_tween.tween_property(_panel, "scale:y", 1.0, anim_time).set_trans(Tween.TRANS_BACK)
 
 
 func close() -> void:

@@ -6,12 +6,10 @@ extends CanvasLayer
 @onready var _list: ResourceList = %List
 @onready var _tooltip: ProcessorTooltip = %ProcessorTooltip
 @onready var _tab_hint: Button = %TabHint
+@onready var _slit: SlitAnimation = %SlitAnimation
 
 ## Opened on top of the skill tree
 var _over_skill_tree := false
-## Seconds for each half of the open/close (width, then height).
-@export var anim_time: float = 0.08
-var _tween: Tween
 var _hint_tween: Tween
 
 
@@ -55,14 +53,14 @@ func _open() -> void:
 	_panel.show()
 	GameManager.inventory_open = true
 	_refresh()
-	_play(true)
+	_slit.open()
 	_update_tab_hint() 
 
 func _close(animate := true) -> void:
 	GameManager.inventory_open = false
 	_tooltip.hide()
 	if animate:
-		_play(false)  # hides the panel when the animation ends
+		_slit.close()  # its `closed` signal calls _on_slit_closed()
 	else:
 		_panel.hide()
 		_update_tab_hint(false)
@@ -99,22 +97,9 @@ func _exit_tree() -> void:
 		_close(false)
 
 
-## Same "slit" as radio: opens wide first, then tall; closes in reverse.
-func _play(opening: bool) -> void:
-	if _tween:
-		_tween.kill()
-	# Keep animating even when opened over the (paused) skill tree.
-	_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD)
-	if opening:
-		_panel.scale = Vector2(0.0, 0.04)
-		_tween.tween_interval(0.06)  # let [TAB] shrink away first
-		_tween.tween_property(_panel, "scale:x", 1.0, anim_time).set_ease(Tween.EASE_OUT)
-		_tween.tween_property(_panel, "scale:y", 1.0, anim_time).set_ease(Tween.EASE_OUT)
-	else:
-		_tween.tween_property(_panel, "scale:y", 0.04, anim_time).set_ease(Tween.EASE_IN)
-		_tween.tween_property(_panel, "scale:x", 0.0, anim_time).set_ease(Tween.EASE_IN)
-		_tween.tween_callback(_panel.hide)
-		_tween.tween_callback(_update_tab_hint)  # pop [TAB] back in after panel folds shut
+func _on_slit_closed() -> void:
+	_panel.hide()
+	_update_tab_hint()  # pop [TAB] back in now that the panel has folded shut
 
 
 func _on_ui_state_changed() -> void:
