@@ -183,6 +183,7 @@ func _on_refund_warning_confirmed() -> void:
 
 
 func close() -> void:
+	_dragging = false  # ESC can close the tree mid-drag
 	hide()
 	GameManager.game_paused = false
 	GameManager.skill_tree_open = false
@@ -233,7 +234,7 @@ func _cache_content_rect() -> void:
 	var rect := Rect2()
 	var has_any := false
 	for child in tree_view.get_children():
-		if child is Control:
+		if child is SkillNode:  # not BackgroundGrid: it's far bigger than the tree
 			var child_rect := Rect2(child.position, child.size)
 			rect = rect.merge(child_rect) if has_any else child_rect  # altrimenti merge con Rect2 lo riporta a 0,0
 			has_any = true
