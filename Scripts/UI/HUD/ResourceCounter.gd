@@ -4,7 +4,7 @@ extends HudCounter
 ## Deliberately a total and not per-type - capacity is one limit across every
 ## resource, so the sum is the number that matters here.
 
-## TODO: outside an expedition this used to show stored_total(), i.e. ore and
+## TODO: outside an expedition this used to show the stored total, i.e. ore and
 ## money added together, which stopped meaning anything once they became
 ## different resources. For now the widget just hides itself. The replacement
 ## is one MoneyCounter node per resource you want on screen - that script

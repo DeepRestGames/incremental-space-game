@@ -98,17 +98,8 @@ static func total_of(dict: Dictionary) -> int:
 	return t
 
 
-## "15  White Chip, 2 Blue Diamond" - for tooltips and error messages.
+## "15 [icon]  2 [icon]" - each resource is drawn as its icon.
 ## Takes a cost dictionary, so its keys are ResourceType objects, not ids.
-static func format_cost(cost: Dictionary) -> String:
-	var parts: Array[String] = []
-	for t in cost:
-		parts.append("%d %s" % [cost[t], t.display_name])
-	return ", ".join(parts)
-	
-
-
-## Same as format_cost, but each resource is drawn as its icon.
 ## BBCode: only works in a RichTextLabel with bbcode_enabled on.
 static func format_cost_bbcode(cost: Dictionary, icon_size: int = 48) -> String:
 	var parts: Array[String] = []

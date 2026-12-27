@@ -20,10 +20,3 @@ static func recipes_for(station: StringName) -> Array[ConversionRecipe]:
 		if r.station == station:
 			out.append(r)
 	return out
-
-## Finds the recipe at `station` that consumes `material`, or null.
-static func recipe_for_input(material: ResourceType, station: StringName = &"processor") -> ConversionRecipe:
-	for r in ALL:
-		if r.station == station and r.input_type() == material:
-			return r
-	return null

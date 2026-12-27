@@ -54,7 +54,6 @@ var expedition_started: bool = false
 ## Seconds left before oxygen starts draining. Counted down by _process while an
 ## expedition is running; the player can already move and mine during it.
 var expedition_grace_remaining: float = 0.0
-var previous_scene_path: String = ""
 var skill_tree_open: bool = false:
 	set(value):
 		if skill_tree_open == value:
@@ -171,9 +170,6 @@ func carried_total() -> int:
 	return ResourceDB.total_of(expedition_player_resources)
 
 
-func stored_total() -> int:
-	return ResourceDB.total_of(stored_resources)
-	
 ## The only way a quantity goes up. Marking discovery here means no code path
 ## can hand the player a resource without the inventory learning it exists.
 func _gain(dict_adding_to: Dictionary, id_item_to_add: StringName, amount: int) -> void:
@@ -228,10 +224,6 @@ func select_level(level_id: String, depth: int = 0) -> void:
 		return
 	selected_level_id = level_id
 	selected_depth = depth
-
-func get_selected_level_path() -> String:
-	return LevelDB.get_scene_path(selected_level_id)
-
 
 func get_selected_level_name() -> String:
 	return LevelDB.get_level_name(selected_level_id)
@@ -417,33 +409,6 @@ func grant(reward: Dictionary) -> void:
 	for t in reward:
 		_gain(stored_resources, t.id, reward[t])
 	EventBus.update_HUD.emit()
-
-## Runs `recipe` `times` times: consumes its inputs, produces its output.
-## Returns false and changes nothing if the inputs aren't there.
-func craft(recipe: ConversionRecipe, times: int=1) -> bool:
-	if times <= 0 or recipe.inputs.is_empty():
-		return false
-	var cost: Dictionary = {}
-	for t in recipe.inputs:
-		cost[t] = recipe.inputs[t] * times
-	if not spend(cost):
-		return false
-	grant({recipe.output: recipe.output_amount * times})
-	return true
-
-
-## How many times `recipe` can run with what's currently stored.
-func max_crafts(recipe: ConversionRecipe) -> int:
-	if recipe.inputs.is_empty():
-		return 0
-	var limit := -1
-	for t in recipe.inputs:
-		var per: int = recipe.inputs[t]
-		if per <= 0:
-			continue
-		var possible: int = stored_resources.get(t.id, 0) / per
-		limit = possible if limit < 0 else mini(limit, possible)
-	return maxi(limit, 0)
 
 func get_oxygen_skill_multiplier() -> float:
 	# Skill upgrades can modify this in the future (e.g. 0.8 for 20% slower depletion)

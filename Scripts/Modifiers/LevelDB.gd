@@ -33,18 +33,5 @@ static func get_level(level_id: String) -> LevelData:
 	return l
 
 
-## Level ids in display order.
-static func get_ids() -> Array:
-	return ALL.map(func(l): return l.id)
-
-
 static func get_level_name(level_id: String) -> String:
 	return get_level(level_id).display_name
-
-
-static func get_scene_path(level_id: String) -> String:
-	return get_level(level_id).scene_path
-
-
-static func get_planet_texture(level_id: String) -> Texture2D:
-	return get_level(level_id).planet_texture
