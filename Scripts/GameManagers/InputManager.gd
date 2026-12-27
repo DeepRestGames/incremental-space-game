@@ -1,7 +1,7 @@
 extends Node
 
 ## True while the mine button is held AND the press landed in the world.
-## A click that a UI control took (inventory slot, [TAB] hint, X button) never reaches
+## A click that a UI control took (inventory slot, X button) never reaches
 ## _unhandled_input, so it can't start mining.
 var is_mining: bool = false
 

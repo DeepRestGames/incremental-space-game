@@ -5,12 +5,10 @@ extends CanvasLayer
 @onready var _capacity: Label = %Capacity
 @onready var _list: ResourceList = %List
 @onready var _tooltip: ProcessorTooltip = %ProcessorTooltip
-@onready var _tab_hint: Button = %TabHint
 @onready var _slit: SlitAnimation = %SlitAnimation
 
 ## Opened on top of the skill tree
 var _over_skill_tree := false
-var _hint_tween: Tween
 
 
 func _ready() -> void:
@@ -20,8 +18,6 @@ func _ready() -> void:
 	_list.slot_unhovered.connect(_tooltip.hide)
 	EventBus.update_HUD.connect(_refresh)
 	EventBus.ui_state_changed.connect(_on_ui_state_changed)
-	_tab_hint.pressed.connect(func(): if _can_open(): _open())
-	_update_tab_hint()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
@@ -54,40 +50,14 @@ func _open() -> void:
 	GameManager.inventory_open = true
 	_refresh()
 	_slit.open()
-	_update_tab_hint() 
 
 func _close(animate := true) -> void:
 	GameManager.inventory_open = false
 	_tooltip.hide()
 	if animate:
-		_slit.close()  # its `closed` signal calls _on_slit_closed()
+		_slit.close()  # its `closed` signal hides the panel once it's folded
 	else:
 		_panel.hide()
-		_update_tab_hint(false)
-		
-func _update_tab_hint(animate := true) -> void:
-	var covered := GameManager.inventory_open or _panel.visible or ((GameManager.game_paused or GameManager.is_modal_ui_open()) and not GameManager.skill_tree_open)
-	var should_show := not covered
-	if should_show == _tab_hint.visible:
-		return
-	if _hint_tween:
-		_hint_tween.kill()
-	# default is top left, so shrink/grow from center
-	_tab_hint.pivot_offset = _tab_hint.size * 0.5
-	if not animate:
-		_tab_hint.visible = should_show
-		_tab_hint.scale = Vector2.ONE if should_show else Vector2.ZERO
-		return
-	# keep animating while paused
-	_hint_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	if should_show:
-		_tab_hint.scale = Vector2.ZERO
-		_tab_hint.show()
-		# Pop in with a slight elastic bounce once the panel/menu is gone.
-		_hint_tween.tween_property(_tab_hint, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	else:
-		_hint_tween.tween_property(_tab_hint, "scale", Vector2.ZERO, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		_hint_tween.tween_callback(_tab_hint.hide)
 
 ## Freed while open (death, extraction, descent): release the global flag,
 ## or GameManager would think the inventory is still covering the screen.
@@ -95,11 +65,6 @@ func _exit_tree() -> void:
 	if GameManager.inventory_open:
 		# No animation: a node leaving the tree can't run a tween.
 		_close(false)
-
-
-func _on_slit_closed() -> void:
-	_panel.hide()
-	_update_tab_hint()  # pop [TAB] back in now that the panel has folded shut
 
 
 func _on_ui_state_changed() -> void:
@@ -115,7 +80,6 @@ func _on_ui_state_changed() -> void:
 	_refresh()
 	if not GameManager.skill_tree_open:
 		_over_skill_tree = false
-	_update_tab_hint() 
 
 func _refresh() -> void:
 	# Closed, closing, or leaving the tree → skip rebuild
