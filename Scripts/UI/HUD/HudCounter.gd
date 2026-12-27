@@ -10,8 +10,6 @@ const COLOR_CRITICAL: Color = Color(0.933, 0.169, 0.345, 1.0)
 
 ## Higher = snappier. ~4.0 settles in about 1s.
 @export var fade_rate: float = 4.0
-## Optional key badge ([TAB], [RMB]...) that follows this counter's color.
-@export var key_hint: Label
 
 var _modulate_target: Color = Color.WHITE
 
@@ -21,8 +19,6 @@ func _process(delta: float) -> void:
 	var t: float = 1.0 - exp(-fade_rate * delta)
 	if not modulate.is_equal_approx(_modulate_target):
 		modulate = modulate.lerp(_modulate_target, t)
-	if key_hint:
-		key_hint.modulate = modulate
 
 
 ## The color to fade toward. Alpha counts too (e.g. half-transparent when empty).

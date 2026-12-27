@@ -9,7 +9,6 @@ var hud_on: bool = false
 func _ready() -> void:
 	hud_on = false
 	hide()
-	#key_hint.visible = visible
 	
 	EventBus.update_bomb_HUD.connect(on_update_bomb)
 	EventBus.hud_booted.connect(_appear)
