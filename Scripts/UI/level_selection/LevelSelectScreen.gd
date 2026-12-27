@@ -21,9 +21,6 @@ func _ready() -> void:
 	hide()
 	# Keep running while the launch transition pauses the game, so the panel can finish folding.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# The ship finds the screen by group, not by path: move it around the
-	# Lobby freely without breaking anything.
-	add_to_group("level_select")
 	for b in _planet_buttons():
 		b.button_group = _group
 		# Mouse click and arrow keys both end up here: either way the

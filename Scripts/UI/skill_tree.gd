@@ -384,7 +384,3 @@ func _format_effect_value(val: float, is_pct: bool) -> String:
 			return "%+d" % round(val) if val != 0.0 else "0"
 		else:
 			return "%+.1f" % val if val != 0.0 else "0"
-
-
-func closed(body: Node2D) -> void:
-	pass # Replace with function body.
