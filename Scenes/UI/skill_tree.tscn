@@ -982,4 +982,14 @@ text = "BETTER CONVERSION PROCESSOR"
 [node name="CloseButton" parent="." unique_id=1208751040 instance=ExtResource("31_wtko6")]
 layout_mode = 1
 
+[node name="RefundWarning" type="ConfirmationDialog" parent="." unique_id=776513976]
+transparent_bg = true
+size = Vector2i(520, 160)
+borderless = true
+transparent = true
+ok_button_text = "Refund"
+dialog_text = "Warning: extra processor slots in use. Those resources will be moved to storage."
+dialog_autowrap = true
+
 [connection signal="pressed" from="CloseButton" to="." method="close"]
+[connection signal="confirmed" from="RefundWarning" to="." method="_on_refund_warning_confirmed"]

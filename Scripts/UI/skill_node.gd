@@ -137,7 +137,16 @@ func _gui_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			add_point()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			remove_point()
+			_ask_refund()
+
+
+func _ask_refund() -> void:
+	if not can_remove_point():
+		return
+	# Rows this skill gives. 0 for every other skill, so they never trigger the warning.
+	var effect: Dictionary = SkillDB.DATABASE[skill_id]["effects"].get("processor_slots", {})
+	var slots_left: int = ProcessorManager.unlocked_slots() - int(effect.get("value", 0))
+	get_skill_tree().request_refund(slots_left, remove_point)
 
 
 func get_skill_tree() -> Node:

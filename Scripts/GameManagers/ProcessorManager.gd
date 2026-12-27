@@ -35,6 +35,14 @@ func unlocked_slots() -> int:
 	return mini(SkillModifiers.get_processor_slots(), MAX_SLOTS)
 
 
+## True if any row from `first` on is converting or has output waiting.
+func has_rows_in_use(first: int) -> bool:
+	for i in range(first, MAX_SLOTS):
+		if slots[i].recipe or slots[i].pending_output > 0:
+			return true
+	return false
+
+
 ## A refunded row disappears from the panel: stop it and hand over its output first.
 func _empty_locked_slots() -> void:
 	for i in range(unlocked_slots(), MAX_SLOTS):

@@ -29,6 +29,10 @@ const COLOR_BRIGHT_OFF: Color = Color(0.05, 0.95, 0.95, 0.5)
 const COLOR_LOCKED: Color = Color(0.18, 0.35, 0.61, 1.0)
 const COLOR_DARK: Color = Color(0.08, 0.16, 0.28, 1.0)
 
+@onready var refund_warning: ConfirmationDialog = $RefundWarning
+## The refund waiting for the player's answer.
+var _pending_refund: Callable
+
 var _dragging: bool = false
 var _content_rect: Rect2 = Rect2()  # cache for panning edge
 ## False until the first open has placed the view.
@@ -42,6 +46,10 @@ func _ready() -> void:
 	hide()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	clear_skill_info()
+
+	# Center the refund warning for processor slots
+	refund_warning.get_label().horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	
 	EventBus.stats_changed.connect(queue_redraw)
 
 
@@ -159,6 +167,19 @@ func reset_view() -> void:
 	# eventually I would like to zoom in slightly when the skill tree is opened the first time
 	# to shortly show the locked skill tree to the player and suggest that they can zoom.
 	_clamp_view()
+
+
+## Every refund goes through here. `slots_left` = processor rows the player keeps after it.
+func request_refund(slots_left: int, refund: Callable) -> void:
+	if not ProcessorManager.has_rows_in_use(slots_left):
+		refund.call()
+		return
+	_pending_refund = refund
+	refund_warning.popup_centered()
+
+
+func _on_refund_warning_confirmed() -> void:
+	_pending_refund.call()
 
 
 func close() -> void:
