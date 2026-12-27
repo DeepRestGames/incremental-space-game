@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="LayerData" format=3 uid="uid://b6bckrifwjv6v"]
 
+[ext_resource type="Script" uid="uid://cndjksop4mfd4" path="res://Scripts/Levels/LevelCondition.gd" id="1_3wdlk"]
 [ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="1_entry"]
 [ext_resource type="Script" uid="uid://bjlifn73gqxvr" path="res://Scripts/Levels/LayerData.gd" id="2_layer"]
 [ext_resource type="PackedScene" uid="uid://cqsu8owqwvqmd" path="res://Scenes/Environment/rocks/blue_diamond_rock.tscn" id="3_blue"]

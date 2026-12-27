@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbtd58ybulcfc"]
 
 [ext_resource type="PackedScene" uid="uid://cl1025m5bhlxa" path="res://Scenes/Levels/Planets/BaseLevel.tscn" id="1_yismc"]
+[ext_resource type="Resource" uid="uid://cx73wr1a2p4ko" path="res://GameResources/Levels/Layers/bastet_d2.tres" id="2_jle1m"]
 [ext_resource type="Script" uid="uid://b403aot4lk3oo" path="res://Scripts/Levels/SpawnEntry.gd" id="2_qbx6w"]
 [ext_resource type="Shader" uid="uid://bba03aoftrdpw" path="res://Shaders/blend_mode_overlay.gdshader" id="2_yp8i4"]
 [ext_resource type="PackedScene" uid="uid://syb24ng5dl8b" path="res://Scenes/Environment/rocks/white_square_rock.tscn" id="3_j8d84"]
@@ -44,6 +45,7 @@ weight = 8.0
 metadata/_custom_type_script = "uid://b403aot4lk3oo"
 
 [node name="BastetD2" unique_id=705757094 instance=ExtResource("1_yismc")]
+data = ExtResource("2_jle1m")
 
 [node name="Parallax2D" parent="Background" parent_id_path=PackedInt32Array(1409712605) index="0" unique_id=1285738294]
 scale = Vector2(0.7, 0.7)
