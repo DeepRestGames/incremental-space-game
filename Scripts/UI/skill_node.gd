@@ -375,3 +375,7 @@ func _update_star() -> void:
 		# Swaps Texture Normal (outline) ↔ Texture Pressed (filled).
 		star_button.button_pressed = starred
 		star_button.modulate = Color("F2CC0DFF") if starred else Color("FFFFFFAA")
+	# Starred, but can't be anymore (its parent was refunded): drop the star, or it stays on the HUD.
+	elif (not Engine.is_editor_hint() and skill_id != ""
+			and GameManager.starred_skill_id == skill_id):
+		GameManager.toggle_starred_skill(skill_id)
