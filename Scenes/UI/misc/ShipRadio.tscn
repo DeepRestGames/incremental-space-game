@@ -42,7 +42,6 @@ texture = SubResource("NoiseTexture2D_hjp0y")
 expand_mode = 1
 stretch_mode = 1
 flip_h = true
-flip_v = true
 
 [node name="Content" type="MarginContainer" parent="." unique_id=397124556]
 layout_mode = 2
@@ -76,13 +75,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "[ GRUMPYPETAL-AI // TIP ]"
 
-[node name="MessageLabel" type="Label" parent="Content/VBox" unique_id=1838115992]
+[node name="MessageLabel" type="RichTextLabel" parent="Content/VBox" unique_id=822473856]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
 text = "test test test"
-autowrap_mode = 3
+fit_content = true
 
 [node name="BeepPlayer" type="AudioStreamPlayer" parent="." unique_id=1242390310]
 unique_name_in_owner = true

@@ -10,9 +10,9 @@ const TIP_INVENTORY_FULL := &"inventory_full"
 
 @export_group("Messages")
 # TODO: make programmatic (without hard coding commands)
-@export var move_tip: String = "Use WASD to move."
-@export var mine_tip: String = "Hold Left Click over a rock to mine it."
-@export var mine_spam_tip: String = "HOLD Left Click to mine!"
+@export var move_tip: String = "Use {w}{a}{s}{d} to move."
+@export var mine_tip: String = "Hold {lmb} over a rock to mine it."
+@export var mine_spam_tip: String = "HOLD {lmb} to mine!"
 @export var oxygen_low_tip: String = "Oxygen low! Head back to the ship before it runs out."
 @export var inventory_full_tip: String = "Your inventory is full!"
 

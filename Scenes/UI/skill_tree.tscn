@@ -960,12 +960,13 @@ text = "Level: 0 / 5"
 fit_content = true
 autowrap_mode = 0
 
-[node name="SkillDesc" type="Label" parent="DetailPanel/HBoxContainer/VBoxContainer" unique_id=556677889]
+[node name="SkillDesc" type="RichTextLabel" parent="DetailPanel/HBoxContainer/VBoxContainer" unique_id=1566148379]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+mouse_filter = 2
+bbcode_enabled = true
 text = "Skill Description goes here."
-autowrap_mode = 3
+fit_content = true
 
 [node name="SkillStatValue" type="Label" parent="DetailPanel/HBoxContainer/VBoxContainer" unique_id=556677890]
 layout_mode = 2

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ssav0ckfm7xd"
-path="res://.godot/imported/input_prompt_tab.png-8b389261efe98964619cb63515449754.ctex"
+uid="uid://dsa8volehgfcb"
+path="res://.godot/imported/input_prompt_w.png-4981e8d17c47783911b8b49091f5f44a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/input prompts/input_prompt_tab.png"
-dest_files=["res://.godot/imported/input_prompt_tab.png-8b389261efe98964619cb63515449754.ctex"]
+source_file="res://Assets/UI/input_prompts/input_prompt_w.png"
+dest_files=["res://.godot/imported/input_prompt_w.png-4981e8d17c47783911b8b49091f5f44a.ctex"]
 
 [params]
 

@@ -9,7 +9,9 @@ const TASKS: Array[Dictionary] = [
 	{"id": &"mine_rock", "text": "Mine a rock."},
 	{"id": &"process", "text": "Process a material."},
 	{"id": &"upgrade", "text": "Purchase an upgrade."},
-	{"id": &"depth_1", "text": "Breach the planet's surface."},
+	{"id": &"breach", "text": "Breach the planet's surface."},
+	{"id": &"depth_1", "text": "Descend to a deeper level of a planet."},
+	{"id": &"core_depth", "text": "Reach the core of a planet."},
 ]
 
 var _done: Dictionary = {}        # every task ID achieved (in any order)
@@ -46,10 +48,13 @@ func _on_stats_changed() -> void:
 			return
 
 
-func _on_descent_progress_changed(_cur: int, _req: int, _open: bool) -> void:
+func _on_descent_progress_changed(_cur: int, _req: int, hole_opened: bool) -> void:
+	if hole_opened:
+		complete(&"breach")
 	if GameManager.current_depth >= 1:
 		complete(&"depth_1")
-
+	if GameManager.is_at_core():
+		complete(&"core_depth")
 
 func complete(task_id: StringName) -> void:
 	if _done.has(task_id):

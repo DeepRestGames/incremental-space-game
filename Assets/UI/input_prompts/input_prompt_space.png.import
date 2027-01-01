@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de0o140g75nna"
-path="res://.godot/imported/input_prompt_rmb.png-f1568098f43cdd9f76af222df625e976.ctex"
+uid="uid://dqljv6vceqv56"
+path="res://.godot/imported/input_prompt_space.png-bd29aded914c6169fc5d88213e1df231.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/input prompts/input_prompt_rmb.png"
-dest_files=["res://.godot/imported/input_prompt_rmb.png-f1568098f43cdd9f76af222df625e976.ctex"]
+source_file="res://Assets/UI/input_prompts/input_prompt_space.png"
+dest_files=["res://.godot/imported/input_prompt_space.png-bd29aded914c6169fc5d88213e1df231.ctex"]
 
 [params]
 

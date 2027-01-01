@@ -4,7 +4,7 @@ extends Label
 ## order. Overlapping areas are handled by letting the most recent one win, and by
 ## only removing the prompt that actually left.
 var _active: Array[String] = []
-@onready var key_hint: Label = $"../KeyHint"
+@onready var key_hint: TextureRect = $"../KeyHint"
 
 
 func _ready() -> void:

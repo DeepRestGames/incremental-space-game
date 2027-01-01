@@ -21,7 +21,7 @@ var _closing: bool = false
 var _static_timer: float = 0.0
 
 @onready var header_label: Label = %HeaderLabel
-@onready var message_label: Label = %MessageLabel
+@onready var message_label: RichTextLabel = %MessageLabel
 @onready var static_noise: TextureRect = %StaticNoise
 @onready var beep_player: AudioStreamPlayer = %BeepPlayer
 @onready var alert_player: AudioStreamPlayer = %AlertPlayer
@@ -43,7 +43,7 @@ func _ready() -> void:
 	if get_tree().current_scene == self:
 		# Standalone F6 demo so you can tune the slit & static right in this scene!
 		position = Vector2(65.0, 145.0)
-		show_message("Signal acquired. Hold Left Click to drill continuously.")
+		show_message("Signal acquired. Hold {lmb} to drill continuously.")
 	else:
 		hide()
 		_on_visibility_changed()
@@ -78,7 +78,7 @@ func show_message(text: String, level: Level = Level.TIP) -> void:
 	# The red stripes are for ALERTs only.
 	warning_header.visible = level == Level.ALERT
 
-	message_label.text = text
+	message_label.text = InputIcons.add_icons(text)
 	message_label.visible_ratio = 0.0
 	show()
 	reset_size()

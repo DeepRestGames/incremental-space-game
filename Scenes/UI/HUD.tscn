@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://cejvp2v78r022" path="res://Assets/UI/Themes/UI_theme.tres" id="3_k3th7"]
 [ext_resource type="PackedScene" uid="uid://d3ixveovn637y" path="res://Scenes/UI/PauseMenu.tscn" id="3_pausemenu"]
 [ext_resource type="PackedScene" uid="uid://cx4f5wal3t4pa" path="res://Scenes/UI/elements/ConfirmationPopup.tscn" id="5_confirmationpopup"]
+[ext_resource type="Texture2D" uid="uid://br4x40s0euvxy" path="res://Assets/UI/input_prompts/input_prompt_e.png" id="5_eedsi"]
 [ext_resource type="Script" uid="uid://dr7vi4ci7k7vu" path="res://Scripts/UI/HUD/BombCounter.gd" id="6_bombcounter"]
 [ext_resource type="Resource" uid="uid://2q7gnpjkf8pp" path="res://GameResources/Currencies/white_chip.tres" id="7_55bpt"]
 [ext_resource type="Script" uid="uid://d02rqtjowyuap" path="res://Scripts/UI/HUD/hud_mockup_animation.gd" id="9_pydgx"]
@@ -23,10 +24,10 @@
 [ext_resource type="PackedScene" uid="uid://bunkaeqa2kl3f" path="res://Scenes/UI/misc/ShipRadio.tscn" id="16_p4bpa"]
 [ext_resource type="PackedScene" uid="uid://iouq2jv2lbgj" path="res://Scenes/UI/HUD/OxygenBar.tscn" id="20_0n5r3"]
 [ext_resource type="Material" uid="uid://id7xkdr5ogh8" path="res://Shaders/ShaderMaterials/ChromaticAberrationMaterial.tres" id="20_cn5rm"]
-[ext_resource type="Texture2D" uid="uid://de0o140g75nna" path="res://Assets/UI/input prompts/input_prompt_rmb.png" id="22_dlptc"]
+[ext_resource type="Texture2D" uid="uid://de0o140g75nna" path="res://Assets/UI/input_prompts/input_prompt_rmb.png" id="22_dlptc"]
 [ext_resource type="PackedScene" uid="uid://cw6u2dtceucpa" path="res://Scenes/UI/inventory/InventoryPanel.tscn" id="22_khvou"]
 [ext_resource type="Texture2D" uid="uid://cpo3mdnm5heya" path="res://Assets/UI/HUD/bomb_outline.svg" id="24_iub3o"]
-[ext_resource type="Texture2D" uid="uid://ssav0ckfm7xd" path="res://Assets/UI/input prompts/input_prompt_tab.png" id="25_cg6gh"]
+[ext_resource type="Texture2D" uid="uid://ssav0ckfm7xd" path="res://Assets/UI/input_prompts/input_prompt_tab.png" id="25_cg6gh"]
 [ext_resource type="Shader" uid="uid://clbrdlc0bvrcv" path="res://Shaders/antimodulate.gdshader" id="25_iub3o"]
 [ext_resource type="Script" uid="uid://bik57id6e7ydg" path="res://Scripts/UI/HUD/DescentProgressBar.gd" id="26_5h4o4"]
 [ext_resource type="Texture2D" uid="uid://dk65seix8u2cr" path="res://Assets/UI/HUD/bag_outline.svg" id="27_eedsi"]
@@ -103,12 +104,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_omqfp")
 
-[node name="KeyHint" type="Label" parent="HUD/VBoxContainer" unique_id=240960219]
+[node name="KeyHint" type="TextureRect" parent="HUD/VBoxContainer" unique_id=108384398]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "[E]"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("5_eedsi")
+stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1826865035]
 visible = false
@@ -450,8 +450,6 @@ metadata/_edit_lock_ = true
 
 [node name="TutorialHints" type="Node" parent="." unique_id=1432370892]
 script = ExtResource("28_gcvgm")
-spam_clicks = 15
-spam_window = 7.0
 hold_to_retire_sec = 1.5
 oxygen_warn_ratio = 0.45
 

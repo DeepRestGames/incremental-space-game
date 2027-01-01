@@ -249,6 +249,10 @@ func can_descend() -> bool:
 	return get_selected_level().has_layer_below(current_depth)
 
 
+## The last layer counts as the core. Not the surface: a planet without layers has no core.
+func is_at_core() -> bool:
+	return current_depth > 0 and not can_descend()
+
 ## Deepest layer the player may start an expedition on. The ONE gate the UI asks.
 func get_max_selectable_depth(level: LevelData) -> int:
 	if level == null:
