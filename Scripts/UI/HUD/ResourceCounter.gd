@@ -14,12 +14,14 @@ extends HudCounter
 ## as a reminder for the player to open the inventory with tab
 
 @onready var value: Label = $GridBag/Value
+@onready var _key_hint: TextureRect = $GridBag/KeyHint
 
 func _ready() -> void:
 	hide()
 	EventBus.update_HUD.connect(_refresh)
 	_refresh()
 	EventBus.hud_booted.connect(_appear)
+	EventBus.ui_state_changed.connect(_update_key_hint)
 	
 	#show without amount in lobby
 	if !GameManager.expedition_started:
@@ -30,6 +32,11 @@ func _ready() -> void:
 func _appear() -> void:
 	fade_in()
 	_refresh()
+
+## No [TAB] badge at the processor: the bag is already open there.
+## Transparent, not hidden, cus hiding it would shift the bag icon in the grid.
+func _update_key_hint() -> void:
+	_key_hint.modulate.a = 0.0 if GameManager.processor_open else 1.0
 
 
 func _refresh() -> void:

@@ -7,8 +7,10 @@ extends CanvasLayer
 @onready var _tooltip: ProcessorTooltip = %ProcessorTooltip
 @onready var _slit: SlitAnimation = %SlitAnimation
 
-## Opened on top of the skill tree
-var _over_skill_tree := false
+## Next to a menu that shows the bag too: the skill tree or the processor.
+var _with_menu := false
+## What to go back to when that menu closes.
+var _open_before_menu := false
 
 
 func _ready() -> void:
@@ -20,7 +22,8 @@ func _ready() -> void:
 	EventBus.ui_state_changed.connect(_on_ui_state_changed)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("inventory"):
+	# At the processor the bag is always open: [TAB] has nothing to do there.
+	if event.is_action_pressed("inventory") and not GameManager.processor_open:
 		if GameManager.inventory_open:
 			_close()
 		elif _can_open():
@@ -31,7 +34,7 @@ func _input(event: InputEvent) -> void:
 			# (+ il non mettere unhandled_input invece di _input)
 			return  
 		get_viewport().set_input_as_handled()
-	elif GameManager.inventory_open and not _over_skill_tree and event.is_action_pressed("ui_cancel"):
+	elif GameManager.inventory_open and not _with_menu and event.is_action_pressed("ui_cancel"):
 		# Così ESC lo chiude invece di andare in pausa sopra all'inventario
 		_close()
 		get_viewport().set_input_as_handled()
@@ -45,7 +48,6 @@ func _can_open() -> bool:
 
 
 func _open() -> void:
-	_over_skill_tree = GameManager.skill_tree_open
 	_panel.show()
 	GameManager.inventory_open = true
 	_refresh()
@@ -70,25 +72,22 @@ func _exit_tree() -> void:
 func _on_ui_state_changed() -> void:
 	if not is_inside_tree():
 		return
-	# Skill tree opened → show the spendable inventory alongside it.
-	if GameManager.skill_tree_open and not _over_skill_tree:
-		if not GameManager.inventory_open:
-			_open()
-			return
-		# Bag already open: it now belongs to the tree, so ESC closes both together.
-		_over_skill_tree = true
+	var menu_open := GameManager.skill_tree_open or GameManager.processor_open
+	if menu_open != _with_menu:
+		_with_menu = menu_open
+		if menu_open:
+			_open_before_menu = GameManager.inventory_open
+			if not GameManager.inventory_open:
+				_open()
+		elif GameManager.inventory_open and not _open_before_menu:
+			_close()
 	_refresh()
-	if not GameManager.skill_tree_open:
-		_over_skill_tree = false
 
 func _refresh() -> void:
 	# Closed, closing, or leaving the tree → skip rebuild
 	if not GameManager.inventory_open or not is_inside_tree():
 		return
 	_tooltip.hide()
-	if _over_skill_tree and not GameManager.skill_tree_open:
-		_close()
-		return
 
 	if GameManager.skill_tree_open:
 		_title.text = "RESOURCES\n[spendable only]"
