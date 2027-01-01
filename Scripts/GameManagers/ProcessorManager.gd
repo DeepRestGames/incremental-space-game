@@ -7,6 +7,10 @@ extends Node
 ## Note: NOT emitted every frame for progress bar movement; UI reads `slot.progress` in _process.
 signal changed
 
+signal collected(type: ResourceType, amount: int) ## Goods were just taken out of a row.
+signal batch_started(type: ResourceType) ## A row just loaded the material for one batch.
+signal batch_finished(type: ResourceType) ## A row just finished one batch.
+
 const MAX_SLOTS: int = 4
 
 
@@ -79,6 +83,10 @@ func _tick_slot(slot: Slot, delta: float) -> void:
 		return
 
 	var cycle_time: float = slot.recipe.duration / maxf(SkillModifiers.get_processor_speed(), 0.01)
+	# At 0 nothing is loaded yet: it's the first batch, or the row was waiting for material.
+	if slot.progress == 0.0:
+		batch_started.emit(mat)
+
 	slot.progress += delta / maxf(cycle_time, 0.01)
 
 	if slot.progress >= 1.0:
@@ -86,13 +94,16 @@ func _tick_slot(slot: Slot, delta: float) -> void:
 		if GameManager.spend({mat: needed}):
 			slot.output_type = slot.recipe.output
 			slot.pending_output += slot.recipe.output_amount
-
+			batch_finished.emit(slot.output_type)
+			
 			var remaining: int = GameManager.stored_resources.get(mat.id, 0)
 			if remaining <= 0:
 				slot.recipe = null
 				slot.progress = 0.0
 			elif remaining < needed:
 				slot.progress = 0.0
+			elif slot.progress > 0.0:  # at exactly 0 the next frame announces it
+				batch_started.emit(mat)
 		changed.emit()
 
 
@@ -127,6 +138,7 @@ func collect(slot_idx: int) -> void:
 	if slot.pending_output <= 0 or slot.output_type == null:
 		return
 	GameManager.grant({slot.output_type: slot.pending_output})
+	collected.emit(slot.output_type, slot.pending_output)
 	slot.pending_output = 0
 	if slot.recipe == null:
 		slot.output_type = null

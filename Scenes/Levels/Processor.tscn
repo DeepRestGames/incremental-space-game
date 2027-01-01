@@ -1,11 +1,21 @@
 [gd_scene format=3 uid="uid://bapthsmhysjpt"]
 
-[ext_resource type="Script" uid="uid://tthwx78tpsd4" path="res://Scripts/Environment/Processor.gd" id="1_vql6b"]
+[ext_resource type="Script" uid="uid://tthwx78tpsd4" path="res://Scripts/Environment/Processor/Processor.gd" id="1_vql6b"]
+[ext_resource type="Script" uid="uid://c1ul8verdgmxa" path="res://Scripts/Environment/Processor/Funnel.gd" id="2_d4lyd"]
 [ext_resource type="Texture2D" uid="uid://belkl54swrnt2" path="res://Assets/Sprites/environment/lobby/Processor.png" id="2_kmg0v"]
+[ext_resource type="Texture2D" uid="uid://t5uqvbg856hm" path="res://Assets/Sprites/environment/lobby/OutputBin.png" id="3_hi6n6"]
+[ext_resource type="Script" uid="uid://kc5lloejdeax" path="res://Scripts/Environment/Processor/Belt.gd" id="3_mpa7v"]
+[ext_resource type="Script" uid="uid://cgmgd7w8ylmci" path="res://Scripts/Environment/Processor/OutputBin.gd" id="4_d4lyd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mttpf"]
 radius = 183.0
 height = 772.0
+
+[sub_resource type="Curve2D" id="Curve2D_xnjgd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 112, -73, 0, 0, 0, 0, -180, -73, 0, 0, 0, 0, -180, -180, 0, 0, 0, 0, -310, -180, 0, 0, 0, 0, -369, -50)
+}
+point_count = 5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(575, 87)
@@ -18,6 +28,14 @@ position = Vector2(0, -132)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_mttpf")
 
+[node name="Funnel" type="Marker2D" parent="." unique_id=1407887477]
+position = Vector2(133, -269)
+script = ExtResource("2_d4lyd")
+
+[node name="Belt" type="Path2D" parent="." unique_id=579777958]
+curve = SubResource("Curve2D_xnjgd")
+script = ExtResource("3_mpa7v")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1495077441]
 position = Vector2(0, -20)
 texture = ExtResource("2_kmg0v")
@@ -29,3 +47,12 @@ collision_layer = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ProcessorCollision" unique_id=82200843]
 position = Vector2(-0.5, -35)
 shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="OutputBin" type="Sprite2D" parent="." unique_id=127073073]
+position = Vector2(-369, -50)
+texture = ExtResource("3_hi6n6")
+script = ExtResource("4_d4lyd")
+
+[node name="FrontLayer" type="CanvasLayer" parent="OutputBin" unique_id=1576685152]
+layer = 2
+follow_viewport_enabled = true
